@@ -5,6 +5,12 @@ import { useConfiguration } from '../../../context/configurationContext';
 import { createCurrentUser, createUser, createListing, createReview } from '../../../util/testData';
 
 import { withPhoto } from '../../../components/CoachPhoto/CoachPhoto.fixture';
+import LayoutSingleColumn from '../../../components/LayoutComposer/LayoutSingleColumn/LayoutSingleColumn';
+import { PANEL_STATES } from '../../../components/OrderPanel/RevieBookingPanel';
+import {
+  panelProps,
+  Stubbed as StubbedBookingPanel,
+} from '../../../components/OrderPanel/RevieBookingPanel.fixture';
 import SessionTopbar, { AccountMenu } from './SessionTopbar';
 import { BookingCard } from '../../../components/OrderPanel/BookingPanelParts';
 import topbarCss from './SessionTopbar.module.css';
@@ -117,7 +123,7 @@ const useBareStyleguide = () =>
     }
   }, []);
 
-const Page = ({ withReviews, tags }) => {
+const Page = ({ withReviews, tags, realLayout }) => {
   useBareStyleguide();
   const config = useConfiguration();
   const userFields = config?.user?.userFields;
@@ -138,9 +144,9 @@ const Page = ({ withReviews, tags }) => {
           },
         },
       };
-  return (
+  const content = (
     <div className={sessionCss.page}>
-      <SessionTopbar />
+      {realLayout ? null : <SessionTopbar />}
       <div className={sessionCss.main}>
         <div className={sessionCss.column}>
           <SessionHero
@@ -159,31 +165,64 @@ const Page = ({ withReviews, tags }) => {
           <SessionCoach author={coach} userFields={userFields} afterReviews={withReviews} />
           <SessionGoodToKnow firstName="Maya" authorId="example-coach" />
         </div>
-        {/* Stands in for the booking panel (job B restyles the real one), to check where it sits */}
         <div className={sessionCss.bookColumn}>
-          <div
-            style={{
-              height: 520,
-              padding: 28,
-              borderRadius: 20,
-              border: '1px solid rgba(49, 4, 22, 0.16)',
-              background: 'var(--revieCream)',
-              boxShadow: '0 12px 32px rgba(49, 4, 22, 0.1)',
-            }}
-          >
-            Booking panel
-          </div>
+          {realLayout ? (
+            <StubbedBookingPanel {...panelProps(PANEL_STATES.FORM)} />
+          ) : (
+            // Stands in for the booking panel, to check where it sits
+            <div
+              style={{
+                height: 520,
+                padding: 28,
+                borderRadius: 20,
+                border: '1px solid rgba(49, 4, 22, 0.16)',
+                background: 'var(--revieCream)',
+                boxShadow: '0 12px 32px rgba(49, 4, 22, 0.1)',
+              }}
+            >
+              Booking panel
+            </div>
+          )}
         </div>
       </div>
     </div>
+  );
+  if (!realLayout) {
+    return content;
+  }
+  // The page as the listing route builds it: the template's layout, whose topbar wrapper is sticky,
+  // and a footer, so the booking panel's sticking and its rest above the footer can be checked.
+  return (
+    <LayoutSingleColumn
+      className={sessionCss.pageRoot}
+      topbar={<SessionTopbar />}
+      footer={
+        <footer
+          style={{
+            padding: '64px 36px',
+            background: 'var(--revieGreen)',
+            color: 'var(--revieCream)',
+            minHeight: 260,
+          }}
+        >
+          Footer
+        </footer>
+      }
+    >
+      {content}
+    </LayoutSingleColumn>
   );
 };
 
 const NoReviews = () => <Page withReviews={false} tags={false} />;
 const WithReviews = () => <Page withReviews={true} tags={true} />;
+const WithReviewsAsBuilt = () => <Page withReviews={true} tags={true} realLayout />;
 
 export const FullPage = { component: NoReviews, props: {}, group: 'session page' };
 export const FullPageWithReviews = { component: WithReviews, props: {}, group: 'session page' };
+// The page as the listing route builds it: sticky topbar, the real booking panel and a footer. Scroll
+// it top to bottom to check the panel stays fully on screen and comes to rest above the footer.
+export const FullPageSticky = { component: WithReviewsAsBuilt, props: {}, group: 'session page' };
 
 const HeroPair = () => {
   const config = useConfiguration();

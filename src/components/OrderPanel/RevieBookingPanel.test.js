@@ -399,7 +399,10 @@ describe('the booking card scrolls an inner wrapper, never itself', () => {
 
   it('the wrapper scrolls only when taller than the window, with the scrollbar hidden altogether', () => {
     const inner = rule('.cardInner');
-    expect(inner).toMatch(/max-height:\s*calc\(100vh/);
+    // The window less the sticky offset (topbar + 24px, --bookingPanelTop), 24px below and the border.
+    expect(inner).toMatch(
+      /max-height:\s*calc\(100vh - var\(--bookingPanelTop, 24px\) - 24px - 2px\)/
+    );
     expect(inner).toMatch(/overflow-y:\s*auto/);
     expect(inner).toMatch(/scrollbar-width:\s*none/);
     expect(inner).toMatch(/::-webkit-scrollbar\s*\{[^}]*display:\s*none/);
