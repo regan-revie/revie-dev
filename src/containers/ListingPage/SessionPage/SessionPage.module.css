@@ -49,15 +49,28 @@
   }
 }
 
-/* The booking panel. Its own layout is untouched in this job; only where it sits is set here. */
+/*
+ * The booking panel's place. From the large breakpoint it is sticky and stays fully on screen the
+ * whole way down the page:
+ * - it sticks 24px below the topbar, which is itself sticky (the template's topbar wrapper), so
+ *   the offset is the topbar's height (the one shared --sessionTopbarHeight) plus 24px. Sticking
+ *   at 24px put the panel's top under the topbar.
+ * - the card inside is never taller than the window less that offset and 24px below (see .cardInner
+ *   in BookingPanelParts.module.css, which reads --bookingPanelTop); taller content scrolls inside it.
+ * - it sticks inside .main, whose grid row is as long as the content column (the hero to the end of
+ *   "Good to know"), so it comes to rest above the footer, 24px clear of it, and never over it.
+ */
 .bookColumn {
   max-width: 400px;
 
   @media (--viewportLarge) {
+    --bookingPanelTop: calc(var(--sessionTopbarHeight) + 24px);
+
     position: sticky;
-    top: 24px;
+    top: var(--bookingPanelTop);
     z-index: 2;
     margin-top: 56px;
+    margin-bottom: 24px;
   }
 }
 

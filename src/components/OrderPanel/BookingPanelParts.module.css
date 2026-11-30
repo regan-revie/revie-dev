@@ -62,8 +62,9 @@
   }
 
   @media (--viewportLarge) {
-    /* the window, less the 24px above and below the sticky card and its 2 x 1px border */
-    max-height: calc(100vh - 48px - 2px);
+    /* The window, less the sticky card's top offset (the topbar's height and 24px, set on the
+       column as --bookingPanelTop), 24px below it, and its 2 x 1px border. */
+    max-height: calc(100vh - var(--bookingPanelTop, 24px) - 24px - 2px);
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;

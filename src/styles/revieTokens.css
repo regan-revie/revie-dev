@@ -288,6 +288,21 @@
   --datepickerSelectedHoveredBgColor: var(--revieLavenderDeep);
 }
 
+/* The session page's topbar height. ONE value, read by three things that must agree: the topbar
+   itself (SessionTopbar.module.css sets its height from it), the sticky booking panel's top offset
+   and the panel's maximum height (SessionPage.module.css, BookingPanelParts.module.css). The
+   template's topbar wrapper is sticky, so it stays on screen and a sticky panel has to start below
+   it. 80px on a phone (16px padding around the 48px logo), 130px from 1024px (32px around 66px). */
+:root {
+  --sessionTopbarHeight: 80px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --sessionTopbarHeight: 130px;
+  }
+}
+
 /* ================================================================
    GLOBAL ELEMENT OVERRIDES
 

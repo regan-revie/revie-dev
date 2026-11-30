@@ -21,7 +21,12 @@
   background: var(--revieMaroon);
 
   @media (--viewportLarge) {
-    padding: 32px 36px;
+    /* Its height is the shared --sessionTopbarHeight (revieTokens.css), which the sticky booking
+       panel's offset is built from, so the two cannot drift apart. */
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    height: var(--sessionTopbarHeight);
+    padding: 0 36px;
   }
 }
 

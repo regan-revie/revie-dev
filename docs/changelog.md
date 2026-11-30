@@ -19,6 +19,41 @@ working session. Do not put secrets in this folder; it is synced to Claude.ai.
 
 ---
 
+## HANDOFF — 2026-11-30 (booking panel sticky behaviour, after PR #57)
+
+**Branch / PR:** `panel-sticky`, one PR against `main`.
+
+**What was wrong.** The template's topbar wrapper is `position: sticky; top: 0`, so the Revie topbar (130px tall on desktop) stays on screen as you scroll. The booking panel stuck at `top: 24px`, so once the page scrolled, its first 106px ("Book with {name}" and step 1) sat under the topbar. Measured on the page as built, before: topbar bottom 130px, panel top 24px.
+
+**What changed**
+1. **One variable for the topbar's height:** `--sessionTopbarHeight` in `src/styles/revieTokens.css` (80px on a phone, 130px from 1024px up). `SessionTopbar`'s bar takes its `height` from it (and no longer wraps on a desktop), so the bar cannot grow past what the panel assumes. The sticky offset and the panel's height both read it; nothing repeats the number.
+2. **Sticky offset = topbar height + 24px:** `.bookColumn` sets `--bookingPanelTop` and sticks there (154px at desktop).
+3. **Panel max-height = window less that offset less 24px** (less the 2px border): `100vh - var(--bookingPanelTop) - 24px - 2px`. The inner wrapper from #57 scrolls only if the content is taller.
+4. **Rests above the footer:** the panel sticks inside the page's grid row, which already runs from the hero to the end of "Good to know" (the footer is outside it); `margin-bottom: 24px` keeps it 24px clear of the footer.
+5. **New styleguide example** `/styleguide/c/SessionPage/FullPageSticky/raw?bare=1`: the layout the listing route builds (sticky topbar, the real stubbed booking panel, a footer). The panel's fixture data moved to `RevieBookingPanel.fixture.js` so both examples share it.
+
+**Measured, scrolling top to bottom in steps of 150px, with Chrome's classic always-visible scrollbars forced on** (`--disable-features=OverlayScrollbar`):
+| Window | Panel top while stuck | Panel bottom while stuck | Card height | Inner scrolls | Rests above footer |
+|---|---|---|---|---|---|
+| 1440x900 | 154px (topbar ends 130) | 876px (window 900) | 722px | yes, 1091 > 720 | 24px above |
+| 1280x720 | 154px | 696px (window 720) | 542px | yes, 1091 > 540 | 24px above |
+| 1024x700 | 154px | 676px | 522px | yes | 24px above |
+Before (main), 1440x900, middle: panel top 24px, topbar bottom 130px, so 106px under the topbar. Whenever the footer was off-screen, the gap between the topbar and the panel's top was exactly 24px at every step and its bottom never lower than 24px above the window's edge. No horizontal scroll inside the panel (scroll width = client width).
+
+**Screenshots** (reference only, not committed; sent with this report): before at 1440x900 middle; after at the top, middle (over "You'll walk away with") and bottom at 1440x900 and 1280x720.
+
+**Two things it cannot do (judgement calls).**
+- **At the very top of the page** the panel sits 56px below the topbar (the approved design's `margin-top`), so at 900px or lower its bottom hangs 8px below the fold until the first scroll. Setting that margin to 24px would fix it but moves the panel off the design's alignment with the hero.
+- **In the last stretch,** as the footer scrolls into view, the panel rides up with the end of the content column (that is "resting above the footer"). With a 260px footer at 900px high its top goes under the topbar again (-106px). A taller footer makes this worse. Avoiding it would mean the panel shrinking or leaving early, which I have not done.
+
+**Tests:** new `stickyBookingPanel.test.js` (the variable defined once, the bar's height from it, the sticky offset, margin-bottom, the card's max-height); `RevieBookingPanel.test.js` max-height rule updated. `yarn format-ci` clean; client 1646 and server 1148 tests pass.
+
+**Console / Render steps:** none.
+
+**Dev test steps:** open a session page on Dev at desktop width (Chrome, "Show scroll bars: Always"). Scroll slowly down: "Book with {name}" and step 1 stay fully visible just under the maroon topbar the whole way, with a gap of about 24px. Open "More dates": the panel scrolls inside itself, no scrollbar, fade at the bottom. Scroll to the very bottom: the panel stops above the footer and never covers it. Try a short window (about 700px high) and a window 1024px wide.
+
+---
+
 ## HANDOFF — 2026-11-27 (booking panel scroll, second pass, after PR #56)
 
 **Branch / PR:** `panel-scroll-fix`, one PR against `main`.
