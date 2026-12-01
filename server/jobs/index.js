@@ -4,9 +4,16 @@
  * guarded by a Postgres claim, so a missed tick (a deploy, a restart) only delays recovery.
  *
  * Set DISABLE_BACKGROUND_JOBS=true to turn them off.
+ *
+ * Cadence is a cost decision. Sharetribe's usage-based pricing includes 1,000,000 API credits a month
+ * and a listings or transactions query is 5 credits however small the answer, so a query every
+ * minute is 216,000 credits a month and every two minutes 108,000. Only the loops that poll
+ * Sharetribe are slowed; the ones that read our own database stay at a minute. docs/cutover-runbook.md
+ * section 12 has the arithmetic. Change an interval here and update that section with it.
  */
 
 const { runBookingSweep } = require('./bookingSweeper');
+const { createSharedListingsFetcher } = require('./publishedListings');
 const { runReconcile } = require('../api/nylas/reconcile');
 const { runGrantHealthCheck } = require('../api/nylas/grantHealth');
 const { runTraitSync } = require('../api/coachTraits/reconcileTraits');
@@ -23,7 +30,14 @@ const {
 const { reconcileBookingTimes } = require('../api/nylas/bookingTimeSync');
 const log = require('../log');
 
+// The base tick: our own database work (reminders, emails, calendar deletions) and the promo loop.
 const SWEEP_EVERY_MS = 60 * 1000;
+// The loops that query Sharetribe for the published listings: reconcile, coach traits, slugs. A new
+// session becomes bookable and gets its readable link within about two minutes of publishing.
+const LISTINGS_EVERY_MS = 2 * 60 * 1000;
+// The paid-but-unconfirmed bookings query runs on every Nth base tick. The sweeper already ignores
+// bookings younger than two minutes, so a closed-tab payment is recovered about a minute later.
+const BOOKING_QUERY_EVERY_N_TICKS = 2;
 const FIRST_SWEEP_AFTER_MS = 30 * 1000;
 
 const start = () => {
@@ -32,15 +46,23 @@ const start = () => {
     return;
   }
 
+  // One shared answer to "which listings are published, and who wrote them" (see publishedListings.js).
+  const getListingsByCoach = createSharedListingsFetcher({ maxAgeMs: SWEEP_EVERY_MS });
+
   let running = false;
+  let ticks = 0;
   const tick = async () => {
     // A slow sweep must not be overtaken by the next tick.
     if (running) return;
     running = true;
+    const queryBookings = ticks % BOOKING_QUERY_EVERY_N_TICKS === 0;
+    ticks += 1;
     try {
-      const result = await runBookingSweep();
-      if (result.checked > 0) {
-        console.log('[jobs] booking sweep', JSON.stringify(result)); // eslint-disable-line no-console
+      if (queryBookings) {
+        const result = await runBookingSweep();
+        if (result.checked > 0) {
+          console.log('[jobs] booking sweep', JSON.stringify(result)); // eslint-disable-line no-console
+        }
       }
       // Calendar deletions whose five-minute wait is over (server/api/nylas/calendarEventSync.js).
       const deletions = await processDueEventCancellations();
@@ -91,7 +113,7 @@ const start = () => {
     if (reconciling) return;
     reconciling = true;
     try {
-      const result = await runReconcile();
+      const result = await runReconcile({ getListingsByCoach });
       const changed = Object.entries(result.statuses || {}).filter(
         ([status]) => !['unchanged', 'ineligible', 'reconnect-needed'].includes(status)
       );
@@ -113,7 +135,7 @@ const start = () => {
     if (syncingTraits) return;
     syncingTraits = true;
     try {
-      const result = await runTraitSync();
+      const result = await runTraitSync({ getListingsByCoach });
       if (result.listingsUpdated > 0 || result.failed > 0) {
         console.log('[jobs] coach traits', JSON.stringify(result)); // eslint-disable-line no-console
       }
@@ -132,7 +154,7 @@ const start = () => {
     if (syncingSlugs) return;
     syncingSlugs = true;
     try {
-      const result = await runSlugSync();
+      const result = await runSlugSync({ getListingsByCoach });
       if (result.changed > 0 || result.failed > 0) {
         console.log('[jobs] slugs', JSON.stringify(result)); // eslint-disable-line no-console
       }
@@ -187,11 +209,11 @@ const start = () => {
   setTimeout(tick, FIRST_SWEEP_AFTER_MS).unref();
   setInterval(tick, SWEEP_EVERY_MS).unref();
   setTimeout(reconcileTick, FIRST_SWEEP_AFTER_MS + 15 * 1000).unref();
-  setInterval(reconcileTick, SWEEP_EVERY_MS).unref();
+  setInterval(reconcileTick, LISTINGS_EVERY_MS).unref();
   setTimeout(traitsTick, FIRST_SWEEP_AFTER_MS + 30 * 1000).unref();
-  setInterval(traitsTick, SWEEP_EVERY_MS).unref();
+  setInterval(traitsTick, LISTINGS_EVERY_MS).unref();
   setTimeout(slugsTick, FIRST_SWEEP_AFTER_MS + 40 * 1000).unref();
-  setInterval(slugsTick, SWEEP_EVERY_MS).unref();
+  setInterval(slugsTick, LISTINGS_EVERY_MS).unref();
   setTimeout(grantTick, 3 * 60 * 1000).unref();
   setInterval(grantTick, 60 * 60 * 1000).unref();
   setTimeout(promoTick, FIRST_SWEEP_AFTER_MS + 45 * 1000).unref();

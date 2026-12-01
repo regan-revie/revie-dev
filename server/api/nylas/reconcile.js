@@ -1,10 +1,12 @@
 /**
  * The reconcile loop: keeps every coach's session listings bookable without anyone doing anything.
  *
- * Every run it lists the marketplace's published listings (with their authors), and for each coach
+ * Every run it takes the marketplace's published listings (with their authors), and for each coach
  * with a connected calendar runs ensureCoachListings. Because ensureListingBookable is idempotent
  * by signature, a run over listings that are already in step costs one Sharetribe query per 100
- * listings and nothing else. It is what makes publishing a session, editing its price variants,
+ * listings and nothing else. The job runner hands every pass the same fetched list for two minutes
+ * (server/jobs/publishedListings.js), because each query costs Sharetribe API credits; called
+ * without it (a test, a script) it fetches by itself. It is what makes publishing a session, editing its price variants,
  * connecting a calendar and saving hours all end the same way, whichever happened first.
  *
  * Why a loop over state rather than Sharetribe's events: Dev keeps events for 7 days (Live 90), so
@@ -16,26 +18,27 @@
  */
 
 const log = require('../../log');
+const { publishedListingsByCoach } = require('../coachTraits/backfill');
 const db = require('./db');
 const integration = require('./integration');
 const { ensureCoachListings, updaterFor } = require('./ensureCoach');
 const { resolveBookingProcessAlias } = require('./listingSync');
 const grantStatus = require('./grantStatus');
 
-const PER_PAGE = 100;
-const MAX_PAGES = 10;
 const RETRY_FAILED_AFTER_MS = 10 * 60 * 1000;
 
 const failedAt = new Map();
 let warnedAboutAlias = false;
 
-/** Authors of the listings on a page, from the `include`d users. */
-const indexIncludedUsers = included =>
-  (included || [])
-    .filter(r => r.type === 'user')
-    .reduce((byId, user) => ({ ...byId, [user.id.uuid]: user }), {});
-
-const runReconcile = async ({ now = Date.now() } = {}) => {
+/**
+ * @param {object} [options]
+ * @param {Function} [options.getListingsByCoach] `sdk => Promise<Map(userId -> {author, listings})>`,
+ *   the published listings grouped by author. Defaults to a fresh query.
+ */
+const runReconcile = async ({
+  now = Date.now(),
+  getListingsByCoach = publishedListingsByCoach,
+} = {}) => {
   const sdk = integration.getIntegrationSdk();
   if (!sdk || !db.isAvailable()) return { skipped: true };
 
@@ -55,27 +58,12 @@ const runReconcile = async ({ now = Date.now() } = {}) => {
   const summary = { listings: 0, coaches: 0, statuses: {}, locked: 0 };
   const updateListing = updaterFor(args => sdk.listings.update(args));
 
+  // Only coaches with a calendar: for the rest there is nothing to do and nothing worth a call.
+  // The shared list is read, never changed.
   const byCoach = new Map();
-  for (let page = 1; page <= MAX_PAGES; page += 1) {
-    // eslint-disable-next-line no-await-in-loop
-    const response = await sdk.listings.query({
-      states: 'published',
-      include: ['author'],
-      perPage: PER_PAGE,
-      page,
-    });
-    const users = indexIncludedUsers(response.data.included);
-    response.data.data.forEach(listing => {
-      const authorId = listing.relationships?.author?.data?.id?.uuid;
-      const author = users[authorId];
-      const privateData = author?.attributes?.profile?.privateData;
-      // Not a coach with a calendar, so nothing to do and nothing worth a call.
-      if (!privateData || !privateData.nylasGrantId) return;
-      const entry = byCoach.get(authorId) || { author, listings: [] };
-      entry.listings.push(listing);
-      byCoach.set(authorId, entry);
-    });
-    if (page >= (response.data.meta?.totalPages || 1)) break;
+  for (const [authorId, entry] of await getListingsByCoach(sdk)) {
+    const privateData = entry.author.attributes?.profile?.privateData;
+    if (privateData && privateData.nylasGrantId) byCoach.set(authorId, entry);
   }
 
   for (const [userId, { author, listings }] of byCoach) {

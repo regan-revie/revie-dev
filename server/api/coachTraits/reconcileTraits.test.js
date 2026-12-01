@@ -90,3 +90,36 @@ describe('runTraitSync', () => {
     expect(sdk.listings.update).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('runTraitSync with a shared list of listings', () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  it('uses the listings it is handed and queries Sharetribe for none itself', async () => {
+    const sdk = {
+      listings: { query: jest.fn(), update: jest.fn().mockResolvedValue({}) },
+    };
+    integration.getIntegrationSdk.mockReturnValue(sdk);
+    const shared = jest.fn(
+      async () =>
+        new Map([
+          [
+            'u1',
+            {
+              author: user('u1', { languages: ['english'] }),
+              listings: [listing('l1', 'u1', {})],
+            },
+          ],
+        ])
+    );
+
+    const result = await runTraitSync({ getListingsByCoach: shared });
+
+    expect(shared).toHaveBeenCalledWith(sdk);
+    expect(sdk.listings.query).not.toHaveBeenCalled();
+    expect(sdk.listings.update).toHaveBeenCalledWith({
+      id: { uuid: 'l1' },
+      publicData: { language: ['english'] },
+    });
+    expect(result).toMatchObject({ coaches: 1, listingsUpdated: 1 });
+  });
+});
