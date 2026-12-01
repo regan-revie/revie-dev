@@ -48,6 +48,7 @@ const { generateCSPNonce, csp } = require('./csp');
 const sdkUtils = require('./api-util/sdk');
 const { getSDKProxy } = require('./api-util/sdkCacheProxy');
 const slugRedirects = require('./api/slugs/redirectMiddleware');
+const rootRedirect = require('./api/root/rootRedirect');
 
 const buildPath = path.resolve(__dirname, '..', 'build');
 const dev = process.env.REACT_APP_ENV === 'development';
@@ -240,6 +241,10 @@ app.use('/api', apiRouter);
 // Old and renamed links (/u/{id}, /l/{slug}/{id}, an old /coach/... slug) get a permanent redirect to
 // the readable address before anything renders. See server/api/slugs/redirects.js.
 app.use(slugRedirects);
+
+// The root address has no page: visitors and clients go to Find a coach, coaches to their sessions
+// (or the setup step they have not finished). See server/api/root/rootRedirect.js.
+app.get('/', rootRedirect);
 
 const noCacheHeaders = {
   'Cache-control': 'no-cache, no-store, must-revalidate',

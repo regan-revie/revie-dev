@@ -225,16 +225,21 @@ describe('ListingPage variants', () => {
     const listingRouteConfig = routeConfiguration.find(conf => conf.name === 'ListingPage');
     const ListingPage = listingRouteConfig.component;
 
-    const { getByRole, queryByRole, getByText } = render(<ListingPage {...props} />, {
-      initialState,
-      config,
-      routeConfiguration,
-      messages: enMessages,
-    });
+    const { getByRole, getAllByRole, queryByRole, getByText, getByTestId } = render(
+      <ListingPage {...props} />,
+      {
+        initialState,
+        config,
+        routeConfiguration,
+        messages: enMessages,
+      }
+    );
 
     await waitFor(() => {
       // The session page's own top bar: marketing-site links, no search field.
-      expect(getByRole('link', { name: 'Find a coach' })).toBeInTheDocument();
+      // (Twice: the top bar's link and the footer's.)
+      expect(getAllByRole('link', { name: 'Find a coach' })).toHaveLength(2);
+      expect(getByTestId('revie-footer')).toBeInTheDocument();
       expect(screen.queryByPlaceholderText('TopbarSearchForm.placeholder')).not.toBeInTheDocument();
 
       // No gallery and no cover photo.

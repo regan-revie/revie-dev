@@ -1,0 +1,180 @@
+@import '../../styles/customMediaQueries.css';
+
+/*
+ * The site footer (Dec 1 design review): maroon, cream text, Schibsted capitals for the links.
+ * Stacked on a phone, in rows from 761px up.
+ */
+
+.root {
+  background-color: var(--revieMaroon);
+  color: var(--revieCream);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 16px 32px;
+
+  @media (min-width: 761px) {
+    gap: 32px;
+    padding: 56px 32px 36px;
+  }
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+
+  @media (min-width: 761px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.logoLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+
+  &:focus-visible {
+    outline: 3px solid var(--revieLavender);
+    outline-offset: 4px;
+  }
+}
+
+.logo {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  @media (min-width: 761px) {
+    flex-direction: row;
+    gap: 36px;
+  }
+}
+
+.link,
+.legalLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--revieCream);
+  font-family: var(--fontFamilySecondary);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  &:hover {
+    color: var(--revieLavender);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--revieLavender);
+    outline-offset: 2px;
+  }
+}
+
+.middle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(239, 238, 237, 0.2);
+
+  @media (min-width: 761px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.questions {
+  margin: 0;
+  font-size: 15px;
+}
+
+.email {
+  color: var(--revieCream);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--revieLavender);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--revieLavender);
+    outline-offset: 2px;
+  }
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--borderRadiusPill);
+  background-color: var(--revieLavender);
+  color: var(--revieMaroon);
+  text-decoration: none;
+
+  &:hover {
+    background-color: var(--reviePink);
+    color: var(--revieMaroon);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--revieCream);
+    outline-offset: 2px;
+  }
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+
+  @media (min-width: 761px) {
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+  }
+}
+
+.legalLink {
+  font-size: 12px;
+}
+
+.copyright {
+  font-size: 13px;
+  color: rgba(239, 238, 237, 0.8);
+
+  @media (min-width: 761px) {
+    margin-left: auto;
+  }
+}

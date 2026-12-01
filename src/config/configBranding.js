@@ -1,8 +1,8 @@
 import logoImageDesktop from '../assets/revie-logo-desktop-cream.png';
 import logoImageMobile from '../assets/revie-logo-mobile.png';
-import brandImage from '../assets/biketribe-brandImage-1500.jpg';
-import facebookImage from '../assets/biketribe-facebook-sharing-1200x630.jpg';
-import twitterImage from '../assets/biketribe-twitter-sharing-600x314.jpg';
+import brandImage from '../assets/revie-brandImage-1500.jpg';
+import facebookImage from '../assets/revie-facebook-sharing-1200x630.jpg';
+import twitterImage from '../assets/revie-twitter-sharing-600x314.jpg';
 
 /////////////////////////////////////////////////////////
 // This file contains configs that affect branding     //
