@@ -31,6 +31,7 @@ import {
 } from './sessionPageHelpers';
 
 import css from './SessionHero.module.css';
+import { profileRoute } from '../../../util/slugLinks';
 
 const Star = ({ size }) => (
   <svg
@@ -111,8 +112,7 @@ const SessionHero = props => {
 
   const profileLink = author?.id ? (
     <NamedLink
-      name="ProfilePage"
-      params={{ id: author.id.uuid }}
+      {...profileRoute(author)}
       className={css.name}
       ariaLabel={intl.formatMessage({ id: 'SessionPage.seeProfile' }, { name: displayName })}
     >

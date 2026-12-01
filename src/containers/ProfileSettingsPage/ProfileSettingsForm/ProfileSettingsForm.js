@@ -14,7 +14,7 @@ import { getPropsForCustomUserFieldInputs } from '../../../util/userHelpers';
 
 import {
   Form,
-  Avatar,
+  PersonPhoto,
   Button,
   ImageFromFile,
   IconSpinner,
@@ -223,11 +223,11 @@ class ProfileSettingsFormComponent extends Component {
           });
           const avatarComponent =
             !fileUploadInProgress && profileImage.imageId ? (
-              <Avatar
+              <PersonPhoto
                 className={avatarClasses}
-                renderSizes="(max-width: 767px) 96px, 240px"
+                sizes="(max-width: 767px) 96px, 240px"
                 user={transientUser}
-                disableProfileLink
+                width={120}
               />
             ) : null;
 

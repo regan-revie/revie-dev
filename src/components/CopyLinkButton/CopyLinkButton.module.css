@@ -1,0 +1,24 @@
+/* The button's own look comes from the place it sits (the profile hero, a session card); this is only
+   the shared base and the hidden status line a screen reader hears. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--revieLavender);
+  outline-offset: 2px;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

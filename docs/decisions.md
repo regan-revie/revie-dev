@@ -7,6 +7,12 @@ Newest at the top. When the planning project settles something, it produces a `#
 
 ---
 
+### DECISION: Readable links for coaches and sessions
+**Date:** Dec 1, 2026
+**Decision:** A coach's profile is `/coach/{first-name}-{last-initial}` (lowercase, accents stripped; a clash gets `-2`, `-3`) and a session is `/coach/{coach-slug}/{session-slug}` (from its title, unique per coach). The slug is stored in our Postgres and made when a coach publishes her first session. These URLs render the pages themselves (server-side, with the right title and canonical URL); the old `/u/{id}` and `/l/{slug}/{id}` links 301 to them. A rename makes a new slug and the old ones keep redirecting forever. Coaches cannot edit a slug. Every place Revie links to a profile or session uses the new address; there is a "Copy your link" control on a coach's own profile and "Copy session link" on each of her sessions.
+**Why:** A link a coach can paste into an email or an Instagram bio should read like her name, not a UUID, and profiles are a primary SEO surface.
+**Affects:** `server/api/slugs/`, `server/dataLoader.js`, `server/index.js`, `src/util/slugLinks.js`, `src/containers/SlugRoutes/`, every link listed in `docs/tech-constraints.md` "The coach profile page and readable links". The profile URLs backlog item in CLAUDE.md is done by this (without a slug field coaches can edit).
+
 ### DECISION: Review score shows from 3 reviews
 **Date:** Nov 25, 2026
 **Decision:** The session page shows an average rating (the mean of the 1 to 5 ratings, one decimal, so 34 across 7 reviews reads 4.9) only once the session has 3 or more reviews. With 1 or 2 reviews the review cards show with no score, and the hero badge reads "★ N reviews". With none, nothing changes: the reviews section is hidden and the badge reads "★ New to Revie".

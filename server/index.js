@@ -47,6 +47,7 @@ const dataLoader = require('./dataLoader');
 const { generateCSPNonce, csp } = require('./csp');
 const sdkUtils = require('./api-util/sdk');
 const { getSDKProxy } = require('./api-util/sdkCacheProxy');
+const slugRedirects = require('./api/slugs/redirectMiddleware');
 
 const buildPath = path.resolve(__dirname, '..', 'build');
 const dev = process.env.REACT_APP_ENV === 'development';
@@ -236,6 +237,10 @@ app.use(passport.initialize());
 // Server-side routes that do not render the application
 app.use('/api', apiRouter);
 
+// Old and renamed links (/u/{id}, /l/{slug}/{id}, an old /coach/... slug) get a permanent redirect to
+// the readable address before anything renders. See server/api/slugs/redirects.js.
+app.use(slugRedirects);
+
 const noCacheHeaders = {
   'Cache-control': 'no-cache, no-store, must-revalidate',
 };
@@ -372,6 +377,11 @@ const server = app.listen(PORT, () => {
         .initSchema()
         .then(() => console.log('[promo] promo code tables ready')) // eslint-disable-line no-console
         .catch(e => console.error('[promo] schema init failed:', e.message)); // eslint-disable-line no-console
+      // Readable-link slugs (coach and session) live in the same database (server/api/slugs/).
+      require('./api/slugs/store') // eslint-disable-line global-require
+        .initSchema()
+        .then(() => console.log('[slugs] slug tables ready')) // eslint-disable-line no-console
+        .catch(e => console.error('[slugs] schema init failed:', e.message)); // eslint-disable-line no-console
       // The sweeper that recovers paid-but-unconfirmed bookings needs the tables above, so it only
       // starts once they exist. See server/jobs/ and server/api/nylas/bookingRecovery.js.
       require('./jobs').start(); // eslint-disable-line global-require

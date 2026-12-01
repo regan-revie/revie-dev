@@ -6,6 +6,10 @@ import { PROFILE_PAGE_PENDING_APPROVAL_VARIANT } from '../../util/urlHelpers';
 import { denormalisedResponseEntities } from '../../util/data';
 import { storableError } from '../../util/errors';
 import { hasPermissionToViewData, isUserAuthorized } from '../../util/userHelpers';
+import {
+  PROFILE_PHOTO_IMAGE_FIELDS,
+  profilePhotoVariantParams,
+} from '../../util/profileImageVariants';
 
 const { UUID } = sdkTypes;
 
@@ -19,7 +23,13 @@ const showUserPayloadCreator = ({ userId, config }, { dispatch, rejectWithValue,
     .show({
       id: userId,
       include: ['profileImage'],
-      'fields.image': ['variants.square-small', 'variants.square-small2x'],
+      // The photo in its own shape too (the coach profile's sticker photo; see CoachPhoto).
+      'fields.image': [
+        'variants.square-small',
+        'variants.square-small2x',
+        ...PROFILE_PHOTO_IMAGE_FIELDS,
+      ],
+      ...profilePhotoVariantParams(),
     })
     .then(response => {
       const userFields = config?.user?.userFields;
@@ -99,13 +109,18 @@ export const queryUserListings = (userId, config, ownProfileOnly = false) => dis
 // Query User's Reviews //
 //////////////////////////
 const queryUserReviewsPayloadCreator = ({ userId }, { rejectWithValue, extra: sdk }) => {
-  return sdk.reviews
-    .query({
+  const query = include =>
+    sdk.reviews.query({
       subject_id: userId,
       state: 'public',
-      include: ['author', 'author.profileImage'],
+      include,
       'fields.image': ['variants.square-small', 'variants.square-small2x'],
-    })
+    });
+  // The coach profile's review cards name the session each review was about, so ask for the review's
+  // listing too. If the API refuses that, fall back to the template's own query: the cards then show
+  // only the month, and the page loses nothing else.
+  return query(['author', 'author.profileImage', 'listing'])
+    .catch(() => query(['author', 'author.profileImage']))
     .then(response => {
       const reviews = denormalisedResponseEntities(response);
       return reviews;

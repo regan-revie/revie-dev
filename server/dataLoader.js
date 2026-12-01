@@ -11,6 +11,36 @@ const extractHostedConfig = configAssets => {
   }, {});
 };
 
+// Looks up a readable address (`slugKind` 'coach' or 'session') and puts the answer in the store,
+// where the route's loader finds it. Without a database the lookup is skipped, and the browser asks
+// the API once it takes over.
+const resolveSlugForRoute = async (slugKind, params, store) => {
+  // eslint-disable-next-line global-require
+  const slugStore = require('./api/slugs/store');
+  if (!slugStore.isAvailable()) return;
+  const coachSlug = String(params.coachSlug || '').toLowerCase();
+  if (slugKind === 'coach') {
+    const found = await slugStore.findCoachBySlug(coachSlug);
+    store.dispatch({
+      type: 'slugs/resolved',
+      payload: {
+        coach: {
+          [params.coachSlug]: found ? { userId: found.userId, coachSlug: found.currentSlug } : null,
+        },
+      },
+    });
+  } else {
+    const found = await slugStore.findSessionBySlugs(
+      coachSlug,
+      String(params.sessionSlug || '').toLowerCase()
+    );
+    store.dispatch({
+      type: 'slugs/resolved',
+      payload: { session: { [`${params.coachSlug}/${params.sessionSlug}`]: found || null } },
+    });
+  }
+};
+
 exports.loadData = function(requestUrl, sdk, appInfo) {
   const {
     matchPathname,
@@ -44,7 +74,14 @@ exports.loadData = function(requestUrl, sdk, appInfo) {
     return matchedRoutes.reduce((calls, match) => {
       const { route, params } = match;
       if (typeof route.loadData === 'function' && !route.auth) {
-        calls.push(store.dispatch(route.loadData(params, search, config)));
+        // Readable addresses (/coach/maya-r): turn the slug into an id from our own database first,
+        // then load the page as usual. See server/api/slugs/ and src/containers/SlugRoutes/.
+        const load = route.slugKind
+          ? resolveSlugForRoute(route.slugKind, params, store).then(() =>
+              store.dispatch(route.loadData(params, search, config))
+            )
+          : store.dispatch(route.loadData(params, search, config));
+        calls.push(load);
       }
       return calls;
     }, []);

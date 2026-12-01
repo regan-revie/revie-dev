@@ -37,7 +37,7 @@ import { getMarketplaceEntities } from '../../ducks/marketplaceData.duck';
 import { isScrollingDisabled } from '../../ducks/ui.duck';
 import {
   H2,
-  Avatar,
+  PersonPhoto,
   NamedLink,
   NotificationBadge,
   Page,
@@ -199,7 +199,7 @@ export const InboxItem = props => {
   return (
     <div className={css.item}>
       <div className={css.itemAvatar}>
-        <Avatar user={otherUser} />
+        <PersonPhoto user={otherUser} width={40} />
       </div>
       <NamedLink
         className={linkClasses}

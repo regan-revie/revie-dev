@@ -7,17 +7,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -75,17 +90,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -143,17 +173,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -211,17 +256,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -279,17 +339,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -347,17 +422,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -415,17 +505,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -483,17 +588,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -551,17 +671,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -619,17 +754,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -687,17 +837,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -755,17 +920,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -813,17 +993,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -881,17 +1076,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -949,17 +1159,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1017,17 +1242,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1085,17 +1325,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1153,17 +1408,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1221,17 +1491,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1289,17 +1574,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1357,17 +1657,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1425,17 +1740,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1493,17 +1823,32 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1561,17 +1906,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1629,17 +1989,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1697,17 +2072,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1765,17 +2155,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1833,17 +2238,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1901,17 +2321,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -1969,17 +2404,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2037,17 +2487,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2105,17 +2570,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2173,17 +2653,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2241,17 +2736,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2309,17 +2819,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2367,17 +2892,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2435,17 +2975,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2503,17 +3058,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2571,17 +3141,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2639,17 +3224,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2707,17 +3307,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2775,17 +3390,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2843,17 +3473,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2911,17 +3556,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -2979,17 +3639,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3047,17 +3722,32 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3115,17 +3805,32 @@ exports[`InboxPage InboxItem: default-inquiry process with "inquiry" item check 
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3173,17 +3878,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3231,17 +3951,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3289,17 +4024,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3347,17 +4097,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3405,17 +4170,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3463,17 +4243,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3521,17 +4316,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3579,17 +4389,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3637,17 +4462,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3695,17 +4535,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3753,17 +4608,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3811,17 +4681,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3869,17 +4754,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3927,17 +4827,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -3985,17 +4900,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4043,17 +4973,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4101,17 +5046,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4159,17 +5119,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4217,17 +5192,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4275,17 +5265,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4333,17 +5338,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4391,17 +5411,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4449,17 +5484,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4507,17 +5557,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4565,17 +5630,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4623,17 +5703,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4681,17 +5776,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4739,17 +5849,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4797,17 +5922,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4855,17 +5995,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4913,17 +6068,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -4971,17 +6141,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5029,17 +6214,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5087,17 +6287,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5145,17 +6360,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5203,17 +6433,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5261,17 +6506,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5319,17 +6579,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5377,17 +6652,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5435,17 +6725,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5493,17 +6798,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5551,17 +6871,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5609,17 +6944,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5667,17 +7017,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5725,17 +7090,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5783,17 +7163,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5841,17 +7236,32 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/provider"
-      title="provider display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="provider display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            PD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5899,17 +7309,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" InboxItem wit
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -5961,17 +7386,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6023,17 +7463,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6085,17 +7540,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6147,17 +7617,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6209,17 +7694,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6271,17 +7771,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6333,17 +7848,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6399,17 +7929,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6461,17 +8006,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6523,17 +8083,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6585,17 +8160,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6647,17 +8237,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6709,17 +8314,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6767,17 +8387,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6829,17 +8464,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6891,17 +8541,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -6953,17 +8618,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -7015,17 +8695,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -7077,17 +8772,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -7139,17 +8849,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -7201,17 +8926,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -7263,17 +9003,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -7325,17 +9080,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -7387,17 +9157,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"
@@ -7449,17 +9234,32 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <div
     class="itemAvatar"
   >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
+    <div
+      style="width: 40px; flex: 0 0 auto;"
     >
-      <span
-        class="initials"
+      <div
+        class="root"
+        data-testid="coach-photo"
       >
-        TT
-      </span>
-    </a>
+        <div
+          aria-hidden="true"
+          class="back"
+          data-testid="coach-photo-back"
+        />
+        <div
+          class="frame"
+        >
+          <span
+            aria-label="customer display name"
+            class="initials"
+            data-testid="coach-photo-initials"
+            role="img"
+          >
+            CD
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
   <a
     class="itemLink"

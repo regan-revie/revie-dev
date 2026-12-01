@@ -6,6 +6,7 @@ import { useIntl, FormattedMessage } from '../../../util/reactIntl';
 import {
   LISTING_STATE_DRAFT,
   LISTING_STATE_PENDING_APPROVAL,
+  LISTING_STATE_PUBLISHED,
   STOCK_MULTIPLE_ITEMS,
   propTypes,
 } from '../../../util/types';
@@ -19,13 +20,14 @@ import {
 } from '../../../util/urlHelpers';
 import { isBookingProcessAlias, isPurchaseProcessAlias } from '../../../transactions/transaction';
 
-import { NamedLink, IconSpinner } from '../../../components';
+import { NamedLink, IconSpinner, CopyLinkButton } from '../../../components';
 
 import CardMenu from './CardMenu';
 import CardThumbnail from './CardThumbnail';
 import Overlay from './Overlay';
 import PriceInfo from './PriceInfo';
 import css from './ManageListingCard.module.css';
+import { sessionRoute, hasReadableSessionLink } from '../../../util/slugLinks';
 
 const MAX_LENGTH_FOR_WORDS_IN_TITLE = 7;
 
@@ -52,7 +54,7 @@ export const formatTitle = (title, maxLength) => {
 
 const LinkedListingTitle = props => {
   const intl = useIntl();
-  const { state, id, slug, title } = props;
+  const { state, id, slug, title, listing } = props;
 
   return (
     <NamedLink
@@ -69,10 +71,7 @@ const LinkedListingTitle = props => {
                   : LISTING_PAGE_PENDING_APPROVAL_VARIANT,
             },
           }
-        : {
-            name: 'ListingPage',
-            params: { id, slug },
-          })}
+        : sessionRoute(listing))}
       ariaLabel={intl.formatMessage(
         { id: 'ManageListingCard.screenreader.viewListing' },
         { title }
@@ -250,7 +249,13 @@ export const ManageListingCard = props => {
 
         <div className={css.mainInfo}>
           <div className={css.titleWrapper}>
-            <LinkedListingTitle state={state} id={id} slug={slug} title={title} />
+            <LinkedListingTitle
+              state={state}
+              id={id}
+              slug={slug}
+              title={title}
+              listing={currentListing}
+            />
           </div>
         </div>
 
@@ -271,6 +276,15 @@ export const ManageListingCard = props => {
             listing={currentListing}
             listingTypeConfig={listingTypeConfig}
           />
+
+          {/* "Copy session link": her session's readable address, once the server has made it. */}
+          {state === LISTING_STATE_PUBLISHED && hasReadableSessionLink(currentListing) ? (
+            <CopyLinkButton
+              {...sessionRoute(currentListing)}
+              labelId="CoachProfile.copySessionLink"
+              className={classNames(css.manageLink, css.copyLinkButton)}
+            />
+          ) : null}
         </div>
       </div>
     </div>

@@ -19,6 +19,53 @@ working session. Do not put secrets in this folder; it is synced to Claude.ai.
 
 ---
 
+## HANDOFF — 2026-12-01 (coach profile page redesign, readable links)
+
+**Branch / PR:** `coach-profile`, one PR against `main` (after #58, merged).
+
+**What changed (the effect first)**
+1. **A coach's profile page is the approved design** (`docs/design/coach-profile/`, copied from the canvas): maroon hero (sticker photo, up to six floating lived-experience tags, "Hi, I'm **Maya.**", pronouns, her title, the review badge, first credential, location and languages, a one-line intro, "See Maya's sessions" and "Message Maya"), "Book a session with **Maya.**" with session cards, "What her clients **say.**", "Maya's **story.**" with "How she coaches", "Tools she uses" and "Quick facts", and the lavender "Ask her first" band. Clients keep the template's profile page. Phone and desktop both built.
+2. **`SessionCard` is a shared component** (`src/components/SessionCard/`): maroon or forest, "SIGNATURE SESSION", a chip per length, title bold after the last comma, "YOU LEAVE WITH" + `outcome_1`, "from $60" or the exact price, "Next: Sat 5 Dec", the round arrow, tilt and pink arrow on hover. Find a coach can reuse it as it is.
+3. **Readable links.** `/coach/maya-r` and `/coach/maya-r/get-clear-on-your-next-career-move`, rendered server-side with the right title and canonical URL. Slugs in Postgres (`coach_slugs`, `session_slugs`), made when a coach publishes her first session (on publish, on saving her profile, by the one-minute loop, and by a backfill script). Old `/u/{id}` and `/l/{slug}/{id}` links 301 to them; a rename makes a new slug and the old ones keep redirecting forever; coaches cannot edit slugs. Links across the app now use them (cards, search, session page, checkout, booking page, My sessions, map, avatar).
+4. **Copy links:** "Copy your link" on her own profile, "Copy session link" on each published session in My sessions (each appears once the server has made the slug).
+5. **Photos:** the grey avatars in the inbox, on reviews and in the profile form preview are now the sticker with initials (`PersonPhoto`).
+
+**Render Shell (after this deploys).** Coaches who already have a published session get their slugs from the loop within a minute of the deploy, but run the backfill so you can read what it will do first:
+```bash
+node scripts/coach-slugs-backfill.js --dry-run
+```
+It prints one line per coach (`userId`, `coachSlug`, the sessions' slugs) and totals; clashes read `maya-r-2`. If it looks right:
+```bash
+node scripts/coach-slugs-backfill.js --apply
+```
+Safe to run again (it skips what is done). It needs `DATABASE_URL` and the Integration API credentials, both already on the service. Nothing to change in Console, Postmark or the transaction process.
+
+**What I could not match or did differently (judgement calls in bold)**
+- **"+N more" tags:** the design shows six places and no overflow; a coach with more than six lived-experience answers shows the first six and the rest are not on the page.
+- **LinkedIn and Instagram buttons:** there is one `sociallink` field, so one round button (its icon chosen by the address). The design shows both.
+- **"Usually replies within a day"** is not on the page (the canvas note says to cut it without real data).
+- **Message needs a session to hang on** (the marketplace's message is a transaction on a listing). The Message buttons and the "Ask her first" band use her first bookable session, else any published one; with **no published session at all they are not shown** (you asked only for the sessions section and its button to hide). They are not shown on her own profile either.
+- **Review cards name the session** from the review's `listing`. I could not check the API accepts `include: listing` on reviews from here; if it refuses, the query falls back to the old one and cards show only the month. Worth a look on Dev.
+- **Sitemap** still lists `/l/{id}` (which now redirects). **Emails** link only to the booking page, never a profile or session, so there was nothing to change. The coach's own edit links keep the old addresses.
+- **Inbox avatar** is no longer a link to the person's profile.
+- **Local development has no Postgres**, so readable pages and redirects cannot be opened locally; the screenshots are from the styleguide examples. The SSR path (`server/dataLoader.js`) is tested with a fake store but **not exercised end to end until it is on Dev**.
+- The `Page` title is "{Name}, coach | {marketplace}"; change `CoachProfile.schemaTitle` if you prefer another.
+
+**Screenshots** (styleguide, sample data; reference only, not committed; sent with this report): desktop with reviews and a photo, desktop new coach (no reviews), phone, and no bookable session (`/styleguide/c/CoachProfile/<example>/raw?bare=1`: `WithReviewsAndPhoto`, `NewCoachNoReviews`, `OneReviewNoScore`, `NoBookableSessions`, `OwnProfileCopyLink`).
+
+**Tests:** slug making (accents, `ß`/`ø`, clashes, fallbacks), ensure/rename (old slug kept, comes back, never given away), sync (copies, no-op second time, dry run plans clashes), redirects (old links, renamed, working pages left alone, query string kept, database down), resolve endpoints, the server loading step, the route components (not found, loading, params), the profile page (sections hidden with no reviews and with no bookable sessions, score only from three reviews, only clients' reviews, hero tags capped at six, pronouns, own profile), `SessionCard` (price rule, chips, links), `slugLinks`. `yarn format-ci` clean; client 1692 and server 1210 tests pass. The Inbox snapshots were updated (120): only the avatar markup changed.
+
+**Dev test steps**
+1. After the deploy and the backfill, open a coach's profile from Find a coach: the address should read `/coach/{name}-{initial}`. Open her old `/u/{id}` address: it should land on the new one.
+2. Open one of her session cards: `/coach/{name}-{initial}/{title-words}`; the old `/l/...` address redirects to it. View the page source: the `<title>` and the canonical link carry the new address.
+3. As a coach, change your name on the profile page, wait a minute, open the new address (works) and the old (redirects). Change a session's title: same.
+4. A coach with no session yet: her profile at `/u/{id}` still works (no slug until she publishes).
+5. Profile page, desktop and phone: tags round the photo, badge ("New to Revie" with no reviews), cards, "Next:" date, "Ask her first" opens the message box (signed in), signed out sends you to sign up. With one or two reviews no average anywhere; with three the average shows.
+6. Your own profile: "Copy your link" copies the full address. My sessions: "Copy session link" under a published session.
+7. Inbox, a review, and the profile photo preview in "Edit your profile" show the sticker with initials where there is no photo.
+
+---
+
 ## HANDOFF — 2026-11-30 (booking panel sticky behaviour, after PR #57)
 
 **Branch / PR:** `panel-sticky`, one PR against `main`.

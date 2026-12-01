@@ -1,0 +1,183 @@
+/*
+ * The session card. Values are the approved design's (docs/design/coach-profile/, Cards and Main):
+ * 28px corners, 28px padding, TT Commons 30px title, a 56px round arrow. Two kinds, alternating down
+ * a grid: maroon with lavender, and forest with chartreuse.
+ */
+
+.card {
+  --tilt: 0deg;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 360px;
+  padding: 28px 28px 24px;
+  border-radius: 28px;
+  text-decoration: none;
+  transition: transform 200ms, box-shadow 200ms;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: none;
+    transform: rotate(var(--tilt)) translateY(-4px);
+    box-shadow: 0 16px 40px rgba(49, 4, 22, 0.14);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--revieLavender);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+}
+
+.maroon {
+  background: var(--revieMaroon);
+  color: var(--revieCream);
+
+  &:hover {
+    color: var(--revieCream);
+  }
+
+  & .leaveLabel,
+  & .price {
+    color: var(--revieLavender);
+  }
+
+  & .go {
+    background: var(--revieLavender);
+    color: var(--revieMaroon);
+  }
+}
+
+.forest {
+  background: var(--revieGreen);
+  color: var(--reviePeriwinkle);
+
+  &:hover {
+    color: var(--reviePeriwinkle);
+  }
+
+  & .leaveLabel,
+  & .price {
+    color: var(--revieChartreuse);
+  }
+
+  & .go {
+    background: var(--revieChartreuse);
+    color: var(--revieGreen);
+  }
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.label {
+  font-family: var(--fontFamilySecondary);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+}
+
+.chip {
+  padding: 3px 11px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--borderRadiusPill);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--fontFamilyHeadline);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+
+  & b {
+    font-weight: 700;
+  }
+}
+
+.leave {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.leaveLabel {
+  font-family: var(--fontFamilySecondary);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(239, 238, 237, 0.25);
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.price {
+  font-family: var(--fontFamilyHeadline);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.next {
+  font-size: 14px;
+}
+
+.go {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--borderRadiusPill);
+  transition: background-color 150ms;
+}
+
+.card:hover .go,
+.card:focus-visible .go {
+  background: var(--reviePink);
+  color: var(--revieMaroon);
+}

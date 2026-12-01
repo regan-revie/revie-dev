@@ -85,6 +85,7 @@ import * as SessionSetupCard from './components/OrderPanel/SessionSetupCard/Sess
 import * as NylasBookingForm from './components/OrderPanel/NylasBookingForm/NylasBookingForm.example';
 import * as SessionPage from './containers/ListingPage/SessionPage/SessionPage.example';
 import * as RevieBookingPanel from './components/OrderPanel/RevieBookingPanel.example';
+import * as CoachProfile from './containers/ProfilePage/CoachProfile/CoachProfile.example';
 import * as CoachPhoto from './components/CoachPhoto/CoachPhoto.example';
 import * as CheckoutPage from './containers/CheckoutPage/CheckoutPage.example';
 import * as BookingConfirmation from './containers/TransactionPage/BookingConfirmation/BookingConfirmation.example';
@@ -248,6 +249,7 @@ export {
   NylasBookingForm,
   SessionPage,
   RevieBookingPanel,
+  CoachProfile,
   CoachPhoto,
   CheckoutPage,
   BookingConfirmation,

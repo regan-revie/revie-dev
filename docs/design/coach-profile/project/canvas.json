@@ -1,0 +1,90 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-18T17:35:00Z"
+ },
+ "title": "Revie coach profile \u2014 desktop & phone",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "title": "Desktop \u2014 coach profile (signed in)",
+   "expand": "fill"
+  },
+  "Phone.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Phone \u2014 coach profile (scroll inside)"
+  },
+  "Cards.dc.html": {
+   "x": 1520,
+   "y": 964,
+   "w": 1200,
+   "h": 620,
+   "title": "Session cards \u2014 two kinds"
+  },
+  "Grid.dc.html": {
+   "x": 1520,
+   "y": 1704,
+   "w": 1104,
+   "h": 1900,
+   "title": "Session grid \u2014 3 and 4 sessions"
+  },
+  "Reviews.dc.html": {
+   "x": 0,
+   "y": 3020,
+   "w": 1440,
+   "h": 3500,
+   "title": "Desktop \u2014 coach profile once she has reviews",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Phone.dc.html",
+  "Cards.dc.html",
+  "Grid.dc.html",
+  "Reviews.dc.html"
+ ],
+ "notes": {
+  "n1": {
+   "x": 1990,
+   "y": 0,
+   "w": 360,
+   "fill": "orange",
+   "text": "Coach traits (lived experience, languages, location, communication style, tools) live on her profile and are copied onto her sessions by the server (planning chat, Nov 18). The profile reads them directly."
+  },
+  "n2": {
+   "x": 1990,
+   "y": 320,
+   "w": 360,
+   "fill": "blue",
+   "text": "Cold start: works with one session. Reviews stay hidden until the first one; 'New to Revie' shows instead. 'Usually replies within a day' needs real data: cut it if we can't measure it."
+  },
+  "n3": {
+   "x": 1520,
+   "y": 3700,
+   "w": 360,
+   "fill": "green",
+   "text": "With reviews: rating badge replaces 'New to Revie' and links down. Reviews band goes right after her sessions: proof sits next to the thing you're buying. Only clients' reviews of the coach show."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Revie",
+   "namespace": "revie",
+   "artifact": "https://claude.ai/artifact/6fdEvFtcDe6SSj1sPsbnZD",
+   "version": null,
+   "copiedAt": "2026-11-18T17:35:00Z"
+  }
+ ]
+}

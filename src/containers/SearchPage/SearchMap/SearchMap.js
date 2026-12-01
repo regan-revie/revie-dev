@@ -5,7 +5,6 @@ import classNames from 'classnames';
 import { useConfiguration } from '../../../context/configurationContext';
 import { useRouteConfiguration } from '../../../context/routeConfigurationContext';
 import { createResourceLocatorString } from '../../../util/routes';
-import { createSlug } from '../../../util/urlHelpers';
 import { propTypes } from '../../../util/types';
 import { obfuscatedCoordinates, getMapProviderApiAccess } from '../../../util/maps';
 
@@ -14,6 +13,7 @@ import * as searchMapMapbox from './SearchMapWithMapbox';
 import * as searchMapGoogleMaps from './SearchMapWithGoogleMaps';
 import ReusableMapContainer from './ReusableMapContainer';
 import css from './SearchMap.module.css';
+import { sessionRoute } from '../../../util/slugLinks';
 
 const REUSABLE_MAP_HIDDEN_HANDLE = 'reusableMapHidden';
 
@@ -87,11 +87,9 @@ export class SearchMapComponent extends Component {
   createURLToListing(listing) {
     const routes = this.props.routeConfiguration;
 
-    const id = listing.id.uuid;
-    const slug = createSlug(listing.attributes.title);
-    const pathParams = { id, slug };
+    const { name, params } = sessionRoute(listing);
 
-    return createResourceLocatorString('ListingPage', routes, pathParams, {});
+    return createResourceLocatorString(name, routes, params, {});
   }
 
   onListingClicked(listings) {

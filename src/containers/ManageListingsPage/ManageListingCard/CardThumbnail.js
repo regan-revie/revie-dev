@@ -30,6 +30,7 @@ import {
 
 import Overlay from './Overlay';
 import css from './CardThumbnail.module.css';
+import { sessionRoute } from '../../../util/slugLinks';
 
 /**
  * Returns whether to show the out-of-stock overlay for a manage listing card.
@@ -337,8 +338,7 @@ const CardThumbnail = props => {
   const isLinked = !overlayType;
   const linkProps = isLinked
     ? {
-        name: 'ListingPage',
-        params: { id: listingId.uuid, slug },
+        ...sessionRoute(listing),
         ariaLabel: intl.formatMessage(
           { id: 'ManageListingCard.screenreader.viewListing' },
           { title }

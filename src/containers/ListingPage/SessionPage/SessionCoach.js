@@ -23,6 +23,7 @@ import {
 } from './sessionPageHelpers';
 
 import css from './SessionSections.module.css';
+import { profileRoute } from '../../../util/slugLinks';
 
 const LinkedInIcon = () => (
   <svg
@@ -157,11 +158,7 @@ const SessionCoach = ({ author, userFields, afterReviews = false }) => {
               {pronouns ? <span className={css.quotePronouns}>{pronouns}</span> : null}
             </figcaption>
             {author?.id ? (
-              <NamedLink
-                name="ProfilePage"
-                params={{ id: author.id.uuid }}
-                className={css.profileButton}
-              >
+              <NamedLink {...profileRoute(author)} className={css.profileButton}>
                 <FormattedMessage id="SessionPage.seeProfileButton" values={{ name }} />
                 <ChevronRight />
               </NamedLink>

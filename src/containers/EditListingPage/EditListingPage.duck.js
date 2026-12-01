@@ -27,6 +27,7 @@ import {
 } from '../../ducks/stripeConnectAccount.duck';
 import { fetchCurrentUser } from '../../ducks/user.duck';
 import { executeFileUpload } from '../../util/fileHelpers';
+import { slugsSyncMe } from '../../util/api';
 
 const { UUID } = sdkTypes;
 
@@ -338,6 +339,10 @@ const publishListingPayloadCreator = ({ listingId }, { dispatch, rejectWithValue
     .then(response => {
       // Add the created listing to the marketplace data
       dispatch(addMarketplaceEntities(response));
+      // Revie: a coach gets her readable address when she publishes her first session. Fire and
+      // forget: the server loop gives it within a minute, so a failure here must never turn a
+      // published session into an error.
+      slugsSyncMe().catch(() => null);
       return response;
     })
     .catch(e => {
