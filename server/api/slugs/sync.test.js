@@ -1,9 +1,9 @@
 const { createMemoryStore } = require('./memoryStore');
 const { syncCoachSlugs } = require('./sync');
 
-const author = (id, firstName, lastName, publicData = {}) => ({
+const author = (id, firstName, lastName, publicData = {}, displayName) => ({
   id: { uuid: id },
-  attributes: { profile: { firstName, lastName, publicData } },
+  attributes: { profile: { firstName, lastName, displayName, publicData } },
 });
 const listing = (id, title, publicData = {}) => ({
   id: { uuid: id },
@@ -109,5 +109,61 @@ describe('syncCoachSlugs', () => {
     ]);
     expect(next.calls.listings).toHaveLength(1);
     expect(next.calls.profile).toHaveLength(0);
+  });
+});
+
+describe('syncCoachSlugs: the display name drives the coach slug', () => {
+  it('builds it from the display name and copies it onto the profile and sessions', async () => {
+    const store = createMemoryStore();
+    const { calls } = await run(store, author('u1', 'Devika', 'Bose', {}, 'Dev'), [
+      listing('l1', 'Career clarity'),
+    ]);
+    expect(await store.getCurrentCoachSlug('u1')).toBe('dev');
+    expect(calls.profile).toEqual([{ publicData: { coachSlug: 'dev' } }]);
+    expect(calls.listings[0].publicData).toEqual({
+      sessionSlug: 'career-clarity',
+      coachSlug: 'dev',
+    });
+  });
+
+  it('on a display-name change makes the new slug current, re-copies it, and keeps the old redirecting', async () => {
+    const store = createMemoryStore();
+    await run(store, author('u1', 'Julia', 'Stone', {}, 'Julia S.'), [listing('l1', 'Clarity')]);
+
+    const { result, calls } = await run(
+      store,
+      author('u1', 'Julia', 'Stone', { coachSlug: 'julia-s' }, 'Julia Stone'),
+      [listing('l1', 'Clarity', { coachSlug: 'julia-s', sessionSlug: 'clarity' })]
+    );
+    expect(result.coach).toMatchObject({
+      slug: 'julia-stone',
+      renamed: true,
+      previous: 'julia-s',
+    });
+    expect(calls.profile).toEqual([{ publicData: { coachSlug: 'julia-stone' } }]);
+    expect(calls.listings[0].publicData).toEqual({ coachSlug: 'julia-stone' });
+    expect(await store.findCoachBySlug('julia-s')).toEqual({
+      userId: 'u1',
+      currentSlug: 'julia-stone',
+    });
+    expect(await store.findSessionBySlugs('julia-s', 'clarity')).toMatchObject({
+      listingId: 'l1',
+      coachSlug: 'julia-stone',
+    });
+  });
+
+  it('moves an existing coach whose slug was first name + initial, when her display name differs', async () => {
+    const store = createMemoryStore();
+    // Made by the first version, which had no display name in it.
+    await run(store, author('u1', 'Devika', 'Bose'), [listing('l1', 'Clarity')]);
+    expect(await store.getCurrentCoachSlug('u1')).toBe('devika-b');
+
+    const { result } = await run(
+      store,
+      author('u1', 'Devika', 'Bose', { coachSlug: 'devika-b' }, 'Dev'),
+      [listing('l1', 'Clarity', { coachSlug: 'devika-b', sessionSlug: 'clarity' })]
+    );
+    expect(result.coach).toMatchObject({ slug: 'dev', previous: 'devika-b', renamed: true });
+    expect(await store.findCoachBySlug('devika-b')).toEqual({ userId: 'u1', currentSlug: 'dev' });
   });
 });

@@ -1,6 +1,6 @@
 /**
  * Give every coach who already has a published session her readable address (/coach/maya-r and
- * /coach/maya-r/her-session), and copy it onto her profile and sessions. Run on the Render Shell (it
+ * /coach/maya-r/her-session, built from her public display name), and copy it onto her profile and sessions. Run on the Render Shell (it
  * has the database and the Integration API credentials), or locally through
  * `op run --env-file=.env --`.
  *
@@ -8,7 +8,8 @@
  *   node scripts/coach-slugs-backfill.js --apply     write them
  *
  * One of the two is required; there is no default, so it can never write by accident. Safe to run
- * again: a coach and session already done are skipped. The report shows user and listing ids and the
+ * again: a coach and session already done are skipped. A coach whose slug differs from what her display
+ * name gives gets the new slug as current (row shows previousCoachSlug) and the old one keeps redirecting. The report shows user and listing ids and the
  * slugs, no emails or secrets. Whichever environment the credentials belong to is the one this changes.
  */
 

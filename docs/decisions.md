@@ -7,6 +7,14 @@ Newest at the top. When the planning project settles something, it produces a `#
 
 ---
 
+### DECISION: A coach's link is built from her public display name
+**Date:** Dec 1, 2026
+**Decision:** Supersedes the first-name-and-initial rule in "Readable links for coaches and sessions" below. A coach's slug is her **public display name** (the name shown on her profile), lowercase, accents stripped: "Dev" is `/coach/dev`, "Julia S." is `/coach/julia-s`. Only when she has no display name (or it has no usable letters) does it fall back to first name + last initial. A clash still gets `-2`, `-3`. A coach whose existing slug differs gets the new one as current and the old one keeps redirecting; changing the display name later does the same.
+**Why:** The link should read like the name her clients see on her profile, not like a name she may not have chosen to show.
+**Affects:** `server/api/slugs/slugify.js` (`coachSlugBase`), `ensure.js`, `sync.js`; `docs/tech-constraints.md` "The coach profile page and readable links". Session slugs are unchanged.
+
+---
+
 ### DECISION: Readable links for coaches and sessions
 **Date:** Dec 1, 2026
 **Decision:** A coach's profile is `/coach/{first-name}-{last-initial}` (lowercase, accents stripped; a clash gets `-2`, `-3`) and a session is `/coach/{coach-slug}/{session-slug}` (from its title, unique per coach). The slug is stored in our Postgres and made when a coach publishes her first session. These URLs render the pages themselves (server-side, with the right title and canonical URL); the old `/u/{id}` and `/l/{slug}/{id}` links 301 to them. A rename makes a new slug and the old ones keep redirecting forever. Coaches cannot edit a slug. Every place Revie links to a profile or session uses the new address; there is a "Copy your link" control on a coach's own profile and "Copy session link" on each of her sessions.

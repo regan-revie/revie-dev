@@ -18,20 +18,25 @@ const {
 const MAX_CLAIM_TRIES = 5;
 
 /**
- * @returns {Promise<{slug: string, changed: boolean, renamed: boolean}>} `changed` is true when the
- *   current slug is not the one we had (new, or renamed); `renamed` when she had one before.
+ * The coach's slug starts from her public display name (slugify.js). Changing the display name, or
+ * the first time this runs for a coach whose slug was made another way, is a rename: the new slug
+ * becomes the current one and the old one stays and redirects.
+ *
+ * @returns {Promise<{slug: string, changed: boolean, renamed: boolean, previous: string|null}>}
+ *   `changed` is true when the current slug is not the one we had (new, or renamed); `renamed` when
+ *   she had one before, and `previous` is that one.
  */
-const ensureCoachSlug = async ({ store, userId, firstName, lastName }) => {
-  const base = coachSlugBase(firstName, lastName) || FALLBACKS.coach;
+const ensureCoachSlug = async ({ store, userId, displayName, firstName, lastName }) => {
+  const base = coachSlugBase({ displayName, firstName, lastName }) || FALLBACKS.coach;
   const current = await store.getCurrentCoachSlug(userId);
   if (current && isVariantOf(current, base)) {
-    return { slug: current, changed: false, renamed: false };
+    return { slug: current, changed: false, renamed: false, previous: current };
   }
 
   // A name she once had, now back (Maya R. -> Maya S. -> Maya R.): take the old slug back.
   const earlier = (await store.coachSlugsOfUser(userId)).find(s => isVariantOf(s, base));
   if (earlier && (await store.claimCoachSlug(userId, earlier))) {
-    return { slug: earlier, changed: true, renamed: Boolean(current) };
+    return { slug: earlier, changed: true, renamed: Boolean(current), previous: current };
   }
 
   for (let attempt = 0; attempt < MAX_CLAIM_TRIES; attempt += 1) {
@@ -39,7 +44,7 @@ const ensureCoachSlug = async ({ store, userId, firstName, lastName }) => {
     const slug = await firstFreeSlug(base, async s => Boolean(await store.coachSlugOwner(s)));
     // eslint-disable-next-line no-await-in-loop
     if (await store.claimCoachSlug(userId, slug)) {
-      return { slug, changed: true, renamed: Boolean(current) };
+      return { slug, changed: true, renamed: Boolean(current), previous: current };
     }
   }
   throw new Error(`could not find a free coach slug for ${base}`);
