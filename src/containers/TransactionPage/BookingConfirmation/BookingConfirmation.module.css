@@ -318,6 +318,11 @@
   border-top: 1px solid rgba(49, 4, 22, 0.14);
 }
 
+/* "Refunded −$X", under what was paid: the same weight, in the green of money that came back. */
+.paymentRefund {
+  color: var(--revieGreen);
+}
+
 /* ---------- Cancelled ---------- */
 
 .cancelled {
@@ -325,71 +330,38 @@
   flex-direction: column;
   gap: 14px;
   box-sizing: border-box;
-  padding: 32px;
-  border: 1px solid rgba(49, 4, 22, 0.16);
+  padding: 28px;
   border-radius: var(--borderRadiusLarge);
-}
-
-.cancelledTitle {
-  margin: 0;
-  font-family: var(--fontFamilyHeadline);
-  font-weight: 700;
-  font-size: 24px;
-  letter-spacing: normal;
+  background-color: var(--revieMaroon);
+  color: var(--revieCream);
 }
 
 .cancelledText {
   margin: 0;
+  font-size: 16px;
 }
 
-.cancelledActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.cancelledNote {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.8;
 }
 
-.primaryLink,
-.outlineLink,
 .lavenderLink {
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  min-height: 52px;
-  padding: 0 26px;
+  min-height: 48px;
+  padding: 0 22px;
   border-radius: var(--borderRadiusPill);
   font-family: var(--fontFamilySecondary);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: 1px;
   text-decoration: none;
   text-transform: uppercase;
 }
 
-.primaryLink {
-  background-color: var(--revieMaroon);
-  color: var(--revieCream);
-
-  &:hover {
-    background-color: var(--reviePink);
-    color: var(--revieMaroon);
-    text-decoration: none;
-  }
-}
-
-.outlineLink {
-  padding: 0 24px;
-  border: 1.5px solid var(--revieMaroon);
-  color: var(--revieMaroon);
-
-  &:hover {
-    background-color: var(--reviePink);
-    color: var(--revieMaroon);
-    text-decoration: none;
-  }
-}
-
-.primaryLink:focus-visible,
-.outlineLink:focus-visible,
 .lavenderLink:focus-visible,
 .prepButton:focus-visible {
   outline: 3px solid var(--revieLavender);
@@ -474,7 +446,7 @@
   gap: 12px;
 }
 
-.activity {
+.reviews {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -483,11 +455,35 @@
   border-top: 1px solid rgba(49, 4, 22, 0.16);
 }
 
-.activityTitle {
+.reviewsTitle {
   margin: 0;
   font-family: var(--fontFamilySecondary);
   font-weight: 500;
   font-size: 13px;
   letter-spacing: 1.4px;
   text-transform: uppercase;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.reviewStar {
+  width: 14px;
+  height: 14px;
+  margin-right: 2px;
+}
+
+.reviewWho {
+  font-family: var(--fontFamilyHeadline);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.reviewText {
+  margin: 0;
+  font-size: 15px;
 }

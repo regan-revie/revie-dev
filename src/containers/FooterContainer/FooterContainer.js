@@ -1,43 +1,14 @@
 import React from 'react';
-import { useConfiguration } from '../../context/configurationContext';
-import loadable from '@loadable/component';
 
-const SectionBuilder = loadable(
-  () => import(/* webpackChunkName: "SectionBuilder" */ '../PageBuilder/PageBuilder'),
-  {
-    resolveComponent: components => components.SectionBuilder,
-  }
-);
+import ReviFooter from '../../components/ReviFooter/ReviFooter';
 
-const FooterComponent = () => {
-  const { footer = {}, topbar } = useConfiguration();
-
-  // If footer asset is not set, let's not render Footer at all.
-  if (Object.keys(footer).length === 0) {
-    return null;
-  }
-
-  // The footer asset does not specify sectionId or sectionType. However, the SectionBuilder
-  // expects sectionId and sectionType in order to identify the section. We add those
-  // attributes here before passing the asset to SectionBuilder.
-  const footerSection = {
-    ...footer,
-    sectionId: 'footer',
-    sectionType: 'footer',
-    linkLogoToExternalSite: topbar?.logoLink,
-  };
-
-  return <SectionBuilder sections={[footerSection]} />;
-};
-
-// NOTE: if you want to add dynamic data to FooterComponent,
-//       you could just connect this FooterContainer to Redux Store
-//
-// const mapStateToProps = state => {
-//   const { currentUser } = state.user;
-//   return { currentUser };
-// };
-// const FooterContainer = compose(connect(mapStateToProps))(FooterComponent);
-// export default FooterContainer;
+/**
+ * The footer every page shows (checkout has its own one-line footer and does not use this).
+ *
+ * Revie: this used to render the footer from Console's hosted assets through the SectionBuilder,
+ * which gave the template's footer. It is now Revie's own (components/ReviFooter), the same on every
+ * page, so there is nothing to fetch and nothing in Console to keep in step.
+ */
+const FooterComponent = () => <ReviFooter />;
 
 export default FooterComponent;

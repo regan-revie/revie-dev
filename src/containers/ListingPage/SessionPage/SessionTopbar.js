@@ -251,7 +251,7 @@ const SessionTopbar = () => {
       />
       <header className={css.bar}>
         <NamedLink
-          name="LandingPage"
+          name="SearchPage"
           className={css.logo}
           ariaLabel={intl.formatMessage({ id: 'SessionTopbar.home' })}
         >

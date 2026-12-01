@@ -1038,7 +1038,6 @@ export const TransactionPageComponent = props => {
       reviewButtons={
         stateData.showActionButtons ? renderActionButtons(actionButtonContainer) : null
       }
-      activityFeed={activityFeedNode}
       onCancelledOnCalendar={onTransactionCancelledOnCalendar}
     />
   ) : null;
