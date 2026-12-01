@@ -6,48 +6,28 @@
  * a calendar is connected. This is what covers "a coach just published a session" and any profile
  * edit made somewhere the sync endpoint was not called (the Sharetribe Console, a failed request).
  *
- * Idempotent: a listing already carrying its coach's traits costs nothing beyond the query.
+ * Idempotent: a listing already carrying its coach's traits costs nothing beyond the query, and the
+ * job runner shares that query with the other listing loops (server/jobs/publishedListings.js).
  */
 
 const log = require('../../log');
 const integration = require('../nylas/integration');
 const { syncListingsFromProfile } = require('./sync');
+const { publishedListingsByCoach } = require('./backfill');
 
-const PER_PAGE = 100;
-const MAX_PAGES = 10;
 const RETRY_FAILED_AFTER_MS = 10 * 60 * 1000;
 
 const failedAt = new Map();
 
-const indexIncludedUsers = included =>
-  (included || [])
-    .filter(r => r.type === 'user')
-    .reduce((byId, user) => ({ ...byId, [user.id.uuid]: user }), {});
-
-const runTraitSync = async ({ now = Date.now() } = {}) => {
+/** `getListingsByCoach`: `sdk => Promise<Map(userId -> {author, listings})>`; defaults to a fresh query. */
+const runTraitSync = async ({
+  now = Date.now(),
+  getListingsByCoach = publishedListingsByCoach,
+} = {}) => {
   const sdk = integration.getIntegrationSdk();
   if (!sdk) return { skipped: true };
 
-  const byCoach = new Map();
-  for (let page = 1; page <= MAX_PAGES; page += 1) {
-    // eslint-disable-next-line no-await-in-loop
-    const response = await sdk.listings.query({
-      states: 'published',
-      include: ['author'],
-      perPage: PER_PAGE,
-      page,
-    });
-    const users = indexIncludedUsers(response.data.included);
-    response.data.data.forEach(listing => {
-      const authorId = listing.relationships?.author?.data?.id?.uuid;
-      const author = users[authorId];
-      if (!author) return;
-      const entry = byCoach.get(authorId) || { author, listings: [] };
-      entry.listings.push(listing);
-      byCoach.set(authorId, entry);
-    });
-    if (page >= (response.data.meta?.totalPages || 1)) break;
-  }
+  const byCoach = await getListingsByCoach(sdk);
 
   const summary = { coaches: byCoach.size, listingsUpdated: 0, failed: 0 };
   for (const [userId, { author, listings }] of byCoach) {
