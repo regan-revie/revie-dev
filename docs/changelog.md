@@ -53,6 +53,24 @@ Without running it, the one-minute loop moves them over within a few minutes of 
 
 ---
 
+## HANDOFF — 2026-12-01 (cutover runbook, revised: Pacific times, usage-based pricing, API credits)
+
+**Branch / PR:** `cutover-runbook`, PR 60 (still docs only).
+
+**What changed**
+- `docs/cutover-runbook.md`: Dec 14 (section 5) rewritten in Pacific time, window 06:00 to 11:00 PT (14:00 to 19:00 UK), go/no-go gate 08:30 PT, with the exact Sharetribe switch (Console, Build, Advanced, Hosting mode, Custom code mode; then General, Domain, Marketplace URL) and the DNS change (CNAME `platform` from `proxy.mysharetribe.com` to Render). The Extend upgrade is gone (T6, T12, the Extend row, every "after Extend"); `go-live-plan.md` line 17 corrected to match.
+- Decisions D1 to D9 recorded as answered (D8 pending booking numbers). D3 option A became task T11 (Dev back on the US Sandbox, six steps, Dec 7, including deleting Dev's destination and test grant from the EU app). D4: coaches write their own outcomes, no import script, wording in both coach emails. T29: NEWYEAR15 has no total cap.
+- New section 12: API credit estimate from Sharetribe's credit table. The four polling loops cost about 864,000 of the 1,000,000 monthly credits (three of them run the same listings query every minute); the promo recheck adds 8,640 a month per paid use. New tasks T45 (read Dev and Live usage in Console, Dec 2), T46 (the polling PR, merged by Dec 8) and T47 (watch window on Dec 14).
+
+**What's next**
+- Regan: T1 (ticket, now without Extend), T2, T45 today and tomorrow; booking numbers for D8 by Dec 4.
+- Claude: T46 (shared listings query every 2 minutes, sweeper every 2 minutes, promo recheck hourly), the `render.yaml` one-line change for D3 (T11 step 1), T4 once given Live's public client id.
+
+**Blocked / needs a decision**
+- D8. Sharetribe's answer on whether a process push needs Custom code mode (it would move T18 to Dec 14).
+
+---
+
 ## HANDOFF — 2026-12-01 (cutover runbook: plan only, no code)
 
 **Branch / PR:** `cutover-runbook`, one docs-only PR against `main`.
