@@ -310,7 +310,7 @@ A session that starts less than 48 hours from now cannot be moved, and cancellin
 - **Contrast scan:** `scripts/audit-css.js` reads the stylesheets; for inherited backgrounds, run a script in the page that walks each text element, resolves the effective background and compares it with docs/brand.md's approved pairings. Disabled controls are exempt from AA.
 
 ## House rules for the repo
-- **Until the Dec 14 cutover, edit Dev's Console directly. No Test → Dev copies.** Test stays a mirror of Live; a copy would replace Dev's cream wordmark, turn off file attachments and change listing approval. Every Dev-only Console change is logged in `go-live-plan.md` under "Dev-only Console changes to apply to Test and Live at cutover", and applied to Test and Live together at cutover. (This replaces the older "change Test, then copy forward" rule until then.)
+- **Until the Dec 21 cutover (moved from Dec 14), edit Dev's Console directly. No Test → Dev copies.** Test stays a mirror of Live; a copy would replace Dev's cream wordmark, turn off file attachments and change listing approval. Every Dev-only Console change is logged in `go-live-plan.md` under "Dev-only Console changes to apply to Test and Live at cutover", and applied to Test and Live together at cutover. (This replaces the older "change Test, then copy forward" rule until then.)
 - Use `npx flex-cli` for every flex-cli command and always pass `--marketplace revie1-dev` for Dev. Never push a process to Test or Live without being told to.
 - Don't patch core template logic (e.g. `CustomLinksMenu.js`) to fix styling. Prefer additive files so upstream merges stay clean.
 - Branch for anything global.

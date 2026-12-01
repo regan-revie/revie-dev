@@ -4,24 +4,24 @@ The working copy lives in the planning project's "Revie go-live plan" doc. This 
 
 *Last updated: 2026-10-28*
 
-**Dates:** Live cutover Dec 14 (confirmed) · code freeze Dec 19 · public launch Jan 1, 2027.
+**Dates:** Live cutover **Mon Dec 21** (moved from Dec 14 on Dec 1) · code freeze **Sat Dec 26** · public launch **Fri Jan 8, 2027**.
 **Calendars:** Google only at launch; Outlook later, no date.
 **Scope:** see "Launch scope for Jan 1, 2027" in `decisions.md`.
-**Cutover steps, dated and owned:** `docs/cutover-runbook.md` (Dec 1 to Dec 14, hour by hour on the day, smoke tests, rollback). The Console change log below stays the source for *what* changes; the runbook says *when*.
+**Cutover steps, dated and owned:** `docs/cutover-runbook.md` (Dec 1, then Dec 9 to Dec 21, hour by hour on the day, smoke tests, rollback). The Console change log below stays the source for *what* changes; the runbook says *when*.
 
 ## Phases
 1. **Start the slow things (by Oct 26):** Nylas EU production app; Revie's own Google OAuth credentials; submit Google verification; merge `revie-design-tokens`; Console primary button colour to `#310416` (done); Postmark account, heyrevie.com DNS verification and DPA.
 2. **Foundations (Oct 27 – Nov 9):** consistency pass, including the 68 unapproved colour pairings (booking path first: date picker, WeeklyCalendar); fix the topbar render loop; recovery when booking creation fails after payment; session lengths via Sharetribe price variations (one session, several lengths; booking UI, availability, booking creation and working-hours check use the chosen length; drop the `length` field); fix Sharetribe built-in emails (coach "new request" wording, missing fixed-length body text; Sharetribe keeps booked, failed and expired); Sharetribe keeps the booked, failed, expired, cancellation (refunded) and money-paid emails, Postmark sends late-cancellation, reschedule and reminder emails (not Klaviyo), and Nylas's own emails are off, using Postmark hosted templates so Regan can edit copy; Klaviyo is marketing only.
 3. **Coach self-serve (Nov 3 – Nov 23):** calendar screens (connect, choose calendar, enable a session); working hours, one schedule per coach, enforced at booking time; onboarding order: sign up → create session → connect calendar → set hours → payout details → publish; block publishing until calendar and hours are set; listing approval on; coach cancel and reschedule.
 4. **Booking-path redesign (starts week of Oct 28, runs to Dec 7):** the coach profile redesign starts now, ahead of the original Nov 10 date; browse follows, opening with a few recommended coaches and a "Help me choose" link before the full list; then checkout → confirmation; replace biketribe hero and social images. Until cutover, a hand-run "Help me choose" form on the Live search page and heyrevie.com routes clients to Regan for personal matches.
-5. **Production setup (Dec 1 – Dec 13):** no plan upgrade (Sharetribe moved Revie to usage-based pricing, so there is no Extend step; custom code is switched on in Console on Dec 14, see `cutover-runbook.md`); production Render service and Postgres (Frankfurt); production secrets from 1Password; DNS for platform.heyrevie.com; webhooks to production URL; Live Console branding and fields; conversion tracking with cookie consent; check the Zapier zap; email existing Live coaches.
-6. **Soft launch (Dec 14 – Dec 31):** cut over; real end-to-end bookings; 3–5 coaches onboard themselves; rollback plan confirmed with Sharetribe.
+5. **Production setup (Dec 1, then Dec 9 – Dec 20; Regan is away Dec 2 – 8):** no plan upgrade (Sharetribe moved Revie to usage-based pricing, so there is no Extend step; custom code is switched on in Console on Dec 21, see `cutover-runbook.md`); production Render service and Postgres (Frankfurt); production secrets from 1Password; DNS for platform.heyrevie.com; webhooks to production URL; Live Console branding and fields; conversion tracking with cookie consent; check the Zapier zap; email existing Live coaches.
+6. **Soft launch (Dec 21 – Jan 7):** cut over; real end-to-end bookings; 3–5 coaches onboard themselves; rollback plan confirmed with Sharetribe.
 
 If November slips, cut in this order: tracking, reminder email, browse polish. Never cut payment-failure recovery.
 
 ## Dev-only Console changes to apply to Test and Live at cutover
 
-Until Dec 14 the new platform's Console changes are made directly in Dev (see "Edit Dev's Console directly until cutover" in `decisions.md`). Test stays a mirror of Live. At cutover everything below is applied to Test and Live together. Add to this list every time a Dev-only Console change is made.
+Until Dec 21 the new platform's Console changes are made directly in Dev (see "Edit Dev's Console directly until cutover" in `decisions.md`). Test stays a mirror of Live. At cutover everything below is applied to Test and Live together. Add to this list every time a Dev-only Console change is made.
 
 **Found by comparing Dev with Test on Oct 28** (hosted assets; names only):
 - [ ] Branding: `logo` (Dev's cream desktop wordmark; **Live must keep the maroon one until it runs this codebase**, see CLAUDE.md) and `loginBackgroundImage`.

@@ -7,6 +7,14 @@ Newest at the top. When the planning project settles something, it produces a `#
 
 ---
 
+### DECISION: Cutover moved one week: Live on Dec 21, announce Jan 8
+**Date:** Dec 1, 2026
+**Decision:** Switch Live to this codebase on Monday Dec 21 (06:00 to 11:00 Pacific), code freeze Saturday Dec 26, public announcement Friday Jan 8, 2027. Supersedes the dates in "Cut over Live on Dec 14, announce Jan 1" below; every date in `docs/cutover-runbook.md` moved one week except Dec 1's. Live takes 0 bookings a week, so existing sessions pausing at the cutover costs nothing (runbook D8). Page views are unknown but small; the credit estimate uses 5,000 a month.
+**Why:** Regan is away Dec 2 to 8 and nothing in the plan needs her then; the preparation runs Dec 9 to 18.
+**Affects:** `docs/cutover-runbook.md`, `docs/go-live-plan.md`, `CLAUDE.md` and `docs/tech-constraints.md` (the "until the cutover, edit Dev's Console directly" rule now ends Dec 21). Christmas Day is the Friday after the cutover, so support at Sharetribe, Nylas, Postmark and Stripe is thinner for the first week, and the soft launch is Dec 21 to Jan 7. NEWYEAR15 still expires 1 Feb 2027 (T29), which now leaves three and a half weeks after the announcement; revisit before Dec 18.
+
+---
+
 ### DECISION: A coach's link is built from her public display name
 **Date:** Dec 1, 2026
 **Decision:** Supersedes the first-name-and-initial rule in "Readable links for coaches and sessions" below. A coach's slug is her **public display name** (the name shown on her profile), lowercase, accents stripped: "Dev" is `/coach/dev`, "Julia S." is `/coach/julia-s`. Only when she has no display name (or it has no usable letters) does it fall back to first name + last initial. A clash still gets `-2`, `-3`. A coach whose existing slug differs gets the new one as current and the old one keeps redirecting; changing the display name later does the same.
