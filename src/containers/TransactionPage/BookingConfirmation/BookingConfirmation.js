@@ -122,14 +122,7 @@ const BookingConfirmation = props => {
   );
 
   if (state.kind === 'confirming' || state.kind === 'declined') {
-    return (
-      <StatePanel
-        kind={state.kind}
-        coachFirstName={coachFirstName}
-        listingId={listingId}
-        listingTitle={listingTitle}
-      />
-    );
+    return <StatePanel kind={state.kind} coachFirstName={coachFirstName} listing={listing} />;
   }
 
   const isCancelled = state.kind === 'cancelled';
@@ -163,8 +156,7 @@ const BookingConfirmation = props => {
                 kind={state.cancel}
                 coachFirstName={coachFirstName}
                 refundText={totalText}
-                listingId={listingId}
-                listingTitle={listingTitle}
+                listing={listing}
               />
             ) : null}
 

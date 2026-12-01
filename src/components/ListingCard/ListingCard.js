@@ -20,6 +20,7 @@ import {
 import { getListingCardTranslations } from './ListingCard.helpers';
 
 import css from './ListingCard.module.css';
+import { sessionRoute } from '../../util/slugLinks';
 
 const LazyImage = lazyLoadWithDimensions(ResponsiveImage, { loadAfterInitialRendering: 3000 });
 
@@ -149,12 +150,7 @@ export const ListingCard = props => {
     : null;
 
   return (
-    <NamedLink
-      className={classes}
-      name="ListingPage"
-      params={{ id, slug }}
-      ariaLabel={cardAriaLabel}
-    >
+    <NamedLink className={classes} {...sessionRoute(listing)} ariaLabel={cardAriaLabel}>
       {showListingImage ? (
         <ListingCardImage
           renderSizes={renderSizes}

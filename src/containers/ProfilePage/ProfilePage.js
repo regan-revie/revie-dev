@@ -51,6 +51,8 @@ import { isNeverPublicUserField } from '../../util/userFieldPolicy';
 import TopbarContainer from '../../containers/TopbarContainer/TopbarContainer';
 import FooterContainer from '../../containers/FooterContainer/FooterContainer';
 import NotFoundPage from '../../containers/NotFoundPage/NotFoundPage';
+import CoachProfile from './CoachProfile/CoachProfile';
+import { isCoachProfile } from './CoachProfile/profileHelpers';
 
 import css from './ProfilePage.module.css';
 
@@ -461,6 +463,21 @@ export const ProfilePageComponent = props => {
     // This preview of the profile page is not rendered on server-side
     // and the first pass on client-side should render the same UI.
     return null;
+  }
+
+  // A coach's profile is the redesigned page (CoachProfile/); clients keep the template's own.
+  // Not for the pending-approval preview, which is handled above and renders nothing here.
+  if (!isPreview && isCoachProfile(profileUser)) {
+    return (
+      <CoachProfile
+        user={profileUser}
+        listings={rest.listings}
+        reviews={rest.reviews}
+        currentUser={currentUser}
+        isOwnProfile={!!isCurrentUser}
+        scrollingDisabled={scrollingDisabled}
+      />
+    );
   }
 
   // This is rendering normal profile page (not preview for pending-approval)

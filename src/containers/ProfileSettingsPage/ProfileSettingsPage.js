@@ -24,6 +24,7 @@ import ProfileSettingsForm from './ProfileSettingsForm/ProfileSettingsForm';
 
 import { updateProfile, uploadImage } from './ProfileSettingsPage.duck';
 import css from './ProfileSettingsPage.module.css';
+import { profileRoute } from '../../util/slugLinks';
 
 const onImageUploadHandler = (values, fn) => {
   const { id, imageId, file } = values;
@@ -33,7 +34,7 @@ const onImageUploadHandler = (values, fn) => {
 };
 
 const ViewProfileLink = props => {
-  const { userUUID, isUnauthorizedUser } = props;
+  const { userUUID, isUnauthorizedUser, user } = props;
   return userUUID && isUnauthorizedUser ? (
     <NamedLink
       className={css.profileLink}
@@ -43,7 +44,10 @@ const ViewProfileLink = props => {
       <FormattedMessage id="ProfileSettingsPage.viewProfileLink" />
     </NamedLink>
   ) : userUUID ? (
-    <NamedLink className={css.profileLink} name="ProfilePage" params={{ id: userUUID }}>
+    <NamedLink
+      className={css.profileLink}
+      {...(user ? profileRoute(user) : { name: 'ProfilePage', params: { id: userUUID } })}
+    >
       <FormattedMessage id="ProfileSettingsPage.viewProfileLink" />
     </NamedLink>
   ) : null;
@@ -179,7 +183,11 @@ export const ProfileSettingsPageComponent = props => {
               <FormattedMessage id="ProfileSettingsPage.heading" />
             </H3>
 
-            <ViewProfileLink userUUID={user?.id?.uuid} isUnauthorizedUser={isUnauthorizedUser} />
+            <ViewProfileLink
+              userUUID={user?.id?.uuid}
+              user={user}
+              isUnauthorizedUser={isUnauthorizedUser}
+            />
           </div>
           {profileSettingsForm}
         </div>

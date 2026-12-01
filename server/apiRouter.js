@@ -24,6 +24,8 @@ const nylasAvailability = require('./api/nylas/availabilityEndpoint');
 const nylasEnableListing = require('./api/nylas/enableListing');
 const nylasSyncMe = require('./api/nylas/syncMe');
 const coachTraitsSyncMe = require('./api/coachTraits/syncMe');
+const slugsSyncMe = require('./api/slugs/syncMe');
+const { resolveCoach, resolveSession } = require('./api/slugs/resolveEndpoints');
 const nylasCreateBooking = require('./api/nylas/createBookingEndpoint');
 const nylasCancelBooking = require('./api/nylas/cancelBookingEndpoint');
 const nylasRescheduleBooking = require('./api/nylas/rescheduleBookingEndpoint');
@@ -108,6 +110,12 @@ router.post('/nylas/enable-listing', nylasEnableListing);
 router.post('/nylas/sync-me', nylasSyncMe);
 // Copies the coach's profile traits (language, location, ...) onto their listings so search can filter on them.
 router.post('/coach-traits/sync-me', coachTraitsSyncMe);
+
+// Readable links (/coach/maya-r, /coach/maya-r/her-session): give the logged-in coach hers now, and
+// let the pages ask whose a slug is. See server/api/slugs/.
+router.post('/slugs/sync-me', slugsSyncMe);
+router.get('/slugs/coach/:slug', resolveCoach);
+router.get('/slugs/session/:coachSlug/:sessionSlug', resolveSession);
 
 // The call that actually creates the Nylas booking, once a client's payment is confirmed. See
 // server/api/nylas/createBookingEndpoint.js for why this exists at all.

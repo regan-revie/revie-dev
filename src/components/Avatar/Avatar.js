@@ -13,6 +13,7 @@ import { isUserAuthorized } from '../../util/userHelpers';
 import { ResponsiveImage, IconBannedUser, NamedLink } from '../../components/';
 
 import css from './Avatar.module.css';
+import { profileRoute } from '../../util/slugLinks';
 
 // Responsive image sizes hint
 const AVATAR_SIZES = '40px';
@@ -87,7 +88,7 @@ export const Avatar = props => {
           params: { id: avatarUser.id.uuid, variant },
         }
       : avatarUser.id
-      ? { name: 'ProfilePage', params: { id: avatarUser.id.uuid } }
+      ? profileRoute(avatarUser)
       : { name: 'ProfileBasePage' };
   const hasProfileImage = avatarUser.profileImage && avatarUser.profileImage.id;
   const profileLinkEnabled = !disableProfileLink;

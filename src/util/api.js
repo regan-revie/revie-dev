@@ -186,6 +186,26 @@ export const nylasBookingStatus = ({ transactionId, links = false }) => {
   });
 };
 
+// Whose a readable address is: /coach/{slug} and /coach/{slug}/{session}. See server/api/slugs/ and
+// src/ducks/slugs.duck.js. Both answer 404 for an address nobody has.
+export const slugResolveCoach = slug =>
+  request(`/api/slugs/coach/${encodeURIComponent(slug)}`, {
+    method: methods.GET,
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+export const slugResolveSession = (coachSlug, sessionSlug) =>
+  request(
+    `/api/slugs/session/${encodeURIComponent(coachSlug)}/${encodeURIComponent(sessionSlug)}`,
+    { method: methods.GET, headers: { 'Content-Type': 'application/json' } }
+  );
+
+// "Give me my readable links now": called after a coach publishes a session or saves her profile.
+// See server/api/slugs/syncMe.js. A failure is harmless: the server's loop does it within a minute.
+export const slugsSyncMe = () => {
+  return post('/api/slugs/sync-me', {});
+};
+
 // Fetch transaction line items from the local API endpoint.
 //
 // See `server/api/transaction-line-items.js` to see what data should

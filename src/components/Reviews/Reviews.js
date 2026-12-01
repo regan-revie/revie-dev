@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import { useIntl } from '../../util/reactIntl';
 import { propTypes } from '../../util/types';
 
-import { Avatar, ReviewRating, UserDisplayName } from '../../components';
+import { PersonPhoto, ReviewRating, UserDisplayName } from '../../components';
 
 import css from './Reviews.module.css';
 
@@ -16,7 +16,7 @@ const Review = props => {
 
   return (
     <div className={css.review}>
-      <Avatar className={css.avatar} user={review.author} />
+      <PersonPhoto className={css.avatar} user={review.author} width={44} />
       <div>
         <ReviewRating
           rating={review.attributes.rating}

@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import classNames from 'classnames';
 
 import { FormattedMessage, useIntl } from '../../../util/reactIntl';
-import { createSlug } from '../../../util/urlHelpers';
 import { CoachPhoto, IconSpinner, NamedLink } from '../../../components';
 import { IconPrep } from '../../ListingPage/SessionPage/SessionIcons';
 import { safeExternalUrl } from '../../ListingPage/SessionPage/sessionPageHelpers';
 
 import css from './BookingConfirmation.module.css';
+import { sessionRoute } from '../../../util/slugLinks';
 
 const boldTag = chunks => <b>{chunks}</b>;
 
@@ -232,7 +232,7 @@ export const PaymentBox = ({ sessionPriceText, promoCode, discountText, totalTex
  * coach cancelled, and the client is refunded in full. 'unknown': cancelled, and the outcome is
  * not known yet.
  */
-export const CancelledSection = ({ kind, coachFirstName, refundText, listingId, listingTitle }) => {
+export const CancelledSection = ({ kind, coachFirstName, refundText, listing }) => {
   const showRefund = kind === 'refunded' || kind === 'coach';
   const againId =
     kind === 'coach' ? 'BookingConfirmation.bookAnotherTime' : 'BookingConfirmation.bookAgain';
@@ -250,11 +250,7 @@ export const CancelledSection = ({ kind, coachFirstName, refundText, listingId, 
         />
       </p>
       <div className={css.cancelledActions}>
-        <NamedLink
-          name="ListingPage"
-          params={{ id: listingId, slug: createSlug(listingTitle || '') }}
-          className={css.primaryLink}
-        >
+        <NamedLink {...sessionRoute(listing)} className={css.primaryLink}>
           <FormattedMessage id={againId} values={{ name: coachFirstName }} />
         </NamedLink>
         <NamedLink name="SearchPage" className={css.outlineLink}>
@@ -270,7 +266,7 @@ export const CancelledSection = ({ kind, coachFirstName, refundText, listingId, 
  * paying, a few seconds) and "Uh-oh! That one **didn't go through.**" (the time was taken, or the
  * payment was not finished: not charged, with a way to pick another time).
  */
-export const StatePanel = ({ kind, coachFirstName, listingId, listingTitle }) => (
+export const StatePanel = ({ kind, coachFirstName, listing }) => (
   <section className={css.stateBand} data-testid={`state-${kind}`}>
     <div className={css.stateCard}>
       {kind === 'confirming' ? (
@@ -296,11 +292,7 @@ export const StatePanel = ({ kind, coachFirstName, listingId, listingTitle }) =>
           <p className={css.stateText}>
             <FormattedMessage id="BookingConfirmation.declinedText" />
           </p>
-          <NamedLink
-            name="ListingPage"
-            params={{ id: listingId, slug: createSlug(listingTitle || '') }}
-            className={css.lavenderLink}
-          >
+          <NamedLink {...sessionRoute(listing)} className={css.lavenderLink}>
             <FormattedMessage id="BookingConfirmation.pickAnotherTime" />
           </NamedLink>
         </>

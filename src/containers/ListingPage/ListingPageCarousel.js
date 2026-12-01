@@ -53,6 +53,7 @@ import SessionOutcomesSection from '../../components/SessionOutcomes/SessionOutc
 
 import css from './ListingPage.module.css';
 import sessionCss from './SessionPage/SessionPage.module.css';
+import { profileRoute } from '../../util/slugLinks';
 
 const MIN_LENGTH_FOR_LONG_WORDS_IN_TITLE = 16;
 
@@ -270,6 +271,7 @@ export const ListingPageComponent = props => {
               <SessionGoodToKnow
                 firstName={firstNameOf(authorDisplayName)}
                 authorId={ensuredAuthor?.id?.uuid}
+                author={ensuredAuthor}
               />
             </div>
 
@@ -281,11 +283,7 @@ export const ListingPageComponent = props => {
                 authorLink={
                   // The coach's own page: the template linked to an author section lower down, which
                   // the redesigned page no longer has.
-                  <NamedLink
-                    className={css.authorNameLink}
-                    name="ProfilePage"
-                    params={{ id: ensuredAuthor?.id?.uuid }}
-                  >
+                  <NamedLink className={css.authorNameLink} {...profileRoute(ensuredAuthor)}>
                     {authorDisplayName}
                   </NamedLink>
                 }

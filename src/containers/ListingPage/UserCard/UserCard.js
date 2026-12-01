@@ -10,6 +10,7 @@ import { propTypes } from '../../../util/types';
 import { AvatarLarge, NamedLink, InlineTextButton } from '../../../components';
 
 import css from './UserCard.module.css';
+import { profileRoute } from '../../../util/slugLinks';
 
 // Approximated collapsed size so that there are ~three lines of text
 // in the desktop layout in the author section of the ListingPage.
@@ -143,7 +144,7 @@ const UserCard = props => {
 
   const links = ensuredUser.id ? (
     <p className={linkClasses}>
-      <NamedLink className={css.link} name="ProfilePage" params={{ id: ensuredUser.id.uuid }}>
+      <NamedLink className={css.link} {...profileRoute(ensuredUser)}>
         <FormattedMessage id="UserCard.viewProfileLink" />
       </NamedLink>
       {separator}

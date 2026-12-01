@@ -17,7 +17,6 @@ import { ensureTransaction } from '../../util/data';
 import { formatMoney } from '../../util/currency';
 import { getDefaultTimeZoneOnBrowser } from '../../util/dates';
 import { isInsideFreeWindow } from '../../util/freeCancellationWindow';
-import { createSlug } from '../../util/urlHelpers';
 import { nylasCreateBooking, promoCheck } from '../../util/api';
 import {
   isTransactionInitiateListingNotFoundError,
@@ -63,6 +62,7 @@ import { formatDiscount, subjectWillOf } from './RevieCheckout/checkoutFormat';
 
 import css from './CheckoutPage.module.css';
 import revieCss from './RevieCheckout/RevieCheckout.module.css';
+import { sessionRoute } from '../../util/slugLinks';
 
 // Stripe PaymentIntent statuses, where user actions are already completed
 // https://stripe.com/docs/payments/payment-intents/status
@@ -613,10 +613,7 @@ export const CheckoutPageWithPayment = props => {
   );
 
   const listingLink = (
-    <NamedLink
-      name="ListingPage"
-      params={{ id: listing?.id?.uuid, slug: createSlug(listingTitle) }}
-    >
+    <NamedLink {...sessionRoute(listing)}>
       <FormattedMessage id="CheckoutPage.errorlistingLinkText" />
     </NamedLink>
   );
@@ -625,10 +622,7 @@ export const CheckoutPageWithPayment = props => {
   // the available times afresh when it opens (NylasBookingForm asks the server on mount) and starts
   // with no time picked, so this is also how the times are refreshed.
   const pickAnotherTimeLink = (
-    <NamedLink
-      name="ListingPage"
-      params={{ id: listing?.id?.uuid, slug: createSlug(listingTitle) }}
-    >
+    <NamedLink {...sessionRoute(listing)}>
       <FormattedMessage id="CheckoutPage.pickAnotherTimeLinkText" />
     </NamedLink>
   );
@@ -760,11 +754,7 @@ export const CheckoutPageWithPayment = props => {
     <Page title={title} scrollingDisabled={scrollingDisabled}>
       <CheckoutTopbar />
       <main className={revieCss.main}>
-        <NamedLink
-          name="ListingPage"
-          params={{ id: listing?.id?.uuid, slug: createSlug(listingTitle) }}
-          className={revieCss.back}
-        >
+        <NamedLink {...sessionRoute(listing)} className={revieCss.back}>
           <svg
             aria-hidden="true"
             focusable="false"
@@ -795,6 +785,7 @@ export const CheckoutPageWithPayment = props => {
             <CheckoutSummary
               listingTitle={listingTitle}
               listingId={listing?.id}
+              listing={listing}
               author={author}
               coachName={coachName}
               coachFirstName={coachFirstName}

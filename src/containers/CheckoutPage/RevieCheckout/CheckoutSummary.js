@@ -2,7 +2,6 @@ import React from 'react';
 
 import { FormattedMessage, useIntl } from '../../../util/reactIntl';
 import { CoachPhoto, NamedLink } from '../../../components';
-import { createSlug } from '../../../util/urlHelpers';
 import { isInsideFreeWindow } from '../../../util/freeCancellationWindow';
 import { splitAfterLastComma } from '../../ListingPage/SessionPage/sessionPageHelpers';
 import {
@@ -19,6 +18,7 @@ import {
 } from './checkoutFormat';
 
 import css from './CheckoutSummary.module.css';
+import { profileRoute, sessionRoute } from '../../../util/slugLinks';
 
 /**
  * The checkout's booking summary: the maroon card (docs/design/checkout/ Main and Phone). The coach's
@@ -52,6 +52,7 @@ const CheckoutSummary = props => {
   const {
     listingTitle,
     listingId,
+    listing,
     author,
     coachName,
     coachFirstName,
@@ -96,11 +97,7 @@ const CheckoutSummary = props => {
               id="CheckoutPage.summaryWith"
               values={{
                 name: author?.id ? (
-                  <NamedLink
-                    name="ProfilePage"
-                    params={{ id: author.id.uuid }}
-                    className={css.link}
-                  >
+                  <NamedLink {...profileRoute(author)} className={css.link}>
                     {coachName}
                   </NamedLink>
                 ) : (
@@ -122,8 +119,7 @@ const CheckoutSummary = props => {
               </b>
               {' · '}
               <NamedLink
-                name="ListingPage"
-                params={{ id: listingId?.uuid, slug: createSlug(listingTitle) }}
+                {...sessionRoute(listing)}
                 to={{ search: findNewTimeSearch({ priceVariantName, startMs, timeZone }) }}
                 className={css.link}
               >

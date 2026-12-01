@@ -7,6 +7,7 @@ import { IconVideoCall, IconPaying, IconCancelling, IconCalendarStar } from './S
 import { Band, Headline } from './SessionParts';
 
 import css from './SessionSections.module.css';
+import { profileRoute } from '../../../util/slugLinks';
 
 /**
  * "Good to know": the four things a client wants settled before booking - how the session happens,
@@ -14,7 +15,7 @@ import css from './SessionSections.module.css';
  * policy, the same for every coach and session (48 hours is the cancellation and move limit, see
  * docs/tech-constraints.md), so the words are fixed rather than read from the session.
  */
-const SessionGoodToKnow = ({ firstName, authorId }) => {
+const SessionGoodToKnow = ({ firstName, authorId, author }) => {
   const intl = useIntl();
   const cards = [
     { id: 'meet', Icon: IconVideoCall },
@@ -49,7 +50,10 @@ const SessionGoodToKnow = ({ firstName, authorId }) => {
         ))}
       </div>
       {authorId ? (
-        <NamedLink name="ProfilePage" params={{ id: authorId }} className={css.allSessions}>
+        <NamedLink
+          {...(author ? profileRoute(author) : { name: 'ProfilePage', params: { id: authorId } })}
+          className={css.allSessions}
+        >
           <FormattedMessage id="SessionPage.allSessions" values={{ name: firstName }} />
         </NamedLink>
       ) : null}

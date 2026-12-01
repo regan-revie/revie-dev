@@ -181,6 +181,14 @@
   }
 }
 
+.copyLinkButton {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
 .manageLinksSeparator {
   margin: 0 3px 0 3px;
 }

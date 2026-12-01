@@ -2,6 +2,8 @@ import React from 'react';
 import loadable from '@loadable/component';
 
 import getPageDataLoadingAPI from '../containers/pageDataLoadingAPI';
+import { CoachProfileRoute, CoachSessionRoute } from '../containers/SlugRoutes/SlugRouteComponents';
+import { loadViaCoachSlug, loadViaSessionSlug } from '../containers/SlugRoutes/slugRouteLoaders';
 import NotFoundPage from '../containers/NotFoundPage/NotFoundPage';
 import PreviewResolverPage from '../containers/PreviewResolverPage/PreviewResolverPage';
 
@@ -225,6 +227,31 @@ const routeConfiguration = (layoutConfig, accessControlConfig) => {
       auth: true,
       component: ProfilePage,
       loadData: pageDataLoadingAPI.ProfilePage.loadData,
+    },
+
+    // Readable addresses: /coach/maya-r (her profile) and /coach/maya-r/her-session (a session).
+    // They render the same pages as /u/{id} and /l/{slug}/{id}, which now redirect here. The slug
+    // table is on the server (server/api/slugs/); see src/containers/SlugRoutes/.
+    {
+      path: '/coach/:coachSlug',
+      name: 'CoachProfilePage',
+      ...authForPrivateMarketplace,
+      component: CoachProfileRoute,
+      extraProps: { Page: ProfilePage },
+      slugKind: 'coach',
+      loadData: loadViaCoachSlug(pageDataLoadingAPI.ProfilePage.loadData),
+    },
+    {
+      path: '/coach/:coachSlug/:sessionSlug',
+      name: 'CoachSessionPage',
+      ...authForPrivateMarketplace,
+      component: CoachSessionRoute,
+      extraProps: { Page: ListingPage },
+      slugKind: 'session',
+      loadData: loadViaSessionSlug(pageDataLoadingAPI.ListingPage.loadData),
+      prioritizeLibraryLoading: {
+        map: true,
+      },
     },
     {
       path: '/profile-settings',

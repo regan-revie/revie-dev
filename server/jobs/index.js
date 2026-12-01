@@ -11,6 +11,7 @@ const { runReconcile } = require('../api/nylas/reconcile');
 const { runGrantHealthCheck } = require('../api/nylas/grantHealth');
 const { runTraitSync } = require('../api/coachTraits/reconcileTraits');
 const { runPromoReconcile } = require('../api/promo/reconcile');
+const { runSlugSync } = require('../api/slugs/reconcile');
 const { resolveMissingEventIds } = require('../api/nylas/eventIdBackfill');
 const { processDueEventCancellations } = require('../api/nylas/calendarEventSync');
 const {
@@ -123,6 +124,25 @@ const start = () => {
     }
   };
 
+  // Readable links: every coach with a published session gets /coach/{slug}, and her sessions
+  // /coach/{slug}/{session}, kept right when a name or title changes (server/api/slugs/reconcile.js).
+  // Its own flag and timer, like the traits pass, so no other job can hold it up.
+  let syncingSlugs = false;
+  const slugsTick = async () => {
+    if (syncingSlugs) return;
+    syncingSlugs = true;
+    try {
+      const result = await runSlugSync();
+      if (result.changed > 0 || result.failed > 0) {
+        console.log('[jobs] slugs', JSON.stringify(result)); // eslint-disable-line no-console
+      }
+    } catch (e) {
+      log.error(e, 'slug-sync-loop-failed', {});
+    } finally {
+      syncingSlugs = false;
+    }
+  };
+
   // Promo code uses follow their bookings: counted when paid, given back when the payment never
   // completed or the client was refunded in full (server/api/promo/reconcile.js). Its own flag.
   let reconcilingPromos = false;
@@ -170,6 +190,8 @@ const start = () => {
   setInterval(reconcileTick, SWEEP_EVERY_MS).unref();
   setTimeout(traitsTick, FIRST_SWEEP_AFTER_MS + 30 * 1000).unref();
   setInterval(traitsTick, SWEEP_EVERY_MS).unref();
+  setTimeout(slugsTick, FIRST_SWEEP_AFTER_MS + 40 * 1000).unref();
+  setInterval(slugsTick, SWEEP_EVERY_MS).unref();
   setTimeout(grantTick, 3 * 60 * 1000).unref();
   setInterval(grantTick, 60 * 60 * 1000).unref();
   setTimeout(promoTick, FIRST_SWEEP_AFTER_MS + 45 * 1000).unref();
