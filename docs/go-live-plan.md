@@ -7,6 +7,7 @@ The working copy lives in the planning project's "Revie go-live plan" doc. This 
 **Dates:** Live cutover Dec 14 (confirmed) · code freeze Dec 19 · public launch Jan 1, 2027.
 **Calendars:** Google only at launch; Outlook later, no date.
 **Scope:** see "Launch scope for Jan 1, 2027" in `decisions.md`.
+**Cutover steps, dated and owned:** `docs/cutover-runbook.md` (Dec 1 to Dec 14, hour by hour on the day, smoke tests, rollback). The Console change log below stays the source for *what* changes; the runbook says *when*.
 
 ## Phases
 1. **Start the slow things (by Oct 26):** Nylas EU production app; Revie's own Google OAuth credentials; submit Google verification; merge `revie-design-tokens`; Console primary button colour to `#310416` (done); Postmark account, heyrevie.com DNS verification and DPA.

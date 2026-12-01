@@ -19,6 +19,29 @@ working session. Do not put secrets in this folder; it is synced to Claude.ai.
 
 ---
 
+## HANDOFF — 2026-12-01 (cutover runbook: plan only, no code)
+
+**Branch / PR:** `cutover-runbook`, one docs-only PR against `main`.
+
+**What changed**
+- New `docs/cutover-runbook.md`: a dated, owned checklist from Dec 1 to Dec 14 (who, where, how to check), the Dec 14 hour-by-hour order, smoke tests, rollback, the production environment variable names, and the Live Console change list sorted into "additive, Dec 11" and "visible, at the flip". One pointer line added to `docs/go-live-plan.md`. Nothing run, nothing in Console, Render, Nylas, Postmark or Sharetribe changed.
+
+**Where the runbook departs from the brief (decisions D1 to D9 in it)**
+- No Stripe webhook exists in our code, so there is none to register; Sharetribe handles Stripe's events.
+- Live needs release-7 only, not 3 to 6 (D1).
+- Dev and production share one Nylas application, so each would receive the other's booking webhooks (D3).
+- Existing Live sessions stop being bookable on Dec 14 until each coach connects a calendar (D8).
+- Production boots with `DISABLE_BACKGROUND_JOBS=true`, because the background loops would otherwise start writing to Live listings before any dry run is read.
+
+**What's next**
+- Regan: open the Sharetribe support ticket and the status checks (T1, T2) today; decide D1 to D9 by the dates in the runbook.
+- Claude: T4 read-only Live config diff once given Live's public client id; T10 `render.prod.yaml`; D4's outcomes import script if chosen.
+
+**Blocked / needs a decision**
+- D3 (Nylas app sharing) by Dec 7, D4 and D8 by Dec 4.
+
+---
+
 ## HANDOFF — 2026-12-01 (coach profile page redesign, readable links)
 
 **Branch / PR:** `coach-profile`, one PR against `main` (after #58, merged).
