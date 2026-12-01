@@ -8,7 +8,7 @@
  * second Maya R. is shown as maya-r-2 exactly as --apply would give her.
  *
  * The report names coaches and sessions by id and shows only slugs. A slug contains the coach's first
- * name and last initial, which is public on her profile already.
+ * display name, which is public on her profile already.
  */
 
 const { publishedListingsByCoach } = require('../coachTraits/backfill');
@@ -45,6 +45,8 @@ const runSlugBackfill = async ({ sdk, store, dryRun }) => {
       rows.push({
         userId,
         coachSlug: result.coach?.slug,
+        // On a rename (display name differs from the slug she has): the one that will keep redirecting.
+        previousCoachSlug: result.coach?.renamed ? result.coach.previous : undefined,
         coachChanged: Boolean(result.coach?.changed),
         sessions: sessionsToChange.map(s => ({ listingId: s.listingId, sessionSlug: s.slug })),
         errors: result.errors.map(e => `${e.what}: ${e.error.message}`),

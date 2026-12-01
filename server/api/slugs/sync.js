@@ -52,6 +52,7 @@ const syncCoachSlugs = async ({
   const coach = await ensureCoachSlug({
     store,
     userId,
+    displayName: profile.displayName,
     firstName: profile.firstName,
     lastName: profile.lastName,
   });

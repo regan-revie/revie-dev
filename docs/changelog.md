@@ -19,6 +19,40 @@ working session. Do not put secrets in this folder; it is synced to Claude.ai.
 
 ---
 
+## HANDOFF — 2026-12-01 (coach links use the public display name)
+
+**Branch / PR:** `coach-slug-display-name`, one PR against `main` (follow-up to #59).
+
+**What changed**
+- A coach's link is now built from her **public display name**: "Dev" is `/coach/dev`, "Julia S." is `/coach/julia-s`. Lowercase, accents stripped, `-2`/`-3` on clashes. Only with no display name (or one with no usable letters) does it fall back to first name + last initial. Session links are unchanged.
+- A coach whose slug differs from what her display name gives (for example `devika-b` with the display name "Dev") gets the new slug as current and the old one keeps redirecting. Changing the display name later does the same, and she can take an earlier one back. Her real first or last name changing does not move the link while she has a display name.
+- Code: `coachSlugBase` now takes `{displayName, firstName, lastName}` (`server/api/slugs/slugify.js`), `ensureCoachSlug` and `syncCoachSlugs` pass `profile.displayName` in, and the backfill report shows `previousCoachSlug` on a rename. Nothing else changes: links across the app read the stored slug.
+- Tests: the display-name rule (as written, accents, long names, fallbacks), clashes, a rename keeping the old slug redirecting and reserved, taking an old one back, and an existing first-name-and-initial coach moving over.
+- Docs: `docs/decisions.md` (supersedes the first-name rule), `docs/tech-constraints.md`, `CLAUDE.md`.
+
+**Render Shell commands, after the deploy, to move existing coaches over**
+```
+node scripts/coach-slugs-backfill.js --dry-run
+```
+Read it: a coach whose link will change shows `"coachChanged":true`, her new `coachSlug` and `previousCoachSlug`. Then:
+```
+node scripts/coach-slugs-backfill.js --apply
+```
+Without running it, the one-minute loop moves them over within a few minutes of the deploy anyway; the dry run is for seeing the list first.
+
+**Dev test steps**
+1. After the backfill, open a coach's profile: the address is her display name (for "Julia S." `/coach/julia-s`).
+2. Open her old address (for example `/coach/julia-s-old-slug`, or her `/u/{id}`): it 301s to the new one.
+3. In Account settings change the display name, save, wait a minute, reload the profile: the address is the new name; the previous address still redirects.
+4. Change it back: the earlier address is current again.
+
+**Not exercised:** the database side runs only on a deploy (no local Postgres); the rule and the rename are tested against the in-memory store the backfill dry run also uses.
+
+**Blocked / needs a decision**
+- None. Judgement call: a display name that is long is cut at 60 characters at a word boundary.
+
+---
+
 ## HANDOFF — 2026-12-01 (cutover runbook: plan only, no code)
 
 **Branch / PR:** `cutover-runbook`, one docs-only PR against `main`.

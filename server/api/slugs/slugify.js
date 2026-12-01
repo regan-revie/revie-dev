@@ -1,7 +1,7 @@
 /**
  * Making readable URL names ("slugs") for coaches and sessions. Pure functions, no database.
  *
- *   a coach          /coach/maya-r            first name + last initial
+ *   a coach          /coach/maya-r            her public display name ("Maya R." -> maya-r, "Dev" -> dev)
  *   one of her sessions  /coach/maya-r/get-clear-on-your-next-career-move
  *
  * Both are lowercase, accents removed, anything that is not a letter or digit turned into a single
@@ -52,12 +52,14 @@ const clip = (slug, max) => {
   return (lastHyphen > 0 ? cut.slice(0, lastHyphen) : cut).replace(/-+$/, '');
 };
 
+// How long a coach slug may get (a display name can be a studio's whole name).
+const MAX_COACH_SLUG_LENGTH = 60;
+
 /**
- * The slug a coach starts from: first name, then the initial of the last name. `firstName` is what
- * the coach typed on sign-up; with no last name the slug is the first name alone. Returns '' when
- * neither gives a usable letter (the caller then falls back to 'coach').
+ * First name, then the initial of the last name ("Maya", "Roberts" -> maya-r). Only used when a coach
+ * has no display name to build her slug from. Returns '' when neither gives a usable letter.
  */
-const coachSlugBase = (firstName, lastName) => {
+const firstNameAndInitialBase = (firstName, lastName) => {
   // Only the first word of the first name ("Mary Jane" -> mary), and the first letter of the last
   // name's own first letter ("de la Cruz" -> d; the initial is of what the coach typed, not of the
   // "real" surname, which we cannot know).
@@ -65,6 +67,16 @@ const coachSlugBase = (firstName, lastName) => {
   const lastLetter = slugFromWords(lastName).charAt(0);
   return [first, lastLetter].filter(Boolean).join('-');
 };
+
+/**
+ * The slug a coach starts from: the public display name shown on her profile, as it is written
+ * ("Dev" -> dev, "Julia S." -> julia-s, "Zoë Élan" -> zoe-elan). Only when there is no display name,
+ * or it has no usable letters, does it fall back to first name + last initial. Returns '' when none
+ * of them gives a usable letter (the caller then falls back to 'coach').
+ */
+const coachSlugBase = ({ displayName, firstName, lastName } = {}) =>
+  clip(slugFromWords(displayName), MAX_COACH_SLUG_LENGTH) ||
+  firstNameAndInitialBase(firstName, lastName);
 
 /** The slug a session starts from: its title. '' when the title has no usable letters. */
 const sessionSlugBase = title => clip(slugFromWords(title), MAX_SESSION_SLUG_LENGTH);
@@ -95,9 +107,11 @@ module.exports = {
   toAscii,
   slugFromWords,
   coachSlugBase,
+  firstNameAndInitialBase,
   sessionSlugBase,
   isVariantOf,
   firstFreeSlug,
   FALLBACKS,
   MAX_SESSION_SLUG_LENGTH,
+  MAX_COACH_SLUG_LENGTH,
 };

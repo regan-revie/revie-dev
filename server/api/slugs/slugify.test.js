@@ -5,42 +5,83 @@ const {
   isVariantOf,
   firstFreeSlug,
   MAX_SESSION_SLUG_LENGTH,
+  MAX_COACH_SLUG_LENGTH,
 } = require('./slugify');
 
-describe('coachSlugBase: first name and last initial', () => {
+describe('coachSlugBase: first name and last initial (no display name)', () => {
   it('makes maya-r from Maya R. and from Maya Roberts', () => {
-    expect(coachSlugBase('Maya', 'R.')).toBe('maya-r');
-    expect(coachSlugBase('Maya', 'Roberts')).toBe('maya-r');
+    expect(coachSlugBase({ firstName: 'Maya', lastName: 'R.' })).toBe('maya-r');
+    expect(coachSlugBase({ firstName: 'Maya', lastName: 'Roberts' })).toBe('maya-r');
   });
 
   it('is lowercase with accents taken off', () => {
-    expect(coachSlugBase('Zoë', 'Élan')).toBe('zoe-e');
-    expect(coachSlugBase('Åsa', 'Öberg')).toBe('asa-o');
-    expect(coachSlugBase('José', 'Ñandú')).toBe('jose-n');
-    expect(coachSlugBase('Søren', 'Łukasz')).toBe('soren-l');
-    expect(coachSlugBase('Straße', 'Weiß')).toBe('strasse-w');
+    expect(coachSlugBase({ firstName: 'Zoë', lastName: 'Élan' })).toBe('zoe-e');
+    expect(coachSlugBase({ firstName: 'Åsa', lastName: 'Öberg' })).toBe('asa-o');
+    expect(coachSlugBase({ firstName: 'José', lastName: 'Ñandú' })).toBe('jose-n');
+    expect(coachSlugBase({ firstName: 'Søren', lastName: 'Łukasz' })).toBe('soren-l');
+    expect(coachSlugBase({ firstName: 'Straße', lastName: 'Weiß' })).toBe('strasse-w');
   });
 
   it('turns apostrophes, hyphens and spaces in the first name into one hyphen, and uses only its first word', () => {
-    expect(coachSlugBase("D'Angelo", 'Price')).toBe('d-angelo-p');
-    expect(coachSlugBase('Anne-Marie', 'Cole')).toBe('anne-marie-c');
-    expect(coachSlugBase('Mary Jane', 'Cole')).toBe('mary-c');
+    expect(coachSlugBase({ firstName: "D'Angelo", lastName: 'Price' })).toBe('d-angelo-p');
+    expect(coachSlugBase({ firstName: 'Anne-Marie', lastName: 'Cole' })).toBe('anne-marie-c');
+    expect(coachSlugBase({ firstName: 'Mary Jane', lastName: 'Cole' })).toBe('mary-c');
   });
 
   it('is the first name alone with no last name', () => {
-    expect(coachSlugBase('Maya', '')).toBe('maya');
-    expect(coachSlugBase('Maya', undefined)).toBe('maya');
-    expect(coachSlugBase('Maya', '   ')).toBe('maya');
+    expect(coachSlugBase({ firstName: 'Maya', lastName: '' })).toBe('maya');
+    expect(coachSlugBase({ firstName: 'Maya', lastName: undefined })).toBe('maya');
+    expect(coachSlugBase({ firstName: 'Maya', lastName: '   ' })).toBe('maya');
   });
 
   it('is empty when there is nothing usable, so the caller can fall back', () => {
-    expect(coachSlugBase('', '')).toBe('');
-    expect(coachSlugBase('李', '雷')).toBe('');
-    expect(coachSlugBase('😀', null)).toBe('');
+    expect(coachSlugBase({ firstName: '', lastName: '' })).toBe('');
+    expect(coachSlugBase({ firstName: '李', lastName: '雷' })).toBe('');
+    expect(coachSlugBase({ firstName: '😀', lastName: null })).toBe('');
   });
 
   it('never puts anything but a-z, 0-9 and hyphens in a slug', () => {
-    expect(coachSlugBase("O'Neil <script>", 'x/y')).toMatch(/^[a-z0-9-]+$/);
+    expect(coachSlugBase({ firstName: "O'Neil <script>", lastName: 'x/y' })).toMatch(
+      /^[a-z0-9-]+$/
+    );
+  });
+});
+
+describe('coachSlugBase: the public display name comes first', () => {
+  it('uses the display name as written', () => {
+    expect(coachSlugBase({ displayName: 'Dev', firstName: 'Devika', lastName: 'Bose' })).toBe(
+      'dev'
+    );
+    expect(coachSlugBase({ displayName: 'Julia S.' })).toBe('julia-s');
+    expect(coachSlugBase({ displayName: 'Maya R.', firstName: 'Maya', lastName: 'Roberts' })).toBe(
+      'maya-r'
+    );
+  });
+
+  it('strips accents and punctuation from it', () => {
+    expect(coachSlugBase({ displayName: 'Zoë Élan' })).toBe('zoe-elan');
+    expect(coachSlugBase({ displayName: "  D'Angelo  Price! " })).toBe('d-angelo-price');
+  });
+
+  it('falls back to first name + last initial when there is no display name or no usable letter in it', () => {
+    expect(coachSlugBase({ firstName: 'Maya', lastName: 'Roberts' })).toBe('maya-r');
+    expect(coachSlugBase({ displayName: '', firstName: 'Maya', lastName: 'Roberts' })).toBe(
+      'maya-r'
+    );
+    expect(coachSlugBase({ displayName: null, firstName: 'Maya', lastName: 'Roberts' })).toBe(
+      'maya-r'
+    );
+    expect(coachSlugBase({ displayName: '李 ☆', firstName: 'Maya', lastName: 'Roberts' })).toBe(
+      'maya-r'
+    );
+  });
+
+  it('is empty when nothing is usable, and never longer than the limit', () => {
+    expect(coachSlugBase({})).toBe('');
+    expect(coachSlugBase()).toBe('');
+    const long = coachSlugBase({ displayName: 'Word '.repeat(40) });
+    expect(long.length).toBeLessThanOrEqual(MAX_COACH_SLUG_LENGTH);
+    expect(long).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 });
 
