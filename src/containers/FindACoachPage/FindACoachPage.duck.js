@@ -9,22 +9,26 @@ import {
 } from '../../util/profileImageVariants';
 
 /**
- * Find a coach (/s): every published session in ONE listings query, with its author and her photo.
+ * Find a coach (/s): every published session in one listings query, with its author and her photo.
  * Everything else the page does (grouping by coach, the chips, the filters) happens in the browser on
- * this one answer, so tapping a chip costs nothing. There are well under 100 sessions; a hundred is
- * the most one request can return, and the page says so in the log if that day ever comes.
+ * this one answer, so tapping a chip costs nothing. A request returns at most 100 listings, so with
+ * more than that the remaining pages are fetched too (all at once, after the first says how many
+ * there are): no session is ever left out. Each page is one more query, 5 API credits.
+ * At most MAX_PAGES pages are read, a guard against a runaway count, not a limit anyone should meet.
  *
  * The router calls `loadData` on every change of the address, and every chip changes the address, so
  * the thunk's `condition` skips the request when the sessions are already here (this includes the
  * browser's first call after the server has rendered the page).
  */
 
-export const MAX_SESSIONS = 100;
+export const PER_PAGE = 100;
+export const MAX_PAGES = 20;
 // A visitor who leaves the page open and comes back gets a fresh list after this long.
 export const REUSE_FOR_MS = 5 * 60 * 1000;
 
-export const sessionsQueryParams = () => ({
-  perPage: MAX_SESSIONS,
+export const sessionsQueryParams = (page = 1) => ({
+  perPage: PER_PAGE,
+  page,
   include: ['author', 'author.profileImage'],
   'fields.listing': ['title', 'state', 'deleted', 'price', 'publicData'],
   'fields.user': ['profile.displayName', 'profile.abbreviatedName', 'profile.publicData'],
@@ -32,21 +36,32 @@ export const sessionsQueryParams = () => ({
   ...profilePhotoVariantParams(),
 });
 
-const loadSessionsPayloadCreator = ({ config }, { dispatch, extra: sdk, rejectWithValue }) =>
-  sdk.listings
-    .query(sessionsQueryParams())
-    .then(response => {
-      const meta = response.data.meta || {};
-      if (meta.totalItems > MAX_SESSIONS) {
-        // eslint-disable-next-line no-console
-        console.warn(
-          `Find a coach: ${meta.totalItems} sessions but only ${MAX_SESSIONS} were fetched. Add paging.`
-        );
-      }
-      dispatch(addMarketplaceEntities(response, { listingFields: config?.listing?.listingFields }));
-      return response.data.data.map(listing => listing.id);
-    })
-    .catch(e => rejectWithValue(storableError(e)));
+const loadSessionsPayloadCreator = async (
+  { config },
+  { dispatch, extra: sdk, rejectWithValue }
+) => {
+  try {
+    const listingFields = config?.listing?.listingFields;
+    const first = await sdk.listings.query(sessionsQueryParams(1));
+    dispatch(addMarketplaceEntities(first, { listingFields }));
+    const totalPages = first.data.meta?.totalPages || 1;
+    if (totalPages > MAX_PAGES) {
+      // eslint-disable-next-line no-console
+      console.warn(`Find a coach: ${totalPages} pages of sessions, reading only ${MAX_PAGES}.`);
+    }
+    const rest = await Promise.all(
+      Array.from({ length: Math.min(totalPages, MAX_PAGES) - 1 }, (_, i) =>
+        sdk.listings.query(sessionsQueryParams(i + 2))
+      )
+    );
+    rest.forEach(response => dispatch(addMarketplaceEntities(response, { listingFields })));
+    // A session published while the pages were being read can appear on two of them.
+    const ids = [first, ...rest].flatMap(response => response.data.data.map(l => l.id));
+    return ids.filter((id, i) => ids.findIndex(other => other.uuid === id.uuid) === i);
+  } catch (e) {
+    return rejectWithValue(storableError(e));
+  }
+};
 
 export const loadSessions = createAsyncThunk(
   'FindACoachPage/loadSessions',
