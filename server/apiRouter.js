@@ -21,6 +21,7 @@ const nylasWebhooks = require('./api/nylas/webhooks');
 const nylasConnect = require('./api/nylas/connect');
 const nylasCallback = require('./api/nylas/callback');
 const nylasAvailability = require('./api/nylas/availabilityEndpoint');
+const findACoachDetails = require('./api/findACoach/details');
 const nylasEnableListing = require('./api/nylas/enableListing');
 const nylasSyncMe = require('./api/nylas/syncMe');
 const coachTraitsSyncMe = require('./api/coachTraits/syncMe');
@@ -99,6 +100,11 @@ router.get('/nylas/callback', nylasCallback);
 // Slots for the booking form. Proxied rather than called from the browser so the notice-period
 // filter cannot be edited away client-side, and because minting a Scheduler session needs the API key.
 router.get('/nylas/availability', nylasAvailability);
+
+// Find a coach: when each session is next free and how each coach is rated, for the whole page in one
+// call, remembered on the server so a page view costs no Sharetribe credits of its own. See
+// server/api/findACoach/details.js.
+router.get('/find-a-coach/details', findACoachDetails);
 
 // A coach opting a listing into calendar booking: pushes their Scheduler configuration and
 // records it on the listing. Uses the Transit body parser above, like the other client-called

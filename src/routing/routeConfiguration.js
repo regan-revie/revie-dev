@@ -36,6 +36,7 @@ const ProfilePage = loadable(() => import(/* webpackChunkName: "ProfilePage" */ 
 const ProfileSettingsPage = loadable(() => import(/* webpackChunkName: "ProfileSettingsPage" */ '../containers/ProfileSettingsPage/ProfileSettingsPage'));
 const RequestQuotePage = loadable(() => import(/* webpackChunkName: "RequestQuotePage" */ '../containers/RequestQuotePage/RequestQuotePage'));
 const SearchPageWithMap = loadable(() => import(/* webpackChunkName: "SearchPageWithMap" */ /* webpackPrefetch: true */  '../containers/SearchPage/SearchPageWithMap'));
+const FindACoachPage = loadable(() => import(/* webpackChunkName: "FindACoachPage" */ /* webpackPrefetch: true */  '../containers/FindACoachPage/FindACoachPage'));
 const SearchPageWithGrid = loadable(() => import(/* webpackChunkName: "SearchPageWithGrid" */ /* webpackPrefetch: true */  '../containers/SearchPage/SearchPageWithGrid'));
 const StripePayoutPage = loadable(() => import(/* webpackChunkName: "StripePayoutPage" */ '../containers/StripePayoutPage/StripePayoutPage'));
 const TermsOfServicePage = loadable(() => import(/* webpackChunkName: "TermsOfServicePage" */ '../containers/TermsOfServicePage/TermsOfServicePage'));
@@ -100,11 +101,11 @@ const routeConfiguration = (layoutConfig, accessControlConfig) => {
       path: '/s',
       name: 'SearchPage',
       ...authForPrivateMarketplace,
-      component: SearchPage,
-      loadData: pageDataLoadingAPI.SearchPage.loadData,
-      prioritizeLibraryLoading: {
-        map: isSearchPageWithMap,
-      },
+      // Revie: "Find a coach" (docs/design/find-a-coach/) replaces the template's search page here:
+      // one listings query, grouped by coach in the browser. The template's page is left in place
+      // (and still serves /s/:listingType below) so upstream merges stay clean.
+      component: FindACoachPage,
+      loadData: pageDataLoadingAPI.FindACoachPage.loadData,
     },
     {
       path: '/s/:listingType',

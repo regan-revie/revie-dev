@@ -1,0 +1,242 @@
+/* The inside of "More filters" (docs/design/find-a-coach/, MoreFilters and PhoneMoreFilters). */
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(49, 4, 22, 0.14);
+}
+
+.switchText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  & b {
+    font-size: 16px;
+  }
+}
+
+.hint {
+  font-size: 14px;
+  color: rgba(49, 4, 22, 0.74);
+}
+
+.switch {
+  flex: none;
+  position: relative;
+  width: 52px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: var(--borderRadiusPill);
+  background: rgba(49, 4, 22, 0.25);
+  cursor: pointer;
+}
+
+.switchOn {
+  background: var(--revieMaroon);
+}
+
+.knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--borderRadiusPill);
+  background: var(--revieCream);
+  transition: left 150ms;
+}
+
+.switchOn .knob {
+  left: 25px;
+  background: var(--revieChartreuse);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(49, 4, 22, 0.14);
+
+  & > b {
+    font-size: 16px;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 8px 14px;
+  border: 1.5px solid rgba(49, 4, 22, 0.25);
+  border-radius: var(--borderRadiusPill);
+  background: transparent;
+  color: var(--revieMaroon);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.chipOn {
+  padding: 7.5px 13.5px;
+  border: 2px solid var(--revieMaroon);
+  background: var(--revieLavender);
+}
+
+/* Two range inputs on one track: the track and fill are drawn, the inputs only show their handles. */
+.slider {
+  position: relative;
+  height: 26px;
+  margin: 0 13px;
+}
+
+.track,
+.fill {
+  position: absolute;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: var(--borderRadiusPill);
+}
+
+.track {
+  left: 0;
+  right: 0;
+  background: rgba(49, 4, 22, 0.15);
+}
+
+.fill {
+  background: var(--revieMaroon);
+}
+
+.thumb {
+  position: absolute;
+  left: -13px;
+  top: 0;
+  width: calc(100% + 26px);
+  height: 26px;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+
+  &::-webkit-slider-runnable-track {
+    height: 26px;
+    background: none;
+  }
+
+  &::-moz-range-track {
+    height: 26px;
+    background: none;
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    border: 2.5px solid var(--revieMaroon);
+    border-radius: var(--borderRadiusPill);
+    background: var(--revieCream);
+    box-shadow: 0 2px 6px rgba(49, 4, 22, 0.2);
+    box-sizing: border-box;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  &::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border: 2.5px solid var(--revieMaroon);
+    border-radius: var(--borderRadiusPill);
+    background: var(--revieCream);
+    box-shadow: 0 2px 6px rgba(49, 4, 22, 0.2);
+    box-sizing: border-box;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    outline: 3px solid var(--revieLavender);
+    outline-offset: 2px;
+  }
+}
+
+.numbers {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.number {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.numberLabel {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.numberBox {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid rgba(49, 4, 22, 0.3);
+  border-radius: 8px;
+  background: var(--revieCream);
+  font-size: 16px;
+}
+
+.dollar {
+  color: rgba(49, 4, 22, 0.6);
+}
+
+.to {
+  padding-bottom: 12px;
+}
+
+.clear {
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--revieMaroon);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.show {
+  min-height: 52px;
+  padding: 0 28px;
+  border: none;
+  border-radius: var(--borderRadiusPill);
+  background: var(--revieMaroon);
+  color: var(--revieCream);
+  font-family: var(--fontFamilySecondary);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--reviePink);
+    color: var(--revieMaroon);
+  }
+}

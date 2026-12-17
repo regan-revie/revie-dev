@@ -5,6 +5,7 @@
  */
 import CheckoutPage from './CheckoutPage/CheckoutPage.duck';
 import ContactDetailsPage from './ContactDetailsPage/ContactDetailsPage.duck';
+import FindACoachPage from './FindACoachPage/FindACoachPage.duck';
 import EditListingPage from './EditListingPage/EditListingPage.duck';
 import InboxPage from './InboxPage/InboxPage.duck';
 import ListingPage from './ListingPage/ListingPage.duck';
@@ -26,6 +27,7 @@ export {
   CheckoutPage,
   ContactDetailsPage,
   EditListingPage,
+  FindACoachPage,
   InboxPage,
   ListingPage,
   MakeOfferPage,
