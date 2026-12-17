@@ -19,6 +19,42 @@ working session. Do not put secrets in this folder; it is synced to Claude.ai.
 
 ---
 
+## HANDOFF — 2026-12-17, second pass (rehearse on Test; Live work after the switch; builds scheduled)
+
+**Branch / PR:** `cutover-reschedule` (PR 64, updated again). Docs only.
+
+**What changed**
+- Rehearsal moved from Live to the **Test** environment (T48 to T51): Sharetribe requires Hosting mode before a custom app can connect to Live. Everything that reads or writes Live data (backfills, promo codes, promo spike, the audit if it cannot read Live) moved to Jan 11 after the switch. Jan 11 re-ordered to keep the gap to minutes: Live values and the domain on Render first, then switch, CNAME, Marketplace URL, certificate wait, smoke test, then backfills, promo codes, jobs on. The gate stays 08:30 PT and judges the booking loop only.
+- T1 (support ticket) dropped; T5 marked done (Nov 18). T17 (TTL 300) moved to Sun Jan 10.
+- The six builds are scheduled (T52 to T57) using Dec 21 to 23 and Dec 28 to 31; T56 and T57 may slip past the cutover.
+- The docs do not say whether the hosted site stops at once or whether Hosting mode can be reversed; both are recorded as assumptions.
+
+**What's next**
+- Dec 17: merge PR 64 (T3). Claude builds T10 and continues T52.
+
+**Blocked / needs a decision**
+- Rollback depends on Hosting mode being reversible, which is undocumented. Whether Render promotes a build that cannot read Live before the switch (T34) is unknown and could add 10 to 15 minutes to the gap.
+
+---
+
+## HANDOFF — 2026-12-17 (cutover moved to Mon Jan 11, 2027; announce Tue Jan 19)
+
+**Branch / PR:** `cutover-reschedule` (PR 64, updated; main merged in, one conflict in `docs/decisions.md` resolved by keeping both entries). Docs only, no code.
+
+**What changed**
+- Every dated step in `docs/cutover-runbook.md` re-planned: cutover **Mon Jan 11, 2027** (06:00 to 11:00 PT, gate 08:30 PT), code freeze **Fri Jan 15**, soft launch Jan 11 to 18, announcement **Tue Jan 19**. Builds only on Dec 17 to 18 and Dec 28 to 31; production setup Jan 4 to 6; rehearsal Thu Jan 7; Live data, Console batch A and the cutover-commit check Fri Jan 8; no weekend or Christmas-week steps. The section 3 waiting table, section 12's "How we will know" dates and the "Regan is away" framing were rewritten.
+- NEWYEAR15 on Live: `--expires "2027-02-28 00:00" --tz America/Los_Angeles`, no total cap, one per customer (T29). It expires at `2027-02-28T08:00:00.000Z`, so the last full day is Feb 27.
+- `go-live-plan.md`, `CLAUDE.md`, `tech-constraints.md` and `decisions.md` carry the new dates; a new DECISION entry supersedes the Dec 21 one.
+
+**What's next**
+- Dec 17: merge PR 64 (T3), do T5 (Live privacy fix), Claude builds T10 (`render.prod.yaml`). Dec 18: Claude prepares the T11 step 1 `render.yaml` PR and leaves it open. Dec 28 to 31: T4, T30, the two coach emails drafted.
+- **Do not merge the T11 step 1 PR before Jan 4**: it points Dev at the US Nylas URL on the next Blueprint sync, before Dev's US key is in place.
+
+**Blocked / needs a decision**
+- Live's public client id (for T4 and T30). Whether Christmas week really is off (assumed). Sharetribe's ticket answers (T1), which may be slow over the holidays.
+
+---
+
 ## HANDOFF — 2026-12-01 (design fixes from review: footer, cards, root, cancelled states)
 
 **Branch / PR:** `design-fixes-dec1`, one PR against `main`.
@@ -85,6 +121,24 @@ Without running it, the one-minute loop moves them over within a few minutes of 
 
 **Blocked / needs a decision**
 - None. Judgement call: a display name that is long is cut at 60 characters at a word boundary.
+
+---
+
+## HANDOFF — 2026-12-01 (cutover moved one week: Dec 21, announce Jan 8)
+
+**Branch / PR:** `cutover-reschedule`, docs only. The code is a separate PR (`polling-credits`, T46).
+
+**What changed**
+- Every dated step in `docs/cutover-runbook.md` moved seven days, except Dec 1's: cutover **Mon Dec 21** (06:00 to 11:00 PT, gate 08:30 PT), code freeze **Sat Dec 26**, announcement **Fri Jan 8**, soft launch Dec 21 to Jan 7. Regan is away Dec 2 to 8, so nothing is owed then; her work is Dec 9 to 18 (heaviest Dec 14, 15, 16 and 18). Same dates updated in `go-live-plan.md`, `CLAUDE.md` and `tech-constraints.md` (the "edit Dev's Console directly until cutover" rule), and a DECISION entry added to `decisions.md`.
+- D8 settled: Live takes 0 bookings a week, so existing sessions pausing is accepted (T8 removed). Page views unknown but small; the credit estimate keeps its 5,000-views guess.
+- T46 (the polling change) is built and in its own PR; T45 now reads its proof on Dec 9 (Dev's usage for Dec 2 to 8 should show about 720 `listings/query` and 720 `transactions/query` calls a day, against 4,320 and 1,440 before).
+
+**What's next**
+- Regan, before leaving: merge the polling PR and this one (T3); T1 and T2 today.
+- Claude: T4, T10, T11 step 1 once Regan is back, or earlier if a session is opened and Live's public client id is given.
+
+**Blocked / needs a decision**
+- NEWYEAR15 expires 1 Feb 2027, now 3.5 weeks after the announcement: choose before Dec 18 (T29). Christmas falls the week after the cutover; vendor support is thinner then.
 
 ---
 

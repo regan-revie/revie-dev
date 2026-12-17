@@ -7,6 +7,31 @@ Newest at the top. When the planning project settles something, it produces a `#
 
 ---
 
+### DECISION: Rehearse on Test, not Live; Live data work happens after the Hosting-mode switch
+**Date:** Dec 17, 2026
+**Decision:** Sharetribe says Hosting mode must be enabled "before you can connect your custom application to your Live environment", so nothing in this repo can read or write Live until Mon Jan 11's switch. The Jan 7 rehearsal therefore runs on the **Test** environment (switched to Hosting mode; the production Render service temporarily holds Test's client id, Integration API credentials and Stripe test keys, then Live's at T34 on Jan 11), and the Live backfills, promo codes (NEWYEAR15, WELCOME10), the promo spike and, if it cannot read Live earlier, the session-length audit all move to Jan 11 after the switch. Jan 11's order keeps the outage to minutes on the assumption that the hosted site stops the moment Hosting mode is switched: TTL 300 on Sun Jan 10; Live values and the domain already on Render; then switch, CNAME, Marketplace URL, wait for the certificate, smoke test, then backfills and promo codes. **No Sharetribe support ticket** (T1 dropped); the T5 privacy fix was done on Nov 18. The six remaining builds (Find a coach, client sign-up and log in, coach onboarding with separate LinkedIn and Instagram fields, the small-jobs PR, Messages with the Message pop-up, the link-preview share card) are scheduled Dec 17 to Jan 6, using Dec 21 to 23 (about an hour a day of Regan's time); **Messages and the share card may slip past the cutover, everything else must be merged and tested by Wed Jan 6.**
+**Why:** The earlier plan rehearsed on Live and ran the backfills on Jan 8, both before the switch, which could not have worked. Sharetribe's page is silent on reversibility, so the rollback in runbook section 10 is an assumption, and that is accepted.
+**Affects:** `docs/cutover-runbook.md` (sections 1.6, 3, 4, 5, 6, 7, 8, 9, 10, 11; new T48 to T57), `docs/go-live-plan.md`, `docs/tech-constraints.md` ("Hosting mode"), `CLAUDE.md` (Test is no longer a mirror of Live from Dec 23 to Jan 6). Costs: the live-mode Stripe path and Live's real data are first exercised on cutover morning; Test's hosted preview stops; Test's Console is set up by hand (runbook T50). The gate stays 08:30 PT but judges only the booking loop.
+
+---
+
+### DECISION: Cutover moved to Mon Jan 11, 2027, announce Tue Jan 19
+**Date:** Dec 17, 2026
+**Decision:** Switch Live to this codebase on **Monday Jan 11, 2027** (06:00 to 11:00 Pacific, go/no-go gate 08:30 PT); code freeze **Friday Jan 15**; soft launch Jan 11 to Jan 18; public announcement **Tuesday Jan 19**. Supersedes "Cutover moved one week: Live on Dec 21, announce Jan 8" below. Nothing from the Dec 9 to 18 preparation had been started when this was decided. The new shape: builds only (Claude's code, drafts and read-only audits; Regan reviews) on Dec 17 to 18 and Dec 28 to 31; production setup Mon Jan 4 to Wed Jan 6 (Sharetribe, Stripe, Nylas and Postmark are back from the holidays); rehearsal Thu Jan 7; Live data, Console batch A and the cutover-commit check Fri Jan 8; **nothing on weekends**, and nothing scheduled in Christmas week or on Jan 1 to 3. NEWYEAR15 on Live: expiry `2027-02-28 00:00` America/Los_Angeles (the instant Feb 27 ends, so the last full day is Sat Feb 27), no total cap, one use per customer, first session only.
+**Why:** The holiday weeks are not a time to touch Live, and the vendors whose answers gate the switch (Sharetribe support, Stripe, Nylas) are slow or away until early January. Moving the date is cheaper than doing the production setup over Christmas.
+**Affects:** `docs/cutover-runbook.md` (every date, the section 3 waiting table, T29's NEWYEAR15 command), `docs/go-live-plan.md`, `CLAUDE.md` and `docs/tech-constraints.md` (the "edit Dev's Console directly until cutover" rule now ends Jan 11). The one step recommended before January is T5, the Live privacy fix for `support`, `work` and `client_wants`, because Live's hosted site shows them publicly today.
+
+---
+
+### DECISION: Cutover moved one week: Live on Dec 21, announce Jan 8
+**Superseded Dec 17, 2026 by "Cutover moved to Mon Jan 11, 2027" above; kept for the record.**
+**Date:** Dec 1, 2026
+**Decision:** Switch Live to this codebase on Monday Dec 21 (06:00 to 11:00 Pacific), code freeze Saturday Dec 26, public announcement Friday Jan 8, 2027. Supersedes the dates in "Cut over Live on Dec 14, announce Jan 1" below; every date in `docs/cutover-runbook.md` moved one week except Dec 1's. Live takes 0 bookings a week, so existing sessions pausing at the cutover costs nothing (runbook D8). Page views are unknown but small; the credit estimate uses 5,000 a month.
+**Why:** Regan is away Dec 2 to 8 and nothing in the plan needs her then; the preparation runs Dec 9 to 18.
+**Affects:** `docs/cutover-runbook.md`, `docs/go-live-plan.md`, `CLAUDE.md` and `docs/tech-constraints.md` (the "until the cutover, edit Dev's Console directly" rule now ends Dec 21). Christmas Day is the Friday after the cutover, so support at Sharetribe, Nylas, Postmark and Stripe is thinner for the first week, and the soft launch is Dec 21 to Jan 7. NEWYEAR15 still expires 1 Feb 2027 (T29), which now leaves three and a half weeks after the announcement; revisit before Dec 18.
+
+---
+
 ### DECISION: No landing page; the root sends people where they belong
 **Date:** Dec 1, 2026
 **Decision:** The template's landing page is deleted. `platform.heyrevie.com/` redirects: visitors and clients to Find a coach (`/s`); a coach to her sessions (`/listings`), or to the setup step she has not finished (no calendar connected: `/account/calendar`; no payout account: `/account/payments`). The logo in every topbar goes to `/s`. The route keeps the name `LandingPage` (it means "home" in about two dozen redirects); the five `biketribe-*` images are deleted and `configBranding.js` uses the `revie-*` ones. Judgement calls: there is no setup-checklist page, so the first unfinished step stands in for it; and a footer replaces the template's on every page except checkout.
