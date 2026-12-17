@@ -21,6 +21,6 @@ Notes for reading the files:
 - The canvas's older boards (V1, V2) were not saved; only V3 is the spec.
 
 Try the built page without an account at `/styleguide/c/FindACoachPage/CareerGrowthWithADHD/raw?bare=1`
-(also `FirstVisitNothingPicked`, `ExperienceHasNoMatch`, `FewerThanThreeCoaches`, `DatesStillLoadingState`;
+(also `TwoGoalsPicked`, `FirstVisitNothingPicked`, `ExperienceHasNoMatch`, `FewerThanThreeCoaches`, `DatesStillLoadingState`;
 filters can be added to that address, e.g. `&goal=career&with=adhd`). Where the build departs from the
 canvas, and why, is in the HANDOFF of 2026-12-17 in `docs/changelog.md`.

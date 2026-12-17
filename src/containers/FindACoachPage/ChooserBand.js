@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import classNames from 'classnames';
 
 import { FormattedMessage, useIntl } from '../../util/reactIntl';
-import { GOALS, GOAL_ANY, toggled } from './findACoachHelpers';
+import { GOALS, GOAL_ANY, pickedGoals, toggleGoal, toggled } from './findACoachHelpers';
 import FilterSheet from './FilterSheet';
 
 import css from './ChooserBand.module.css';
@@ -41,8 +41,11 @@ const Down = () => (
   </svg>
 );
 
-/** The goal chips, one at a time: "Not sure yet" first, then the client's words for each category. */
-const GoalChips = ({ goal, onPick, className }) => {
+/**
+ * The goal chips, any number (a tap toggles, like the experience chips): "Not sure yet" first, then
+ * the client's words for each category. "Not sure yet" clears the others and is never on with one.
+ */
+const GoalChips = ({ goals, onToggle, className }) => {
   const intl = useIntl();
   const options = [{ id: GOAL_ANY, key: 'any' }, ...GOALS];
   return (
@@ -52,14 +55,14 @@ const GoalChips = ({ goal, onPick, className }) => {
       className={className}
     >
       {options.map(option => {
-        const on = goal === option.id;
+        const on = goals.includes(option.id);
         return (
           <button
             key={option.id}
             type="button"
             aria-pressed={on}
             className={classNames(css.goalChip, { [css.chipOn]: on })}
-            onClick={() => onPick(option.id)}
+            onClick={() => onToggle(option.id)}
           >
             <FormattedMessage id={`FindACoach.goal.${option.key}`} />
           </button>
@@ -118,13 +121,21 @@ const ChooserBand = props => {
   const intl = useIntl();
   const [sheet, setSheet] = useState(null); // 'goal' | 'experience' | null
 
-  const goalLabel = filters.goal
-    ? intl.formatMessage({
-        id: `FindACoach.goal.${
-          filters.goal === GOAL_ANY ? 'any' : GOALS.find(g => g.id === filters.goal)?.key
-        }`,
-      })
-    : intl.formatMessage({ id: 'FindACoach.phoneGoalEmpty' });
+  // The phone's "Work on" button: the goal's name for one pick, "{N} goals" for more.
+  const goalsPicked = pickedGoals(filters);
+  let goalLabel = intl.formatMessage({ id: 'FindACoach.phoneGoalEmpty' });
+  if (goalsPicked.length === 1) {
+    goalLabel = intl.formatMessage({
+      id: `FindACoach.goal.${GOALS.find(g => g.id === goalsPicked[0])?.key}`,
+    });
+  } else if (goalsPicked.length > 1) {
+    goalLabel = intl.formatMessage(
+      { id: 'FindACoach.phoneGoalCount' },
+      { count: goalsPicked.length }
+    );
+  } else if (filters.goals.includes(GOAL_ANY)) {
+    goalLabel = intl.formatMessage({ id: 'FindACoach.goal.any' });
+  }
   const pickedLabels = experienceChips
     .filter(c => filters.experience.includes(c.key))
     .map(c => c.label);
@@ -133,7 +144,7 @@ const ChooserBand = props => {
       ? pickedLabels.join(', ')
       : intl.formatMessage({ id: 'FindACoach.phoneExperienceEmpty' });
 
-  const pickGoal = id => onChange({ goal: filters.goal === id ? null : id });
+  const toggleGoalChip = id => onChange({ goals: toggleGoal(filters.goals, id) });
   const toggleExperience = key => onChange({ experience: toggled(filters.experience, key) });
 
   return (
@@ -160,7 +171,7 @@ const ChooserBand = props => {
                 </span>
               </span>
             </h2>
-            <GoalChips goal={filters.goal} onPick={pickGoal} className={css.goalChips} />
+            <GoalChips goals={filters.goals} onToggle={toggleGoalChip} className={css.goalChips} />
           </div>
           <div className={css.question}>
             <h2 className={css.questionTitle}>
@@ -229,16 +240,23 @@ const ChooserBand = props => {
             values={{ b: chunks => <b>{chunks}</b> }}
           />
         }
+        footer={
+          <>
+            <button
+              type="button"
+              className={css.sheetClear}
+              onClick={() => onChange({ goals: [] })}
+            >
+              <FormattedMessage id="FindACoach.filters.clearAll" />
+            </button>
+            <button type="button" className={css.sheetDone} onClick={() => setSheet(null)}>
+              <FormattedMessage id="FindACoach.done" />
+            </button>
+          </>
+        }
       >
         <div className={css.sheetBody}>
-          <GoalChips
-            goal={filters.goal}
-            onPick={id => {
-              pickGoal(id);
-              setSheet(null);
-            }}
-            className={css.sheetChips}
-          />
+          <GoalChips goals={filters.goals} onToggle={toggleGoalChip} className={css.sheetChips} />
         </div>
       </FilterSheet>
       <FilterSheet

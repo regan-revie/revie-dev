@@ -24,6 +24,7 @@ import {
   filtersToSearch,
   groupByCoach,
   headlineKey,
+  pickedGoals,
   isFirstVisit,
   matchCoaches,
   parseFilters,
@@ -129,7 +130,8 @@ export const FindACoachView = props => {
   }
 
   const headline = headlineKey(filters);
-  const goal = GOALS.find(g => g.id === filters.goal);
+  const picked = pickedGoals(filters);
+  const goal = picked.length === 1 ? GOALS.find(g => g.id === picked[0]) : null;
   const bold = chunks => <b>{chunks}</b>;
   const headlineText = () => {
     const values = { count: results.length, b: bold };
@@ -291,7 +293,7 @@ export const FindACoachView = props => {
  * Keeps the filters in the page's address so a link can be shared, without going through the router:
  * the router would scroll the page to the top and run the page's data loading again on every chip.
  * The address is written with the browser's own `replaceState`; a different address arriving through
- * the router (a link to /s?goal=career while already here) is read again.
+ * the router (a link to /s?goal=career,wlb while already here) is read again.
  */
 export const useFiltersInUrl = () => {
   const location = useLocation();

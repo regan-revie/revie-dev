@@ -56,12 +56,14 @@ const Example = ({ initial, details = true, photo = true }) => {
 
 const CareerWithAdhd = () => <Example initial="?goal=career&with=adhd" />;
 const FirstVisit = () => <Example initial="" />;
+const TwoGoals = () => <Example initial="?goal=career,confidence" />;
 const NoMatch = () => <Example initial="?goal=career&with=perimenopause" />;
 const FewResults = () => <Example initial="?goal=confidence" />;
 const DatesStillLoading = () => <Example initial="?goal=career" details={false} />;
 
 export const CareerGrowthWithADHD = { component: CareerWithAdhd, props: {}, group: 'find a coach' };
 export const FirstVisitNothingPicked = { component: FirstVisit, props: {}, group: 'find a coach' };
+export const TwoGoalsPicked = { component: TwoGoals, props: {}, group: 'find a coach' };
 export const ExperienceHasNoMatch = { component: NoMatch, props: {}, group: 'find a coach' };
 export const FewerThanThreeCoaches = { component: FewResults, props: {}, group: 'find a coach' };
 export const DatesStillLoadingState = {

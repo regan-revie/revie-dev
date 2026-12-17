@@ -84,7 +84,93 @@ describe('the two questions', () => {
     expect(screen.getAllByTestId('coach-card')).toHaveLength(5);
   });
 
-  it('picking the same goal again does not unpick it, and a chip can be turned off', async () => {
+  it('goals are pick-any: tapping toggles, and "Not sure yet" clears them', async () => {
+    renderPage();
+    await userEvent.click(chips().getByRole('button', { name: 'Grow my career' }));
+    await userEvent.click(chips().getByRole('button', { name: 'Speak up with confidence' }));
+    expect(chips().getByRole('button', { name: 'Grow my career' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(chips().getByRole('button', { name: 'Speak up with confidence' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(screen.getByTestId('results-headline')).toHaveTextContent(
+      '4 coaches ready to help you grow.'
+    );
+    // Maya and Dana cover both goals, so they come first
+    expect(within(resultCards()[0]).getByText('Maya R.')).toBeInTheDocument();
+    expect(within(resultCards()[1]).getByText('Dana K.')).toBeInTheDocument();
+
+    await userEvent.click(chips().getByRole('button', { name: 'Not sure yet' }));
+    expect(chips().getByRole('button', { name: 'Not sure yet' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(chips().getByRole('button', { name: 'Grow my career' })).toHaveAttribute(
+      'aria-pressed',
+      'false'
+    );
+    expect(resultCards()).toHaveLength(5);
+
+    // tapping a goal turns "Not sure yet" off
+    await userEvent.click(chips().getByRole('button', { name: 'Grow my career' }));
+    expect(chips().getByRole('button', { name: 'Not sure yet' })).toHaveAttribute(
+      'aria-pressed',
+      'false'
+    );
+    // and tapping it again turns the goal off
+    await userEvent.click(chips().getByRole('button', { name: 'Grow my career' }));
+    expect(chips().getByRole('button', { name: 'Grow my career' })).toHaveAttribute(
+      'aria-pressed',
+      'false'
+    );
+  });
+
+  it('one goal reads with its own phrase; two or more with "grow"', async () => {
+    renderPage({ initial: '?goal=wlb' });
+    expect(screen.getByTestId('results-headline')).toHaveTextContent(
+      'ready to help you balance work and life.'
+    );
+    await userEvent.click(chips().getByRole('button', { name: 'Grow my career' }));
+    expect(screen.getByTestId('results-headline')).toHaveTextContent('ready to help you grow.');
+  });
+
+  it('says "1 coach" in every headline variant', () => {
+    const one = fixture().listings.filter(l => l.author.id.uuid === 'sam-t');
+    const view = initial => {
+      const { unmount } = renderPage({ initial, listings: one });
+      const text = screen.getByTestId('results-headline').textContent;
+      unmount();
+      return text;
+    };
+    expect(view('?goal=relationships')).toMatch(/^1 coach ready to help you/);
+    expect(view('?goal=relationships,wlb')).toMatch(/^1 coach ready to help you grow\./);
+    expect(view('?goal=any')).toMatch(/^1 coach ready to help you grow\./);
+    expect(view('?with=perimenopause')).toMatch(/^1 coach who've been in your shoes\./);
+  });
+
+  it('on a phone the "Work on" button names one goal, and counts more', async () => {
+    renderPage({ initial: '?goal=career' });
+    const phone = () => within(screen.getByTestId('band-buttons'));
+    expect(phone().getByRole('button', { name: /Grow my career/ })).toBeInTheDocument();
+    await userEvent.click(phone().getByRole('button', { name: /Grow my career/ }));
+    const sheet = within(screen.getByRole('dialog'));
+    await userEvent.click(sheet.getByRole('button', { name: 'Speak up with confidence' }));
+    // the sheet stays open for more picks
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await userEvent.click(sheet.getByRole('button', { name: 'Done' }));
+    expect(phone().getByRole('button', { name: /2 goals/ })).toBeInTheDocument();
+  });
+
+  it('the hint says "Pick any."', () => {
+    renderPage();
+    expect(chips().getAllByText('Pick any.')).toHaveLength(1);
+    expect(screen.getByText(/Someone who's been in your shoes. Pick any./)).toBeInTheDocument();
+  });
+
+  it('picking the same experience again turns it off', async () => {
     renderPage({ initial: '?goal=career&with=adhd' });
     expect(chips().getByRole('button', { name: 'ADHD' })).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(chips().getByRole('button', { name: 'ADHD' }));
@@ -240,7 +326,7 @@ describe('the filters in the address', () => {
   it('starts from the address, so a shared link opens the same page', () => {
     renderAt('/s?goal=career&with=adhd&language=french');
     expect(JSON.parse(screen.getByTestId('filters').textContent)).toMatchObject({
-      goal: 'career',
+      goals: ['career'],
       experience: ['adhd'],
       languages: ['french'],
     });

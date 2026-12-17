@@ -1,6 +1,7 @@
 import { buildFixture } from './FindACoachPage.fixture';
 import {
   bestFitSession,
+  toggleGoal,
   experienceChipDisabled,
   featuredCoaches,
   filtersToSearch,
@@ -233,7 +234,7 @@ describe('the address', () => {
     const search =
       '?goal=career&with=adhd,caregiver&available=week&language=english&where=uk,us&style=direct&min=60&max=250';
     expect(parseFilters(search)).toEqual({
-      goal: 'career',
+      goals: ['career'],
       experience: ['adhd', 'caregiver'],
       availableThisWeek: true,
       languages: ['english'],
@@ -248,7 +249,7 @@ describe('the address', () => {
     const f = parseFilters(
       '?goal=nonsense&with=adhd,bogus,,caregiver&min=abc&max=-4&available=yes'
     );
-    expect(f.goal).toBeNull();
+    expect(f.goals).toEqual([]);
     expect(f.experience).toEqual(['adhd', 'caregiver']);
     expect(f.minPrice).toBeNull();
     expect(f.maxPrice).toBeNull();
@@ -292,5 +293,86 @@ describe('priceBounds()', () => {
   });
   it('is zero with no sessions', () => {
     expect(priceBounds([])).toEqual({ min: 0, max: 0 });
+  });
+});
+
+describe('goals are pick-any', () => {
+  const coaches = groupByCoach(fixture().listings);
+  const { nextAvailable } = fixture();
+  const run = search => matchCoaches(coaches, parseFilters(search), { nextAvailable, nowMs: NOW });
+
+  it('reads one or several goals, and an old single-goal link still works', () => {
+    expect(parseFilters('?goal=career').goals).toEqual(['career']);
+    expect(parseFilters('?goal=career,wlb').goals).toEqual(['career', 'wlb']);
+    expect(parseFilters('?goal=career,career,bogus,wlb').goals).toEqual(['career', 'wlb']);
+    expect(parseFilters('?goal=any').goals).toEqual(['any']);
+  });
+
+  it('"Not sure yet" is never on together with a goal', () => {
+    expect(parseFilters('?goal=any,career').goals).toEqual(['career']);
+    expect(toggleGoal([], 'any')).toEqual(['any']);
+    expect(toggleGoal(['any'], 'any')).toEqual([]);
+    expect(toggleGoal(['career', 'wlb'], 'any')).toEqual(['any']);
+    expect(toggleGoal(['any'], 'career')).toEqual(['career']);
+    expect(toggleGoal(['career'], 'wlb')).toEqual(['career', 'wlb']);
+    expect(toggleGoal(['career', 'wlb'], 'career')).toEqual(['wlb']);
+  });
+
+  it('writes several goals, commas readable, and a single one as before', () => {
+    expect(filtersToSearch(parseFilters('?goal=career,confidence&with=adhd'))).toBe(
+      '?goal=career,confidence&with=adhd'
+    );
+    expect(filtersToSearch(parseFilters('?goal=career'))).toBe('?goal=career');
+    expect(filtersToSearch(parseFilters('?goal=any'))).toBe('?goal=any');
+  });
+
+  it('is not a first visit once any goal is picked', () => {
+    expect(isFirstVisit(parseFilters('?goal=career,confidence'))).toBe(false);
+  });
+
+  it('a coach shows if any of her sessions is in any picked goal', () => {
+    // career: Maya, Leah, Dana, Priya. relationships: Sam. confidence: Maya, Dana.
+    expect(names(run('?goal=relationships,confidence')).sort()).toEqual([
+      'Dana K.',
+      'Maya R.',
+      'Sam T.',
+    ]);
+    expect(names(run('?goal=career,relationships'))).toHaveLength(5);
+  });
+
+  it('puts coaches who cover more of the picked goals first, then the existing order', () => {
+    // Maya and Dana cover both career and confidence; Leah and Priya only career.
+    expect(names(run('?goal=career,confidence'))).toEqual([
+      'Maya R.',
+      'Dana K.',
+      'Leah M.',
+      'Priya S.',
+    ]);
+    // Shared experience still orders coaches who cover the same number of goals.
+    expect(names(run('?goal=career,confidence&with=queer'))).toEqual(['Dana K.']);
+    expect(names(run('?goal=career,confidence&with=queer,adhd'))[0]).toBe('Dana K.');
+  });
+
+  it('"your best fit" is her session in any picked goal with the soonest free time', () => {
+    // Maya: career-move 3 days, raise 6 days (career); say-no 2 days (confidence)
+    expect(run('?goal=career')[0].best.id.uuid).toBe('maya-career-move');
+    expect(run('?goal=career,confidence')[0].best.id.uuid).toBe('maya-say-no');
+    expect(run('?goal=career,confidence')[0].goalsCovered).toBe(2);
+  });
+
+  it('greys an experience chip only when no coach has it for any of the picked goals together', () => {
+    const options = { nextAvailable, nowMs: NOW };
+    const disabled = (key, search) =>
+      experienceChipDisabled(key, coaches, parseFilters(search), options);
+    expect(disabled('perimenopause', '?goal=career')).toBe(true);
+    // adding relationships, which Sam covers, opens the chip
+    expect(disabled('perimenopause', '?goal=career,relationships')).toBe(false);
+    expect(disabled('disabled', '?goal=career,relationships')).toBe(true);
+  });
+
+  it('the headline: one goal its own phrase, two or more "grow"', () => {
+    expect(headlineKey(parseFilters('?goal=career'))).toEqual({ kind: 'goal', goalKey: 'career' });
+    expect(headlineKey(parseFilters('?goal=career,wlb'))).toEqual({ kind: 'any' });
+    expect(headlineKey(parseFilters('?goal=career,wlb&with=adhd'))).toEqual({ kind: 'any' });
   });
 });

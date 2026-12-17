@@ -7,7 +7,8 @@ import { cardPrice } from '../../components/SessionCard/SessionCard';
  * greyed. Everything here is pure: sessions in, answers out.
  *
  * Vocabulary
- *   goal        the category the client wants to work on (a Console category id, e.g. `career`)
+ *   goals       the categories the client wants to work on, any number (Console category ids, e.g.
+ *               `career`), or just `['any']` for "Not sure yet"
  *   experience  lived-experience tags the client would like in a coach (listing `identity` keys)
  *   session     a published listing open for calendar booking
  *   coach       a session's author; a card is one coach with her matching sessions
@@ -18,7 +19,7 @@ import { cardPrice } from '../../components/SessionCard/SessionCard';
 // ---------------------------------------------------------------------------------------------
 // What the chips offer
 
-export const GOAL_ANY = 'any'; // "Not sure yet": everyone
+export const GOAL_ANY = 'any'; // "Not sure yet": everyone (never together with a real goal)
 export const GOAL_PARAM = 'goal';
 export const WITH_PARAM = 'with';
 export const AVAILABLE_PARAM = 'available';
@@ -48,6 +49,19 @@ export const GOALS = [
   { id: 'personal_style', key: 'style' },
 ];
 export const GOAL_IDS = [GOAL_ANY, ...GOALS.map(g => g.id)];
+
+/** The real goals picked (without "Not sure yet"). */
+export const pickedGoals = filters => (filters.goals || []).filter(id => id !== GOAL_ANY);
+
+/**
+ * A goal chip tapped. Goals are pick-any, like the lived-experience chips: tapping toggles it.
+ * "Not sure yet" clears every goal and is never on together with one: tapping it turns it on (or
+ * off, when it is already on), and tapping a real goal while it is on replaces it.
+ */
+export const toggleGoal = (goals, id) => {
+  if (id === GOAL_ANY) return goals.includes(GOAL_ANY) ? [] : [GOAL_ANY];
+  return toggled(goals.filter(g => g !== GOAL_ANY), id);
+};
 
 /**
  * The lived-experience chips, in the design's order: the listing `identity` keys (the coach's profile
@@ -90,15 +104,20 @@ const dollars = value => {
  * What a URL's query string asks for. Anything unknown or malformed is ignored, so a mangled link
  * still opens the page.
  *
- * @param {string} search e.g. `?goal=career&with=adhd,caregiver&available=week`
+ * `goal` takes one or more categories (`?goal=career,wlb`); a link with a single one (`?goal=career`,
+ * the old pick-one links) is the same thing. `goal=any` is "Not sure yet", and is dropped when real
+ * goals come with it.
+ *
+ * @param {string} search e.g. `?goal=career,wlb&with=adhd,caregiver&available=week`
  */
 export const parseFilters = search => {
   const params = new URLSearchParams(search || '');
-  const goal = params.get(GOAL_PARAM);
+  const asked = [...new Set(csv(params.get(GOAL_PARAM)).filter(g => GOAL_IDS.includes(g)))];
+  const real = asked.filter(g => g !== GOAL_ANY);
   const min = dollars(params.get(MIN_PARAM));
   const max = dollars(params.get(MAX_PARAM));
   return {
-    goal: GOAL_IDS.includes(goal) ? goal : null,
+    goals: real.length > 0 ? real : asked.includes(GOAL_ANY) ? [GOAL_ANY] : [],
     experience: csv(params.get(WITH_PARAM)).filter(k => EXPERIENCE_KEYS.includes(k)),
     availableThisWeek: params.get(AVAILABLE_PARAM) === 'week',
     languages: csv(params.get(LANGUAGE_PARAM)),
@@ -113,7 +132,7 @@ export const parseFilters = search => {
 export const filtersToSearch = filters => {
   const params = new URLSearchParams();
   const put = (name, value) => value && params.set(name, value);
-  put(GOAL_PARAM, filters.goal);
+  put(GOAL_PARAM, (filters.goals || []).join(','));
   put(WITH_PARAM, (filters.experience || []).join(','));
   put(AVAILABLE_PARAM, filters.availableThisWeek ? 'week' : '');
   put(LANGUAGE_PARAM, (filters.languages || []).join(','));
@@ -136,7 +155,9 @@ export const secondaryFilterCount = filters =>
 
 /** The visitor has chosen nothing yet: the page shows a few coaches who are free this week. */
 export const isFirstVisit = filters =>
-  !filters.goal && filters.experience.length === 0 && secondaryFilterCount(filters) === 0;
+  filters.goals.length === 0 &&
+  filters.experience.length === 0 &&
+  secondaryFilterCount(filters) === 0;
 
 /** Same filters with one key replaced. */
 export const withFilter = (filters, change) => ({ ...filters, ...change });
@@ -167,8 +188,8 @@ const overlaps = (wanted, has) => wanted.length === 0 || wanted.some(k => has.in
  * chips and "available this week", which are about the coach and the calendar).
  */
 export const sessionPasses = (listing, filters) => {
-  const goal = filters.goal;
-  if (goal && goal !== GOAL_ANY && sessionGoal(listing) !== goal) return false;
+  const goals = pickedGoals(filters);
+  if (goals.length > 0 && !goals.includes(sessionGoal(listing))) return false;
   const data = dataOf(listing);
   if (!overlaps(filters.languages, asList(data.language))) return false;
   if (!overlaps(filters.places, asList(data.coachlocation))) return false;
@@ -234,7 +255,9 @@ export const freeThisWeek = (listing, nextAvailable, nowMs) => {
  * The coaches a choice gives, each with the sessions that matched (best fit first), her other
  * sessions, and which of the client's experience picks she has.
  *
- * - With a goal, a coach needs a session in it; with none, any session.
+ * - With goals, a coach needs a session in any of them; with none, any session.
+ * - Coaches who cover more of the picked goals come first, then those with more of the experience
+ *   picks, then the order the coaches are listed in.
  * - With experience picks (any of them), she needs at least one.
  * - "Available this week" applies once the server has said when sessions are free; until then it is
  *   not applied (an unknown date must not empty the page).
@@ -258,6 +281,9 @@ export const matchCoaches = (coaches, filters, options = {}) => {
       const traits = coachTraits(coach);
       const matchedPicks = picks.filter(k => traits.includes(k));
       const best = bestFitSession(matching, nextAvailable || {});
+      const goalsCovered = new Set(
+        matching.map(sessionGoal).filter(g => pickedGoals(filters).includes(g))
+      ).size;
       return {
         coach,
         matching,
@@ -265,11 +291,14 @@ export const matchCoaches = (coaches, filters, options = {}) => {
         others: coach.sessions.filter(l => l !== best),
         traits,
         matchedPicks,
+        goalsCovered,
         passes: matching.length > 0 && (picks.length === 0 || matchedPicks.length > 0),
       };
     })
     .filter(entry => entry.passes)
-    .sort((a, b) => b.matchedPicks.length - a.matchedPicks.length); // stable: ties keep their order
+    .sort(
+      (a, b) => b.goalsCovered - a.goalsCovered || b.matchedPicks.length - a.matchedPicks.length
+    ); // stable: ties keep their order
 };
 
 /**
@@ -348,15 +377,14 @@ export const priceBounds = coaches => {
 // Words
 
 /**
- * The headline's message id: the goal's own phrase, the lived-experience one when only that is
- * chosen, "grow" for "Not sure yet", and the first visit's.
+ * The headline's message id: the goal's own phrase for one goal, "grow" for two or more goals or for
+ * "Not sure yet", the lived-experience one when only that is chosen, and the first visit's.
  */
 export const headlineKey = filters => {
   if (isFirstVisit(filters)) return { kind: 'featured' };
-  const goal = GOALS.find(g => g.id === filters.goal);
-  if (goal) return { kind: 'goal', goalKey: goal.key };
-  if ((!filters.goal || filters.goal === GOAL_ANY) && filters.experience.length > 0) {
-    return { kind: 'experience' };
-  }
+  const picked = pickedGoals(filters);
+  if (picked.length === 1)
+    return { kind: 'goal', goalKey: GOALS.find(g => g.id === picked[0]).key };
+  if (picked.length === 0 && filters.experience.length > 0) return { kind: 'experience' };
   return { kind: 'any' };
 };

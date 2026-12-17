@@ -7,6 +7,14 @@ Newest at the top. When the planning project settles something, it produces a `#
 
 ---
 
+### DECISION: Find a coach goal chips are pick-any
+**Date:** Dec 17, 2026 (replaces the Nov 25 design's "pick one")
+**Decision:** The "What do you want to work on?" question on Find a coach is pick-any, like the shared-experience question: tapping a goal toggles it, "Not sure yet" clears every goal and is never on together with one, and the hint reads "Pick any." A coach shows if any of her bookable sessions is in any picked goal; coaches who cover more of the picked goals come first. One goal reads with its own headline phrase, two or more with "ready to help you grow." The address takes a list (`?goal=career,wlb`); an old single `?goal=career` link is the same thing. On a phone the "Work on" button names one goal, or "{N} goals".
+**Why:** People rarely have one goal, and a session in any of them is a fair answer. Pick-one forced a choice the client may not want to make.
+**Affects:** `src/containers/FindACoachPage/` (`findACoachHelpers.js`, `ChooserBand.js`), `docs/design/find-a-coach/` (the canvas still shows "Pick one."; the build departs from it), `docs/tech-constraints.md` "The Find a coach page". Same change renames the chip "Find balance" to "Balance work and life" (phrase "balance work and life."), the Dec 1 design decision that this PR had missed.
+
+---
+
 ### DECISION: Find a coach asks Sharetribe once, and shows free times from a cached server answer
 **Date:** Dec 17, 2026
 **Decision:** The `/s` page makes one `listings.query` per view and groups by coach in the browser. The two things a card needs that the listing does not hold, the soonest free time of a session and a coach's review ratings, come from one cached `GET /api/find-a-coach/details` for the whole page (Nylas for times, 10-minute memo; reviews 1-hour memo; a shared 10-minute listings snapshot). No polling, no per-card availability call.
