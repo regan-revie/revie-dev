@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import classNames from 'classnames';
 
 import { FormattedMessage, useIntl } from '../../../util/reactIntl';
-import { CoachPhoto, IconSpinner, NamedLink } from '../../../components';
+import { CoachPhoto, IconSpinner, NamedLink, ReviewRating } from '../../../components';
 import { IconPrep } from '../../ListingPage/SessionPage/SessionIcons';
 import { safeExternalUrl } from '../../ListingPage/SessionPage/sessionPageHelpers';
 
@@ -195,8 +195,26 @@ export const MessageCard = props => {
   );
 };
 
-/** The payment box: the session's price, a promo discount if there was one, the total paid. */
-export const PaymentBox = ({ sessionPriceText, promoCode, discountText, totalText }) => (
+/**
+ * The payment box: what the client paid (the session's price, a promo discount if there was one, the
+ * total), and after a refund what came back. A late cancellation is charged, so it has no refund line.
+ *
+ * @param {Object} props
+ * @param {string} props.sessionPriceText
+ * @param {string} [props.promoCode]
+ * @param {string} [props.discountText]
+ * @param {string} props.paidText what was paid, before any refund
+ * @param {string} [props.refundedText] what came back, shown as "Refunded −$X"
+ * @param {boolean} [props.cancelled] the session is cancelled: "Paid" rather than "Total paid"
+ */
+export const PaymentBox = ({
+  sessionPriceText,
+  promoCode,
+  discountText,
+  paidText,
+  refundedText,
+  cancelled,
+}) => (
   <section aria-labelledby="payment-title" className={css.payment}>
     <h2 id="payment-title" className={css.paymentTitle}>
       <FormattedMessage id="BookingConfirmation.paymentTitle" />
@@ -219,44 +237,99 @@ export const PaymentBox = ({ sessionPriceText, promoCode, discountText, totalTex
     ) : null}
     <div className={classNames(css.paymentRow, css.paymentTotal)}>
       <b>
-        <FormattedMessage id="BookingConfirmation.totalPaid" />
+        <FormattedMessage
+          id={cancelled ? 'BookingConfirmation.paid' : 'BookingConfirmation.totalPaid'}
+        />
       </b>
-      <b data-testid="payment-total">{totalText}</b>
+      <b data-testid="payment-total">{paidText}</b>
     </div>
+    {refundedText ? (
+      <div className={classNames(css.paymentRow, css.paymentRefund)}>
+        <b>
+          <FormattedMessage id="BookingConfirmation.refunded" />
+        </b>
+        <b data-testid="payment-refund">{refundedText}</b>
+      </div>
+    ) : null}
   </section>
 );
 
 /**
- * What a cancelled session says, by who cancelled and whether the client was charged. 'refunded': the
- * client cancelled early. 'late': the client cancelled inside 48 hours and was charged. 'coach': the
- * coach cancelled, and the client is refunded in full. 'unknown': cancelled, and the outcome is
- * not known yet.
+ * The cancelled-state panel (docs/design/booking-confirmation/ States): a maroon card that says what
+ * happened to the session and the money, by who cancelled, and a way to book again. The canvas
+ * board also repeats "Session cancelled." as its title; the page's hero already says it, so the panel
+ * leaves it out rather than say it twice a few centimetres apart.
+ *
+ *   client    the client cancelled early: "You cancelled this session. You've been refunded $X in full."
+ *   late      the client cancelled inside 48 hours: "...charged in full. We've let {Coach} know."
+ *   coach     the coach cancelled, here or in her calendar: "{Coach} had to cancel, so we've refunded you in full."
+ *   operator  cancelled with nothing recording who: "This session was cancelled, so we've refunded you in full."
+ *   unknown   just cancelled here, the outcome not known yet
  */
 export const CancelledSection = ({ kind, coachFirstName, refundText, listing }) => {
-  const showRefund = kind === 'refunded' || kind === 'coach';
+  const refunds = kind === 'client' || kind === 'coach' || kind === 'operator';
+  const hasAmount = kind === 'client' && !!refundText;
+  const messageId =
+    kind === 'client' && !hasAmount
+      ? 'BookingConfirmation.cancelled.clientNoAmount'
+      : `BookingConfirmation.cancelled.${kind}`;
   const againId =
     kind === 'coach' ? 'BookingConfirmation.bookAnotherTime' : 'BookingConfirmation.bookAgain';
   return (
     <section className={css.cancelled} role="status" data-testid="cancelled-section">
-      {showRefund ? (
-        <h2 className={css.cancelledTitle}>
-          <FormattedMessage id="BookingConfirmation.refundTitle" />
-        </h2>
-      ) : null}
       <p className={css.cancelledText}>
         <FormattedMessage
-          id={`BookingConfirmation.cancelled.${kind}`}
+          id={messageId}
           values={{ name: coachFirstName, amount: refundText || '' }}
         />
       </p>
-      <div className={css.cancelledActions}>
-        <NamedLink {...sessionRoute(listing)} className={css.primaryLink}>
-          <FormattedMessage id={againId} values={{ name: coachFirstName }} />
-        </NamedLink>
-        <NamedLink name="SearchPage" className={css.outlineLink}>
-          <FormattedMessage id="BookingConfirmation.findACoach" />
-        </NamedLink>
-      </div>
+      {refunds ? (
+        <p className={css.cancelledNote}>
+          <FormattedMessage id="BookingConfirmation.cancelled.refundNote" />
+        </p>
+      ) : null}
+      <NamedLink {...sessionRoute(listing)} className={css.lavenderLink}>
+        <FormattedMessage id={againId} values={{ name: coachFirstName }} />
+      </NamedLink>
+    </section>
+  );
+};
+
+/**
+ * The reviews written about this session, the one thing the old "Conversation and activity" list
+ * showed that nothing else on this page does: what the client said, and what the coach said about
+ * them once it is public. Left out when there are none.
+ *
+ * @param {Object} props
+ * @param {Array} props.reviews the transaction's review entities
+ * @param {string} props.currentUserId the client's own user id
+ * @param {string} props.coachFirstName
+ */
+export const ReviewsSection = ({ reviews = [], currentUserId, coachFirstName }) => {
+  const shown = reviews.filter(r => !r.attributes?.deleted && r.attributes?.content);
+  if (shown.length === 0) return null;
+  return (
+    <section aria-labelledby="reviews-title" className={css.reviews} data-testid="booking-reviews">
+      <h2 id="reviews-title" className={css.reviewsTitle}>
+        <FormattedMessage id="BookingConfirmation.reviewsTitle" />
+      </h2>
+      {shown.map(r => {
+        const mine = !!currentUserId && r.author?.id?.uuid === currentUserId;
+        return (
+          <figure key={r.id?.uuid || r.id} className={css.review}>
+            <figcaption className={css.reviewWho}>
+              <FormattedMessage
+                id={mine ? 'BookingConfirmation.yourReview' : 'BookingConfirmation.coachReview'}
+                values={{ name: coachFirstName }}
+              />
+            </figcaption>
+            {r.attributes.rating ? (
+              <ReviewRating rating={r.attributes.rating} reviewStarClassName={css.reviewStar} />
+            ) : null}
+            <p className={css.reviewText}>{r.attributes.content}</p>
+          </figure>
+        );
+      })}
     </section>
   );
 };

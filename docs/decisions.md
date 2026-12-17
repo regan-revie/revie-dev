@@ -7,6 +7,14 @@ Newest at the top. When the planning project settles something, it produces a `#
 
 ---
 
+### DECISION: No landing page; the root sends people where they belong
+**Date:** Dec 1, 2026
+**Decision:** The template's landing page is deleted. `platform.heyrevie.com/` redirects: visitors and clients to Find a coach (`/s`); a coach to her sessions (`/listings`), or to the setup step she has not finished (no calendar connected: `/account/calendar`; no payout account: `/account/payments`). The logo in every topbar goes to `/s`. The route keeps the name `LandingPage` (it means "home" in about two dozen redirects); the five `biketribe-*` images are deleted and `configBranding.js` uses the `revie-*` ones. Judgement calls: there is no setup-checklist page, so the first unfinished step stands in for it; and a footer replaces the template's on every page except checkout.
+**Why:** The marketing site is heyrevie.com, so a second front page on the platform has nothing to say; a client's useful first screen is the coach list, a coach's is her own work.
+**Affects:** `server/api/root/rootRedirect.js`, `src/containers/RootRedirect/`, `src/routing/routeConfiguration.js`, `src/components/ReviFooter/`, `docs/tech-constraints.md` "The site footer, the root address and the logo". From the Dec 1 design review.
+
+---
+
 ### DECISION: A coach's link is built from her public display name
 **Date:** Dec 1, 2026
 **Decision:** Supersedes the first-name-and-initial rule in "Readable links for coaches and sessions" below. A coach's slug is her **public display name** (the name shown on her profile), lowercase, accents stripped: "Dev" is `/coach/dev`, "Julia S." is `/coach/julia-s`. Only when she has no display name (or it has no usable letters) does it fall back to first name + last initial. A clash still gets `-2`, `-3`. A coach whose existing slug differs gets the new one as current and the old one keeps redirecting; changing the display name later does the same.

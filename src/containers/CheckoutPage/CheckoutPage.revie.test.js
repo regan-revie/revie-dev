@@ -112,6 +112,7 @@ const propsFor = ({ lineItems, total, orderData, ...extra } = {}) => ({
   config: getDefaultConfiguration(),
   routeConfiguration: [
     { path: '/', name: 'LandingPage', component: () => <div /> },
+    { path: '/s', name: 'SearchPage', component: () => <div /> },
     { path: '/l/:slug/:id', name: 'ListingPage', component: () => <div /> },
     { path: '/u/:id', name: 'ProfilePage', component: () => <div /> },
     { path: '/terms-of-service', name: 'TermsOfServicePage', component: () => <div /> },
@@ -234,6 +235,17 @@ describe('the checkout page: the form', () => {
     );
     expect(screen.queryByRole('navigation')).toBeNull();
     expect(screen.getByRole('link', { name: /Back to the session/ })).toBeInTheDocument();
+  });
+
+  it('keeps its own one-line footer: the site footer is not on checkout', () => {
+    render(<CheckoutPageWithPayment {...propsFor()} />, { messages });
+    expect(screen.queryByTestId('revie-footer')).toBeNull();
+    expect(screen.getByText(/Minted Mojito LLC/)).toBeInTheDocument();
+  });
+
+  it("the bar's logo goes to Find a coach", () => {
+    render(<CheckoutPageWithPayment {...propsFor()} />, { messages });
+    expect(screen.getByRole('link', { name: 'Revie home' })).toHaveAttribute('href', '/s');
   });
 });
 

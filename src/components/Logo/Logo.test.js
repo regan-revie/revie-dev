@@ -3,6 +3,7 @@ import '@testing-library/jest-dom';
 
 import { renderWithProviders as render, testingLibrary } from '../../util/testHelpers';
 import Logo from './Logo';
+import LinkedLogo from './LinkedLogo';
 
 const { screen } = testingLibrary;
 
@@ -25,5 +26,12 @@ describe('Logo', () => {
     render(<Logo layout="mobile" tone="onLight" />);
     const img = screen.queryByRole('img');
     expect(img?.getAttribute('src') || '').not.toMatch(/revie-logo-desktop/);
+  });
+});
+
+describe('LinkedLogo (the topbar logo of the template pages)', () => {
+  it('links to Find a coach, not to a landing page', () => {
+    render(<LinkedLogo layout="desktop" />);
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/s');
   });
 });

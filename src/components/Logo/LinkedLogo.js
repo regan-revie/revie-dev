@@ -35,7 +35,8 @@ const LinkedLogo = props => {
     ...rest
   } = props;
   const classes = classNames(rootClassName || css.root, className);
-  // Note: href might come as an empty string (falsy), in which case we default to 'LandingPage'.
+  // Note: href might come as an empty string (falsy), in which case the logo links to Find a coach
+  // (Revie: the template's landing page is gone; the logo goes to /s).
   return linkToExternalSite?.href ? (
     <ExternalLink className={classes} href={linkToExternalSite.href} target="_self" {...rest}>
       <Logo
@@ -47,7 +48,7 @@ const LinkedLogo = props => {
       />
     </ExternalLink>
   ) : (
-    <NamedLink id={id} className={classes} name="LandingPage" {...rest}>
+    <NamedLink id={id} className={classes} name="SearchPage" {...rest}>
       <Logo
         layout={layout}
         tone={tone}

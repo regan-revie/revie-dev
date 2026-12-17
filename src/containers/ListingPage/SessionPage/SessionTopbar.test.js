@@ -81,6 +81,17 @@ describe('SessionTopbar: signed out', () => {
   });
 });
 
+describe('SessionTopbar: the logo', () => {
+  it.each([
+    ['signed out', signedOut],
+    ['a client', signedIn('client')],
+    ['a coach', signedIn('coach')],
+  ])('links to Find a coach for %s', async (_, initialState) => {
+    render(<SessionTopbar />, { initialState, config, routeConfiguration, messages });
+    expect(await screen.findByRole('link', { name: 'Revie home' })).toHaveAttribute('href', '/s');
+  });
+});
+
 describe('SessionTopbar: signed in', () => {
   it('has Find a coach, About, Blog and Inbox (no "For coaches"), with the pink count', async () => {
     render(<SessionTopbar />, {

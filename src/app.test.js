@@ -15,10 +15,10 @@ afterAll(() => {
 });
 
 describe('Application - JSDOM environment', () => {
-  it('renders the LandingPage without crashing', async () => {
+  it('renders the app at the root without crashing', async () => {
     window.google = { maps: {} };
 
-    // LandingPage gets rendered and it calls hostedAsset > fetchPageAssets > sdk.assetByVersion
+    // The root route redirects (see containers/RootRedirect), hosted assets are fetched on the way.
     const pageData = {
       data: {
         sections: [],
