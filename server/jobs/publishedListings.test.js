@@ -63,4 +63,22 @@ describe('createSharedListingsFetcher', () => {
     await expect(get({})).resolves.toBeInstanceOf(Map);
     expect(fetchAll).toHaveBeenCalledTimes(2);
   });
+
+  it('lets a caller who can live with an older answer say how old, without asking again', async () => {
+    const { get, fetchAll, advance } = setup({ maxAgeMs: 60_000 });
+    await get({});
+    advance(150_000);
+    await get({}, { maxAgeMs: 3 * 60_000 }); // fine with 2.5 minutes
+    expect(fetchAll).toHaveBeenCalledTimes(1);
+    await get({}); // the default limit still applies to everyone else
+    expect(fetchAll).toHaveBeenCalledTimes(2);
+  });
+
+  it('prime() hands the next callers an answer somebody else fetched', async () => {
+    const { get, fetchAll } = setup({ maxAgeMs: 60_000 });
+    const answer = new Map([['u9', { author: {}, listings: [] }]]);
+    get.prime(answer);
+    expect(await get({})).toBe(answer);
+    expect(fetchAll).not.toHaveBeenCalled();
+  });
 });

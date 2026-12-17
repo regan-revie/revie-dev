@@ -1,6 +1,7 @@
 const { createDetailsService, parseIds, nextFreeStart, queryRatingsWithSdk } = require('./details');
 
 const id = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const ANONYMOUS = { anonymous: true };
 const NOW = Date.parse('2026-12-02T10:00:00Z');
 const HOUR = 3600;
 
@@ -20,8 +21,10 @@ const listing = (n, overrides = {}) => ({
 // A fake calendar: each configuration offers the slots in `slotsByConfig`, in seconds.
 const makeNylas = slotsByConfig => {
   const calls = { sessions: 0, availability: 0 };
+  const state = { failing: false };
   return {
     calls,
+    state,
     nylas: {
       createSession: async cfg => {
         calls.sessions += 1;
@@ -29,6 +32,7 @@ const makeNylas = slotsByConfig => {
       },
       fetchAvailability: async ({ sessionId }) => {
         calls.availability += 1;
+        if (state.failing) throw new Error('nylas down');
         return (slotsByConfig[sessionId.replace('session:', '')] || []).map(start => ({
           start_time: start,
           end_time: start + HOUR,
@@ -52,6 +56,7 @@ const makeService = ({ listings, slotsByConfig = {}, ratings = {}, now = () => N
     nylas: kit.nylas,
     getListingsByCoach: fetches,
     getIntegrationSdk: () => ({}),
+    getAnonymousSdk: () => ANONYMOUS,
     queryRatings,
   });
   return { service, kit, queryRatings, fetches, coachIds: [...byCoach.keys()] };
@@ -182,5 +187,105 @@ describe('queryRatingsWithSdk()', () => {
     expect(sdk.reviews.query).toHaveBeenCalledWith(
       expect.objectContaining({ subject_id: id(1), state: 'public' })
     );
+  });
+});
+
+describe('warm(): the job that keeps the answers ready', () => {
+  const MIN = 60 * 1000;
+  const EVERY = 8 * MIN;
+  const slots = start => ({ 'cfg-1': [start], 'cfg-2': [start] });
+
+  const setup = (extra = {}) => {
+    let t = NOW;
+    const made = makeService({
+      listings: [listing(1), listing(2), listing(3, { calendarBookingEnabled: false })],
+      slotsByConfig: slots(NOW / 1000 + 86400),
+      now: () => t,
+      ...extra,
+    });
+    return { ...made, advance: ms => (t += ms), sessionIds: [id(1), id(2)] };
+  };
+  const visit = ({ service, coachIds, sessionIds }) =>
+    service.details({ sessionIds, coachIds, visitorSdk: {} });
+
+  it('asks Nylas twice per bookable session, and no one about a session with no calendar', async () => {
+    const { service, kit, fetches } = setup();
+    const result = await service.warm({ getListingsByCoach: fetches, everyMs: EVERY });
+    expect(kit.calls).toEqual({ sessions: 2, availability: 2 });
+    expect(result).toMatchObject({ sessions: 2, coaches: 2, nextRefreshed: 2 });
+  });
+
+  it('asks Sharetribe only for the listings, through the shared getter it is given', async () => {
+    const { service, fetches } = setup();
+    await service.warm({ getListingsByCoach: fetches, everyMs: EVERY });
+    expect(fetches).toHaveBeenCalledTimes(1);
+    expect(fetches.mock.calls[0][1]).toEqual({ maxAgeMs: 3 * MIN });
+  });
+
+  it('is skipped when the Integration API is not configured', async () => {
+    const service = createDetailsService({ getIntegrationSdk: () => null });
+    expect(await service.warm({ getListingsByCoach: jest.fn(), everyMs: EVERY })).toEqual({
+      skipped: true,
+    });
+  });
+
+  it('leaves a visitor a ready answer: no Nylas call when they arrive after the memory would have run out', async () => {
+    const kit = setup();
+    await visit(kit); // first visitor, 10-minute memory
+    kit.kit.calls.sessions = 0;
+    kit.kit.calls.availability = 0;
+
+    kit.advance(8 * MIN);
+    await kit.service.warm({ getListingsByCoach: kit.fetches, everyMs: EVERY });
+    expect(kit.kit.calls.availability).toBe(2); // refreshed at minute 8
+
+    kit.advance(4 * MIN); // minute 12: the first answer would have expired at 10
+    await visit(kit);
+    expect(kit.kit.calls.availability).toBe(2); // nothing new for the visitor
+  });
+
+  it('does not ask again for an answer a visitor refreshed a minute ago', async () => {
+    const kit = setup();
+    kit.advance(7 * MIN);
+    await visit(kit);
+    kit.kit.calls.availability = 0;
+    kit.advance(1 * MIN);
+    await kit.service.warm({ getListingsByCoach: kit.fetches, everyMs: EVERY });
+    expect(kit.kit.calls.availability).toBe(0);
+  });
+
+  it("reads a coach's ratings about once an hour, not on every run", async () => {
+    const kit = setup({ ratings: { [id(900)]: [5, 5, 4] } });
+    await kit.service.warm({ getListingsByCoach: kit.fetches, everyMs: EVERY });
+    expect(kit.queryRatings).toHaveBeenCalledTimes(2); // both coaches, first run
+    kit.queryRatings.mockClear();
+
+    for (let run = 0; run < 5; run += 1) {
+      kit.advance(EVERY);
+      // eslint-disable-next-line no-await-in-loop
+      await kit.service.warm({ getListingsByCoach: kit.fetches, everyMs: EVERY });
+    }
+    expect(kit.queryRatings).not.toHaveBeenCalled(); // 40 minutes in
+
+    kit.advance(EVERY * 2); // 56 minutes: the hour's memory is about to run out
+    await kit.service.warm({ getListingsByCoach: kit.fetches, everyMs: EVERY });
+    expect(kit.queryRatings).toHaveBeenCalledTimes(2);
+    expect(kit.queryRatings.mock.calls[0][0]).toBe(ANONYMOUS); // no visitor: an anonymous client
+
+    const after = await visit(kit);
+    expect(after.ratings[id(900)]).toEqual([5, 5, 4]);
+  });
+
+  it('a session that fails keeps its old date, and the run goes on', async () => {
+    const kit = setup();
+    const before = await visit(kit);
+    expect(before.nextAvailable[id(1)]).toBe(NOW + 86400000);
+    kit.advance(EVERY);
+    kit.kit.state.failing = true;
+    const result = await kit.service.warm({ getListingsByCoach: kit.fetches, everyMs: EVERY });
+    expect(result).toMatchObject({ nextRefreshed: 0, failed: 2 }); // nothing replaced, both counted
+    kit.advance(1 * MIN);
+    const after = await visit(kit);
+    expect(after.nextAvailable[id(1)]).toBe(NOW + 86400000); // still the old date, not "nothing free"
   });
 });

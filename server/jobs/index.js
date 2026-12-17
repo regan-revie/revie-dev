@@ -13,6 +13,7 @@
  */
 
 const { runBookingSweep } = require('./bookingSweeper');
+const { warmFindACoachDetails } = require('../api/findACoach/details');
 const { createSharedListingsFetcher } = require('./publishedListings');
 const { runReconcile } = require('../api/nylas/reconcile');
 const { runGrantHealthCheck } = require('../api/nylas/grantHealth');
@@ -35,6 +36,11 @@ const SWEEP_EVERY_MS = 60 * 1000;
 // The loops that query Sharetribe for the published listings: reconcile, coach traits, slugs. A new
 // session becomes bookable and gets its readable link within about two minutes of publishing.
 const LISTINGS_EVERY_MS = 2 * 60 * 1000;
+// Keeps the Find a coach page's "next available" and review answers warm (server/api/findACoach/
+// details.js), so no visitor waits for Nylas. The answers are remembered for 10 minutes, so this must
+// be shorter than that. It reuses the listings query the three loops above already run, so it adds no
+// Sharetribe credits of its own in steady state (a reviews read is 2 credits per coach per hour).
+const FIND_A_COACH_WARM_EVERY_MS = 8 * 60 * 1000;
 // The paid-but-unconfirmed bookings query runs on every Nth base tick. The sweeper already ignores
 // bookings younger than two minutes, so a closed-tab payment is recovered about a minute later.
 const BOOKING_QUERY_EVERY_N_TICKS = 2;
@@ -205,6 +211,27 @@ const start = () => {
     }
   };
 
+  // Find a coach: refresh the cached "next available" times and ratings before they expire. Own flag
+  // and timer: a slow Nylas must not hold up anything else.
+  let warmingFindACoach = false;
+  const findACoachTick = async () => {
+    if (warmingFindACoach) return;
+    warmingFindACoach = true;
+    try {
+      const result = await warmFindACoachDetails({
+        getListingsByCoach,
+        everyMs: FIND_A_COACH_WARM_EVERY_MS,
+      });
+      if (result && !result.skipped) {
+        console.log('[jobs] find a coach warm-up', JSON.stringify(result)); // eslint-disable-line no-console
+      }
+    } catch (e) {
+      log.error(e, 'find-a-coach-warm-failed', {});
+    } finally {
+      warmingFindACoach = false;
+    }
+  };
+
   // unref(): these timers must never be the reason the process stays alive.
   setTimeout(tick, FIRST_SWEEP_AFTER_MS).unref();
   setInterval(tick, SWEEP_EVERY_MS).unref();
@@ -216,6 +243,8 @@ const start = () => {
   setInterval(slugsTick, LISTINGS_EVERY_MS).unref();
   setTimeout(grantTick, 3 * 60 * 1000).unref();
   setInterval(grantTick, 60 * 60 * 1000).unref();
+  setTimeout(findACoachTick, FIRST_SWEEP_AFTER_MS + 60 * 1000).unref();
+  setInterval(findACoachTick, FIND_A_COACH_WARM_EVERY_MS).unref();
   setTimeout(promoTick, FIRST_SWEEP_AFTER_MS + 45 * 1000).unref();
   setInterval(promoTick, SWEEP_EVERY_MS).unref();
 };

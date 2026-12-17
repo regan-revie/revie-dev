@@ -25,6 +25,7 @@
  * snapshot, never to reach Sharetribe or Nylas directly.
  */
 
+const sharetribeSdk = require('sharetribe-flex-sdk');
 const { getSdk } = require('../../api-util/sdk');
 const { getIntegrationSdk } = require('../nylas/integration');
 const { isConfigured } = require('../nylas/config');
@@ -40,6 +41,9 @@ const { createSharedListingsFetcher } = require('../../jobs/publishedListings');
 const SNAPSHOT_TTL_MS = 10 * 60 * 1000;
 const NEXT_TTL_MS = 10 * 60 * 1000;
 const RATINGS_TTL_MS = 60 * 60 * 1000;
+// The warm-up job reuses a listings answer this old (it is longer than the 2 minutes between the
+// job loops' own queries, so it nearly always finds one).
+const WARM_REUSES_LISTINGS_MS = 3 * 60 * 1000;
 const WINDOW_DAYS = 30;
 const CONCURRENCY = 4;
 const MAX_IDS = 100;
@@ -56,10 +60,15 @@ const parseIds = raw =>
     )
   ).slice(0, MAX_IDS);
 
-/** A tiny remember-for-a-while map that also shares one request between callers asking at once. */
+/**
+ * A tiny remember-for-a-while map that also shares one request between callers asking at once.
+ * `memo.refresh(key, load, olderThanMs)` is for the warm-up job: it loads a new answer when the
+ * remembered one is older than `olderThanMs` (or missing) and swaps it in only once it has arrived,
+ * so a visitor who comes meanwhile still gets the old answer at once instead of waiting.
+ */
 const createMemo = ({ ttlMs, now }) => {
   const entries = new Map(); // key -> { at, promise }
-  return (key, load) => {
+  const memo = (key, load) => {
     const hit = entries.get(key);
     if (hit && now() - hit.at < ttlMs) return hit.promise;
     const entry = { at: now(), promise: null };
@@ -73,6 +82,15 @@ const createMemo = ({ ttlMs, now }) => {
     entries.set(key, entry);
     return entry.promise;
   };
+  memo.refresh = async (key, load, olderThanMs) => {
+    const hit = entries.get(key);
+    if (hit && now() - hit.at < olderThanMs) return false;
+    const at = now();
+    const value = await load();
+    entries.set(key, { at, promise: Promise.resolve(value) });
+    return true;
+  };
+  return memo;
 };
 
 /** Run `task` over `items`, at most `limit` at a time. Results keep the order of `items`. */
@@ -96,7 +114,7 @@ const mapLimited = async (items, limit, task) => {
  * the next WINDOW_DAYS days, or Nylas could not be reached: a missing date is left out, never wrong).
  * Applies the coach's notice period and working hours, as the booking panel does.
  */
-const nextFreeStart = async (listing, nowMs, deps) => {
+const nextFreeStart = async (listing, nowMs, deps, { throwOnError = false } = {}) => {
   const publicData = listing.attributes?.publicData || {};
   if (publicData.calendarBookingEnabled !== true) return null;
   const configurationId = configurationIdFor(publicData, defaultLength(publicData));
@@ -117,6 +135,8 @@ const nextFreeStart = async (listing, nowMs, deps) => {
     const starts = offered.map(slot => Number(slot.start_time) * 1000).filter(Number.isFinite);
     return starts.length > 0 ? Math.min(...starts) : null;
   } catch (e) {
+    // The warm-up job would rather keep yesterday's date than replace it with "nothing free".
+    if (throwOnError) throw e;
     console.error(`[find-a-coach] next free time failed: ${e.message}`); // eslint-disable-line no-console
     return null;
   }
@@ -143,6 +163,17 @@ const createDetailsService = (overrides = {}) => {
     });
   const getIntegration = overrides.getIntegrationSdk || getIntegrationSdk;
   const queryRatings = overrides.queryRatings;
+  // Public reviews need no login, but the Integration API has no reviews endpoint, so the warm-up
+  // job reads them as an anonymous visitor would: a Marketplace SDK with a token kept in memory.
+  let anonymousSdk = null;
+  const getAnonymousSdk =
+    overrides.getAnonymousSdk ||
+    (() => {
+      if (!anonymousSdk) {
+        anonymousSdk = getSdk(null, null, sharetribeSdk.tokenStore.memoryStore());
+      }
+      return anonymousSdk;
+    });
   const nextMemo = createMemo({ ttlMs: NEXT_TTL_MS, now });
   const ratingsMemo = createMemo({ ttlMs: RATINGS_TTL_MS, now });
 
@@ -187,7 +218,71 @@ const createDetailsService = (overrides = {}) => {
     return { nextAvailable, ratings };
   };
 
-  return { details };
+  /**
+   * The job that keeps the answers warm (server/jobs/index.js, every `everyMs`, while the background
+   * jobs are on): so a visitor never waits for Nylas. Each run
+   *   - takes the published listings from the job loops' own shared query (`getListingsByCoach`, which
+   *     the reconcile, traits and slugs loops already run every two minutes, so this usually costs no
+   *     Sharetribe credit of its own) and hands them to the page's snapshot;
+   *   - asks Nylas again for every bookable session whose remembered answer would be gone before the
+   *     next run (2 Nylas calls per session, 4 sessions at a time, no Sharetribe credit);
+   *   - re-reads a coach's ratings (as an anonymous visitor: the Integration API has no reviews
+   *     endpoint) only when the hour's memory is about to run out (2 credits per coach per hour,
+   *     not per run).
+   * A session or coach that fails keeps its old answer, and the run goes on.
+   */
+  const warm = async ({ getListingsByCoach: sharedListings, everyMs }) => {
+    const integrationSdk = getIntegration();
+    if (!integrationSdk) return { skipped: true };
+    const nowMs = now();
+
+    // Three minutes is longer than the two between the loops' own queries, so one of theirs is reused.
+    const byCoach = await sharedListings(integrationSdk, { maxAgeMs: WARM_REUSES_LISTINGS_MS });
+    if (typeof getByCoach.prime === 'function') getByCoach.prime(byCoach);
+
+    const sessions = [];
+    const coachIds = [];
+    byCoach.forEach(({ listings }, id) => {
+      const open = listings.filter(l => l.attributes?.publicData?.calendarBookingEnabled === true);
+      if (open.length > 0) {
+        coachIds.push(id);
+        sessions.push(...open);
+      }
+    });
+
+    const expiresBeforeNextRun = ttlMs => Math.max(0, ttlMs - everyMs);
+    const nextRefreshed = await mapLimited(sessions, CONCURRENCY, listing =>
+      nextMemo
+        .refresh(
+          listing.id.uuid,
+          () => nextFreeStart(listing, nowMs, deps, { throwOnError: true }),
+          expiresBeforeNextRun(NEXT_TTL_MS)
+        )
+        .catch(() => 'failed')
+    );
+    let ratingsRefreshed = [];
+    if (queryRatings) {
+      ratingsRefreshed = await mapLimited(coachIds, CONCURRENCY, id =>
+        ratingsMemo
+          .refresh(
+            id,
+            () => queryRatings(getAnonymousSdk(), id),
+            expiresBeforeNextRun(RATINGS_TTL_MS)
+          )
+          // A private marketplace (Dev) refuses an anonymous reader; visitors' own reads still work.
+          .catch(() => 'failed')
+      );
+    }
+    return {
+      sessions: sessions.length,
+      coaches: coachIds.length,
+      nextRefreshed: nextRefreshed.filter(r => r === true).length,
+      ratingsRefreshed: ratingsRefreshed.filter(r => r === true).length,
+      failed: [...nextRefreshed, ...ratingsRefreshed].filter(r => r === 'failed').length,
+    };
+  };
+
+  return { details, warm };
 };
 
 /** The ratings clients gave a coach, as a list of numbers (only clients' reviews of her). */
@@ -204,6 +299,9 @@ const queryRatingsWithSdk = async (sdk, userId) => {
 };
 
 const service = createDetailsService({ queryRatings: queryRatingsWithSdk });
+
+/** For server/jobs/index.js: refresh what visitors will ask for before their memory runs out. */
+const warmFindACoachDetails = options => service.warm(options);
 
 /** GET /api/find-a-coach/details?sessions=id,id&coaches=id,id */
 const detailsEndpoint = async (req, res) => {
@@ -233,6 +331,7 @@ const detailsEndpoint = async (req, res) => {
 module.exports = detailsEndpoint;
 module.exports.createDetailsService = createDetailsService;
 module.exports.parseIds = parseIds;
+module.exports.warmFindACoachDetails = warmFindACoachDetails;
 module.exports.nextFreeStart = nextFreeStart;
 module.exports.queryRatingsWithSdk = queryRatingsWithSdk;
 module.exports.NEXT_TTL_MS = NEXT_TTL_MS;
