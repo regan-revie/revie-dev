@@ -10,7 +10,7 @@ this folder; it is synced to Claude.ai.
 - **Platform backend:** Sharetribe. On the **Pro** plan, which lets us build with Extend features in Dev but not publish custom code live until we upgrade to **Extend** ($299/mo).
 - **Platform frontend:** customized Sharetribe Web Template (React/Node), self-hosted. Repo `regan-revie/revie-dev`. Dev deploy on Render (`revie-dev.onrender.com`): web service on the Starter plan plus Postgres (`revie-dev-db`), both in Frankfurt.
 - **Marketing site:** Webflow. Not being rebuilt; out of scope. The platform should still feel like the same brand when someone clicks through from it.
-- **Go-live:** January 1, 2027 (includes the upgrade to Extend).
+- **Go-live:** cutover Mon Jan 11, 2027, public announcement Tue Jan 19 (includes the upgrade to Extend).
 - **Implementation:** Regan with Claude Code.
 
 ## Environments
