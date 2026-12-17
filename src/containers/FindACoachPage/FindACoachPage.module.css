@@ -1,0 +1,163 @@
+@import '../../styles/customMediaQueries.css';
+
+/*
+ * Find a coach (/s). Values are the approved design's (docs/design/find-a-coach/): phone first,
+ * desktop from 761px. The band and the cards have their own files (ChooserBand, CoachCard).
+ */
+
+.page {
+  background: var(--revieCream);
+  color: var(--revieMaroon);
+  font-size: 16px;
+  line-height: 1.55;
+
+  @media (min-width: 761px) {
+    font-size: 17px;
+  }
+}
+
+.loadingPage {
+  padding: 96px 20px;
+  text-align: center;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+
+  @media (min-width: 761px) {
+    gap: 24px;
+    padding: 36px 48px 96px;
+  }
+}
+
+.headRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  @media (min-width: 761px) {
+    align-items: baseline;
+    gap: 16px;
+  }
+}
+
+/* On a phone only the count shows ("4 coaches"); the full headline stays for screen readers. */
+.headline {
+  margin: 0;
+  font-family: var(--fontFamilyHeadline);
+  font-weight: 400;
+  letter-spacing: normal;
+  color: inherit;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+
+  & b {
+    font-weight: 700;
+  }
+
+  @media (min-width: 761px) {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font-size: 34px;
+    line-height: 1.2;
+  }
+}
+
+.countShort {
+  font-size: 15px;
+
+  @media (min-width: 761px) {
+    display: none;
+  }
+}
+
+.moreFilters {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid rgba(49, 4, 22, 0.3);
+  border-radius: var(--borderRadiusPill);
+  background: transparent;
+  color: var(--revieMaroon);
+  font-size: 14px;
+  cursor: pointer;
+
+  @media (min-width: 761px) {
+    padding: 0 18px;
+    font-size: 15px;
+  }
+}
+
+.filterCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: var(--borderRadiusPill);
+  background: var(--revieMaroon);
+  color: var(--revieCream);
+  font-size: 12px;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.others {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--reviePeriwinkle);
+  color: var(--revieGreen);
+  font-size: 16px;
+  line-height: 1.5;
+
+  & svg {
+    flex: none;
+    margin-top: 2px;
+  }
+}
+
+.empty,
+.pickHint {
+  margin: 0;
+}
+
+.pickHint {
+  text-align: center;
+  color: rgba(49, 4, 22, 0.74);
+}

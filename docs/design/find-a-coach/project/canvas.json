@@ -1,0 +1,189 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-25T18:15:00Z"
+ },
+ "title": "Revie find a coach — desktop & phone",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2050,
+   "title": "Desktop — Find a coach, 'Career growth' picked",
+   "expand": "fill"
+  },
+  "Phone.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Phone — 'Career growth' picked (scroll inside)",
+   "radius": 28
+  },
+  "PhoneFilters.dc.html": {
+   "x": 1990,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Phone — after tapping Filters",
+   "radius": 28
+  },
+  "PhoneFirst.dc.html": {
+   "x": 1520,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Phone — first visit, nothing picked yet",
+   "radius": 28
+  },
+  "FewResults.dc.html": {
+   "x": 0,
+   "y": 2170,
+   "w": 1440,
+   "h": 2000,
+   "title": "Desktop — fewer than 3 results ('Parenthood')",
+   "expand": "fill"
+  },
+  "CoachFirst.dc.html": {
+   "x": 0,
+   "y": -3800,
+   "w": 1440,
+   "h": 3400,
+   "title": "V3 (latest) — one coach per row, big photo with floating tags",
+   "expand": "fill"
+  },
+  "CoachFirstPhone.dc.html": {
+   "x": 1520,
+   "y": -3800,
+   "w": 390,
+   "h": 844,
+   "title": "V3 — phone (scroll inside)",
+   "radius": 28
+  },
+  "CoachFirstV2.dc.html": {
+   "x": 0,
+   "y": 4520,
+   "w": 1440,
+   "h": 2450,
+   "title": "V2 to compare — two-column coach cards",
+   "expand": "fill"
+  },
+  "CoachFirstV2Phone.dc.html": {
+   "x": 1520,
+   "y": 4520,
+   "w": 390,
+   "h": 844,
+   "title": "V2 to compare — phone",
+   "radius": 28
+  },
+  "CoachNoMatch.dc.html": {
+   "x": 2440,
+   "y": -3800,
+   "w": 1440,
+   "h": 2400,
+   "title": "When her lived experience has no match ('Perimenopause / menopause'); chips with no coaches are greyed",
+   "expand": "fill"
+  },
+  "MoreFilters.dc.html": {
+   "x": 2440,
+   "y": -1280,
+   "w": 1440,
+   "h": 900,
+   "title": "Desktop — after clicking More filters"
+  },
+  "CoachFirstVisit.dc.html": {
+   "x": 3960,
+   "y": -3800,
+   "w": 1440,
+   "h": 3500,
+   "title": "First visit — nothing picked yet ('Meet a few of our coaches')",
+   "expand": "fill"
+  },
+  "PhoneMoreFilters.dc.html": {
+   "x": 1520,
+   "y": -2836,
+   "w": 390,
+   "h": 844,
+   "title": "V3 — phone, after tapping More filters",
+   "radius": 28
+  },
+  "NextSession.dc.html": {"x": 5480, "y": -3800, "w": 1440, "h": 760, "title": "Signed-in client with a session coming up: 'Your next session' strip"},
+  "NextSessionPhone.dc.html": {"x": 7000, "y": -3800, "w": 390, "h": 520, "title": "Next session strip — phone"}
+ },
+ "order": [
+  "Main.dc.html",
+  "Phone.dc.html",
+  "PhoneFilters.dc.html",
+  "PhoneFirst.dc.html",
+  "FewResults.dc.html",
+  "CoachFirst.dc.html",
+  "CoachFirstPhone.dc.html",
+  "CoachFirstV2.dc.html",
+  "CoachFirstV2Phone.dc.html",
+  "CoachNoMatch.dc.html",
+  "MoreFilters.dc.html",
+  "CoachFirstVisit.dc.html",
+  "PhoneMoreFilters.dc.html",
+  "NextSession.dc.html",
+  "NextSessionPhone.dc.html"
+ ],
+ "notes": {
+  "title": {
+   "kind": "title1",
+   "x": 0,
+   "y": -300,
+   "maxW": 2380,
+   "text": "Earlier direction: one card per session"
+  },
+  "n1": {
+   "x": 2460,
+   "y": 0,
+   "w": 340,
+   "fill": "orange",
+   "text": "Need first: the category question leads, as big chips. One card per session, coach up front; at most 2 cards per coach, the rest behind '+N more from {Name}' (links to her profile). No keyword search box. Sample coaches, sessions and prices."
+  },
+  "n2": {
+   "x": 2460,
+   "y": 420,
+   "w": 340,
+   "fill": "blue",
+   "text": "Photos: only Maya has a real one here; the others show the initials fallback on lavender, which is what a coach without a photo gets."
+  },
+  "title2": {
+   "kind": "title1",
+   "x": 0,
+   "y": -4100,
+   "maxW": 2380,
+   "text": "New direction: someone like me, then a session to try"
+  },
+  "n3": {
+   "x": 1990,
+   "y": -3800,
+   "w": 360,
+   "fill": "orange",
+   "text": "V3: two questions (what to work on, shared experience). One coach per row: big capsule photo with all her tags floating on it (matched ones ticked), name, one-liner, reviews and first credential, then 'Your best fit' session and 'N more sessions from her' as a dropdown (open on Maya)."
+  },
+  "title3": {
+   "kind": "title1",
+   "x": 0,
+   "y": 4220,
+   "maxW": 2380,
+   "text": "V2, kept for comparison"
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Revie",
+   "namespace": "revie",
+   "artifact": "https://claude.ai/artifact/6fdEvFtcDe6SSj1sPsbnZD",
+   "version": null,
+   "copiedAt": "2026-11-25T18:15:00Z"
+  }
+ ]
+}

@@ -19,6 +19,50 @@ working session. Do not put secrets in this folder; it is synced to Claude.ai.
 
 ---
 
+## HANDOFF — 2026-12-17 (Find a coach page, `/s`)
+
+**Branch / PR:** `find-a-coach-redesign`, one PR against `main`.
+
+**What changed**
+1. **`/s` is the new Find a coach page** (`src/containers/FindACoachPage/`, design in `docs/design/find-a-coach/`): maroon band "Choose how you grow." with two questions that work alone and start empty ("What do you want to work on?" goal chips, **pick any** (changed from the canvas's "Pick one" on Dec 17), first chip "Not sure yet" shows everyone and clears the rest; "Who do you want in your corner?" lived-experience chips, pick any, a chip that would give no coach for the chosen goal is greyed and cannot be tapped); phone collapses both into labelled chartreuse buttons that open a sheet. Results headline per the canvas; **one card per coach** (capsule photo with her lived-experience tags on its edges, the client's picks first with a tick; name, title, trust line, first credential, "See {Name}'s profile →", a "Your best fit" panel with the session in the chosen goal that has the soonest free time, "From $X", "Next available", maroon "See times", and "N more sessions from {Name}"). Card colours rotate maroon, forest, periwinkle, lavender. "More filters" (available this week, language, where she is based, communication style, price) per the canvas. Coaches with nothing bookable are hidden; fewer than 3 results adds "Other coaches you might like". No keyword box. The filters live in the address, so a link can be shared.
+2. **Credit budget: one listings query per view, plus one cached server call.** The page runs a single `listings.query` (all published sessions with authors and photos) and groups in the browser; chips cost nothing. "Next available" and the review score need data the listing does not carry, so `GET /api/find-a-coach/details` (`server/api/findACoach/details.js`) answers for the whole page at once from caches (Nylas free times 10 min, reviews 1 h, shared listings snapshot 10 min). **Credits (revised in follow-up 7): about 86,400 a month for reviews at 60 coaches plus 5 per page view**, not about 50,000. This goes beyond the brief's literal "one query" and is written up in `docs/decisions.md` and `docs/tech-constraints.md` (not added to the runbook's section 12 credit table).
+3. Reused: `CoachPhoto`, the session topbar, `FooterContainer`, `reviewScore` (score only from 3 reviews), `profileRoute`/`sessionRoute` links, the price helper from `SessionCard`. New: `ChooserBand`, `FilterSheet`, `MoreFilters`, `CoachCard`.
+5. **Follow-up (Dec 17), goals are pick-any:** `?goal=career,wlb` (an old `?goal=career` link still works); a coach shows if any session is in any picked goal, coaches covering more picked goals first, then experience matches, then list order; one goal reads with its own phrase, two or more "ready to help you grow."; "your best fit" is her soonest-free session in any picked goal; greyed chips are worked out against all picked goals together; on a phone the "Work on" button shows the goal or "{N} goals". "Find balance" is now "Balance work and life" ("balance work and life."). Decision in `docs/decisions.md`. **Cache warm-up:** a job refreshes the details cache every 8 minutes (`server/jobs/index.js`, off with the other jobs); added Sharetribe credits about 0 for listings (shares the loops' 2-minute query) plus 2 per coach per hour for reviews (about 28,800 a month for 20 coaches; Dev's private marketplace refuses the anonymous read, so no ratings are warmed there); Nylas 2 calls per bookable session per run (6 a run on Dev, 92 with 46 sessions). Numbers in `docs/tech-constraints.md`. **Order:** soonest free time is now the last sort key (after goals covered and experience matches; no free time last; then listing order), and the card list is held until the details call answers so cards never jump (see tech-constraints). Also: the money chip reads "Take control of my money" (headline "... ready to help you take control of your money."). The stored category id (`finance`) is unchanged.
+6. **Follow-up (Dec 17), warm-up job:** the details cache is refreshed every 8 minutes by a background job (off with the other jobs). Numbers in `docs/tech-constraints.md`.
+7. **Follow-up (Dec 17), every page of listings (Live has 81 sessions, the limit is 100 a request):** the page's query, the background loops' shared query and the details requests all read every page now, so no session is dropped past 100. Each extra page of 100 sessions costs 5 credits per page view plus 108,000 a month in the loops' 2-minute query. **For 60 coaches and 81 sessions: about 86,400 Sharetribe credits a month (reviews) plus 5 per page view, and 162 Nylas calls a run, 874,800 a month** (the warm-up runs all night). Reviews are not paged (a coach with over 100 provider reviews is scored on the newest 100). Details and levers in `docs/tech-constraints.md`.
+4. The template's `SearchPage` is left in place and still serves `/s/:listingType`. Styleguide examples with made-up coaches: `/styleguide/c/FindACoachPage/CareerGrowthWithADHD/raw?bare=1` (also `FirstVisitNothingPicked`, `ExperienceHasNoMatch`, `FewerThanThreeCoaches`, `DatesStillLoadingState`).
+- Tests: grouping by coach; best-fit choice (soonest date, unknown date last, cheaper, goal-only); greyed chips (per goal, selected chip never greyed); fewer-than-3 fallback and the "nobody has that" notice; filters in the address (read, write, mangled links, replaceState); first visit; trust line (3 reviews, 2, none, still loading); cards and tags; More filters; the duck (one query, no repeat per chip, refresh after 5 min, private marketplace); server details endpoint (11 tests).
+
+**Could not match the canvas (and why)**
+- **Photo shape:** `CoachPhoto` is the tilted sticker used on the profile, not the canvas's plain capsule, as the brief said to reuse it.
+- **Lived-experience chips:** the canvas shows ten; I used the ten listing `identity` options that exist in Console (the canvas's "Mother" is Console's "Parent", Console's label wins). Options such as autistic, expat or person of colour do not exist as Console options so are not offered.
+- **"Pick any" means any of the picks** (a coach with one of them shows; more matches sort first). Say if you want all-of.
+- **Language and location options** are Console's real options, not the canvas's examples. **Price** is two overlaid range inputs.
+- **Goal chips:** the labels are my client wording for the 11 Console categories ("Grow my career", "Find balance", ...); only career had canvas wording, so the **headline phrases for the other ten are mine** ("N coaches ready to help you ..."): please read them in `en.json` under `FindACoach.phrase.*`.
+- **Goal chips are pick-any**, which departs from the canvas's "Pick one." (decision of Dec 17).
+- **Phone chip sheets** are my design (the canvas shows the buttons and the More filters sheet but not the chip sheet).
+- **"Next available" does not subtract times Sharetribe already holds**, so it can be slightly optimistic (see the decision).
+- **"Available this week"** only applies once the dates have loaded; **first visit's "available this week"** falls back to a few coaches without that claim when no dates are known.
+- **Not built:** the "Your next session" strip boards (`NextSession*`): they need a transactions query on a page meant to cost one call. Say if you want it, probably as its own task.
+- If the marketplace ever has more than 100 sessions only the first 100 load (a warning is logged); add paging then.
+
+**Dev test steps**
+1. Open `/s` logged out and logged in on Dev: "Meet a few of our coaches available this week." with up to 4 coaches (or "Meet a few of our coaches." if no times are known).
+2. Pick "Grow my career": headline "N coaches ready to help you grow your career."; one card per coach; "Your best fit" is her session in that goal with the earliest "Next available".
+3. Pick a lived-experience chip: chips with no coach for that goal are greyed and cannot be tapped; picks show first on each card with a tick. Switch the goal: the greyed set changes.
+4. Pick an experience nobody has for that goal (e.g. by link: `/s?goal=career&with=perimenopause`): the notice and the goal's coaches.
+5. Pick a goal with one or two coaches: "Other coaches you might like" below with up to 3 others.
+6. Open "More filters": set language/price, "Show N coaches"; the address changes (`/s?goal=career&language=english&min=60`); reload and open that link in a private window: same page.
+7. Network tab on one visit with several chip clicks: **one** listings query and **one** `/api/find-a-coach/details` call, nothing on later chip taps.
+8. Coach with fewer than 3 reviews: count only; none: "New to Revie"; 3 or more: the score. Resize to a phone (390): chartreuse buttons, sheets, cards.
+
+**What's next**
+- Regan: read the "could not match" list, especially the ten headline phrases and the any-of choice.
+- Later: the "Your next session" strip; paging past 100 sessions; per-category landing text for search engines.
+
+**Blocked / needs a decision**
+- None.
+
 ## HANDOFF — 2026-12-17, second pass (rehearse on Test; Live work after the switch; builds scheduled)
 
 **Branch / PR:** `cutover-reschedule` (PR 64, updated again). Docs only.

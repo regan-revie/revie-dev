@@ -6,6 +6,7 @@
 
 jest.mock('../log', () => ({ error: jest.fn() }));
 jest.mock('./bookingSweeper', () => ({ runBookingSweep: jest.fn() }));
+jest.mock('../api/findACoach/details', () => ({ warmFindACoachDetails: jest.fn() }));
 jest.mock('../api/nylas/reconcile', () => ({ runReconcile: jest.fn() }));
 jest.mock('../api/nylas/grantHealth', () => ({ runGrantHealthCheck: jest.fn() }));
 jest.mock('../api/coachTraits/reconcileTraits', () => ({ runTraitSync: jest.fn() }));
@@ -22,6 +23,7 @@ jest.mock('../api/nylas/sessionEmails', () => ({
 jest.mock('../api/nylas/bookingTimeSync', () => ({ reconcileBookingTimes: jest.fn() }));
 
 const { runBookingSweep } = require('./bookingSweeper');
+const { warmFindACoachDetails } = require('../api/findACoach/details');
 const { runReconcile } = require('../api/nylas/reconcile');
 const { runTraitSync } = require('../api/coachTraits/reconcileTraits');
 const { runPromoReconcile } = require('../api/promo/reconcile');
@@ -56,6 +58,7 @@ describe('background jobs', () => {
     runTraitSync.mockImplementation(askForListings);
     runSlugSync.mockImplementation(askForListings);
     runPromoReconcile.mockResolvedValue({});
+    warmFindACoachDetails.mockResolvedValue({ sessions: 0 });
     runGrantHealthCheck.mockResolvedValue({ skipped: true });
     resolveMissingEventIds.mockResolvedValue({});
     processDueEventCancellations.mockResolvedValue({ checked: 0 });
@@ -101,10 +104,44 @@ describe('background jobs', () => {
     expect(runPromoReconcile.mock.calls.length).toBe(10);
   });
 
+  it('warms the Find a coach answers every eight minutes, which is inside their ten-minute memory', async () => {
+    await tenSteadyMinutes(); // 10 minutes after the first 5
+    // eight minutes apart: once or twice in any ten-minute window, never less often than that
+    expect(warmFindACoachDetails.mock.calls.length).toBeGreaterThanOrEqual(1);
+    expect(warmFindACoachDetails.mock.calls.length).toBeLessThanOrEqual(2);
+    const options = warmFindACoachDetails.mock.calls[0][0];
+    expect(options.everyMs).toBe(8 * MINUTE);
+    expect(typeof options.getListingsByCoach).toBe('function');
+
+    jest.clearAllMocks();
+    await jest.advanceTimersByTimeAsync(16 * MINUTE);
+    expect(warmFindACoachDetails).toHaveBeenCalledTimes(2);
+  });
+
+  it("adds no Sharetribe listings query of its own: it is handed the loops' shared getter", async () => {
+    // The real warm-up is mocked; this checks only that it is given the shared getter, which reuses
+    // the answer the reconcile, traits and slugs loops already fetched.
+    await tenSteadyMinutes();
+    expect(sdk.listings.query).toHaveBeenCalledTimes(5);
+  });
+
+  it('a failing warm-up is logged and tried again next time', async () => {
+    warmFindACoachDetails.mockRejectedValue(new Error('boom'));
+    jobs.start();
+    await jest.advanceTimersByTimeAsync(20 * MINUTE);
+    expect(warmFindACoachDetails.mock.calls.length).toBeGreaterThanOrEqual(2);
+    expect(require('../log').error).toHaveBeenCalledWith(
+      expect.any(Error),
+      'find-a-coach-warm-failed',
+      {}
+    );
+  });
+
   it('does nothing at all when switched off', async () => {
     process.env.DISABLE_BACKGROUND_JOBS = 'true';
     jobs.start();
     await jest.advanceTimersByTimeAsync(10 * MINUTE);
+    expect(warmFindACoachDetails).not.toHaveBeenCalled();
     expect(runBookingSweep).not.toHaveBeenCalled();
     expect(sdk.listings.query).not.toHaveBeenCalled();
   });

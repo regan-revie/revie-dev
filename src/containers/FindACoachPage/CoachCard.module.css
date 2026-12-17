@@ -1,0 +1,406 @@
+@import '../../styles/customMediaQueries.css';
+
+/*
+ * One coach on Find a coach. Values are the approved design's (docs/design/find-a-coach/, CoachFirst
+ * for desktop and CoachFirstPhone for the phone): phone first, desktop from 761px.
+ */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  box-sizing: border-box;
+  padding: 28px 20px 20px;
+  border-radius: 28px;
+  /* The tags float past the photo; they must never make the page scroll sideways. */
+  overflow-x: clip;
+
+  @media (min-width: 761px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px;
+    border-radius: 32px;
+  }
+}
+
+/* Colour of the card, then of the text on it, in the design's order. */
+.maroon {
+  background: var(--revieMaroon);
+  color: var(--revieCream);
+}
+
+.forest {
+  background: var(--revieGreen);
+  color: var(--reviePeriwinkle);
+}
+
+.periwinkle {
+  background: var(--reviePeriwinkle);
+  color: var(--revieGreen);
+}
+
+.lavender {
+  background: var(--revieLavender);
+  color: var(--revieMaroon);
+}
+
+/* ---------- Photo and tags ---------- */
+
+.photoBox {
+  flex: none;
+  position: relative;
+  width: 200px;
+  margin: 0 18px 0 14px;
+
+  @media (min-width: 761px) {
+    width: 250px;
+    margin: 0 26px 0 22px;
+  }
+}
+
+.photo {
+  width: 100%;
+}
+
+.tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: var(--borderRadiusPill);
+  color: var(--revieMaroon);
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(49, 4, 22, 0.18);
+
+  @media (min-width: 761px) {
+    font-size: 15px;
+  }
+}
+
+/* The client's own picks: chartreuse and bold, with a tick. */
+.tagPicked {
+  background: var(--revieChartreuse);
+  font-weight: 700;
+}
+
+.tagTone_pink {
+  background: var(--reviePink);
+}
+
+.tagTone_orange {
+  background: var(--revieOrange);
+}
+
+.tagTone_cream {
+  background: var(--revieCream);
+}
+
+.tagTone_periwinkle {
+  background: var(--reviePeriwinkle);
+  color: var(--revieGreen);
+}
+
+/* The five places round the photo (the design's coordinates). */
+.place1 {
+  top: 26px;
+  left: -22px;
+}
+.place2 {
+  top: 6px;
+  left: 58%;
+}
+.place3 {
+  top: 46%;
+  left: -30px;
+}
+.place4 {
+  top: 56%;
+  left: 66%;
+}
+.place5 {
+  bottom: 34px;
+  left: -14px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Her ---------- */
+
+.body {
+  flex: 1 1 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-self: stretch;
+
+  @media (min-width: 761px) {
+    flex: 1 1 460px;
+    align-self: center;
+  }
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.name {
+  color: inherit;
+  font-family: var(--fontFamilyHeadline);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.05;
+  text-decoration: none;
+
+  &:hover {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  @media (min-width: 761px) {
+    font-size: 40px;
+  }
+}
+
+.title {
+  font-size: 16px;
+  line-height: 1.4;
+
+  @media (min-width: 761px) {
+    font-size: 18px;
+  }
+}
+
+.trust {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 10px;
+  border-radius: var(--borderRadiusPill);
+  background: var(--revieChartreuse);
+  color: var(--revieMaroon);
+  font-size: 14px;
+}
+
+.credential {
+  padding: 3px 12px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--borderRadiusPill);
+  font-size: 14px;
+}
+
+.profileLink {
+  align-self: flex-start;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 700;
+
+  &:hover {
+    color: inherit;
+  }
+}
+
+/* ---------- Your best fit ---------- */
+
+.bestFit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--revieCream);
+  color: var(--revieMaroon);
+}
+
+.bestFitLabel {
+  font-family: var(--fontFamilySecondary);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.bestTitle {
+  color: var(--revieMaroon);
+  font-family: var(--fontFamilyHeadline);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.12;
+  text-decoration: none;
+
+  & b {
+    font-weight: 700;
+  }
+
+  &:hover {
+    color: var(--revieMaroon);
+    text-decoration: underline;
+  }
+
+  @media (min-width: 761px) {
+    font-size: 32px;
+  }
+}
+
+.price {
+  font-family: var(--fontFamilyHeadline);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+
+  & svg {
+    flex: none;
+  }
+}
+
+.seeTimes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 52px;
+  border-radius: var(--borderRadiusPill);
+  background: var(--revieMaroon);
+  color: var(--revieCream);
+  font-family: var(--fontFamilySecondary);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  &:hover {
+    background: var(--reviePink);
+    color: var(--revieMaroon);
+    text-decoration: none;
+  }
+}
+
+.rule {
+  height: 1px;
+  background: rgba(49, 4, 22, 0.14);
+}
+
+.moreToggle {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--revieMaroon);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.moreList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moreRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(49, 4, 22, 0.14);
+  color: var(--revieMaroon);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--revieMaroon);
+    text-decoration: none;
+  }
+
+  &:hover .moreGo {
+    background: var(--reviePink);
+  }
+}
+
+.moreText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.moreCategory {
+  color: var(--revieGreen);
+  font-family: var(--fontFamilySecondary);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.moreTitle {
+  font-family: var(--fontFamilyHeadline);
+  font-size: 20px;
+  line-height: 1.2;
+
+  & b {
+    font-weight: 700;
+  }
+}
+
+.morePrice {
+  font-size: 14px;
+}
+
+.moreGo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--revieMaroon);
+  border-radius: var(--borderRadiusPill);
+  transition: background-color 150ms;
+}

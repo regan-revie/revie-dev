@@ -21,7 +21,9 @@ const { publishedListingsByCoach } = require('../api/coachTraits/backfill');
  * @param {number} [options.maxAgeMs] how long an answer is reused, from the moment its query started
  * @param {Function} [options.now] clock, for tests
  * @param {Function} [options.fetchAll] `sdk => Promise<Map>`, for tests
- * @returns {Function} `sdk => Promise<Map(userId -> {author, listings})>`
+ * @returns {Function} `(sdk, {maxAgeMs}?) => Promise<Map(userId -> {author, listings})>`. A caller that can
+ *   live with an older answer passes its own `maxAgeMs`. `.prime(map)` stores an answer somebody else
+ *   fetched, so this fetcher's next callers reuse it.
  */
 const createSharedListingsFetcher = ({
   maxAgeMs = 60 * 1000,
@@ -30,8 +32,9 @@ const createSharedListingsFetcher = ({
 } = {}) => {
   let latest = null; // { at, promise }
 
-  return sdk => {
-    if (latest && now() - latest.at < maxAgeMs) return latest.promise;
+  const fetcher = (sdk, options = {}) => {
+    const reuseFor = options.maxAgeMs ?? maxAgeMs;
+    if (latest && now() - latest.at < reuseFor) return latest.promise;
 
     const entry = { at: now(), promise: null };
     // A failed query is not remembered: the next caller asks again. Callers already waiting on this
@@ -43,6 +46,11 @@ const createSharedListingsFetcher = ({
     latest = entry;
     return entry.promise;
   };
+
+  fetcher.prime = answer => {
+    latest = { at: now(), promise: Promise.resolve(answer) };
+  };
+  return fetcher;
 };
 
 module.exports = { createSharedListingsFetcher };

@@ -1,0 +1,277 @@
+/*
+ * The maroon "Choose how you grow." band. Values are the approved design's (docs/design/find-a-coach/,
+ * CoachFirst for desktop, CoachFirstPhone for the phone): phone first, desktop from 761px.
+ */
+
+.band {
+  background: var(--revieMaroon);
+  color: var(--revieCream);
+  padding: 22px 0 24px;
+
+  @media (min-width: 761px) {
+    padding: 52px 0 60px;
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+
+  @media (min-width: 761px) {
+    gap: 30px;
+    padding: 0 48px;
+  }
+}
+
+.title {
+  margin: 0 0 4px;
+  font-family: var(--fontFamilyHeadline);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: normal;
+  color: inherit;
+
+  & b {
+    font-weight: 700;
+  }
+
+  @media (min-width: 761px) {
+    margin: 0;
+    font-size: 60px;
+    line-height: 1.02;
+    letter-spacing: -0.5px;
+  }
+}
+
+/* One layout at a time: the chips on a computer, the buttons on a phone. */
+.wide {
+  display: none;
+
+  @media (min-width: 761px) {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+}
+
+.narrow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  @media (min-width: 761px) {
+    display: none;
+  }
+}
+
+/* ---------- Computer ---------- */
+
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.questionTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--fontFamilyHeadline);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.1;
+  color: inherit;
+
+  & b {
+    font-weight: 700;
+  }
+}
+
+.number {
+  flex: none;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--borderRadiusPill);
+  background: var(--revieChartreuse);
+  color: var(--revieMaroon);
+  font-family: var(--fontFamily);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hint {
+  font-family: var(--fontFamily);
+  font-weight: 400;
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+.goalChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.experienceChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.goalChip,
+.experienceChip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 0 20px;
+  border-radius: var(--borderRadiusPill);
+  background: transparent;
+  color: var(--revieCream);
+  font-family: var(--fontFamily);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.goalChip {
+  min-height: 48px;
+  border: 2px solid rgba(239, 238, 237, 0.55);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.experienceChip {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 2px solid rgba(239, 238, 237, 0.45);
+  font-size: 15px;
+}
+
+.chipOn {
+  border-color: var(--revieChartreuse);
+  background: var(--revieChartreuse);
+  color: var(--revieMaroon);
+}
+
+/* No coach has this experience for the chosen goal: greyed, dashed, cannot be tapped. */
+.chipDisabled {
+  border: 2px dashed rgba(239, 238, 237, 0.25);
+  color: rgba(239, 238, 237, 0.4);
+  cursor: not-allowed;
+}
+
+/* ---------- Phone ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-family: var(--fontFamilySecondary);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.fieldButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--borderRadiusPill);
+  background: var(--revieChartreuse);
+  color: var(--revieMaroon);
+  font-family: var(--fontFamily);
+  font-weight: 700;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fieldValue {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The sheets a phone's buttons open hold the same chips, on the sheet's cream. */
+.sheetBody {
+  padding: 8px 0 20px;
+}
+
+.sheetChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  & .goalChip,
+  & .experienceChip {
+    border-color: rgba(49, 4, 22, 0.25);
+    color: var(--revieMaroon);
+  }
+
+  & .goalChip {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+
+  & .chipOn {
+    border-color: var(--revieMaroon);
+    background: var(--revieLavender);
+  }
+
+  & .chipDisabled {
+    border: 2px dashed rgba(49, 4, 22, 0.2);
+    color: rgba(49, 4, 22, 0.35);
+  }
+}
+
+.sheetClear {
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--revieMaroon);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.sheetDone {
+  min-height: 52px;
+  padding: 0 28px;
+  border: none;
+  border-radius: var(--borderRadiusPill);
+  background: var(--revieMaroon);
+  color: var(--revieCream);
+  font-family: var(--fontFamilySecondary);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}

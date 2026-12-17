@@ -133,6 +133,20 @@ export const nylasAvailability = ({ listingId, start, end, priceVariantName, len
   });
 };
 
+// Find a coach: when each session is next free and each coach's ratings, for the whole page in one
+// call (server/api/findACoach/details.js remembers the answers, so this costs no Sharetribe credits
+// of its own). Resolves to `{ nextAvailable: {listingId: epochMs|null}, ratings: {userId: number[]} }`.
+export const findACoachDetails = ({ sessionIds, coachIds }) => {
+  const params = new URLSearchParams({
+    sessions: (sessionIds || []).join(','),
+    coaches: (coachIds || []).join(','),
+  });
+  return request(`/api/find-a-coach/details?${params.toString()}`, {
+    method: methods.GET,
+    headers: { 'Content-Type': 'application/json' },
+  });
+};
+
 // Tell Nylas a booking happened, once a transaction's payment is confirmed.
 //
 // See server/api/nylas/createBookingEndpoint.js. Without this call nothing ever creates the actual
