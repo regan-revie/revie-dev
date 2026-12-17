@@ -108,7 +108,7 @@ describe('matchCoaches()', () => {
   it('experience picks need any one of them, and coaches with more of the picks come first', () => {
     const results = run('?goal=career&with=caregiver,queer,adhd');
     // Maya: caregiver + adhd, Dana: queer + adhd, Priya: caregiver + adhd, Leah: adhd only
-    expect(names(results)).toEqual(['Maya R.', 'Dana K.', 'Priya S.', 'Leah M.']);
+    expect(names(results)).toEqual(['Priya S.', 'Maya R.', 'Dana K.', 'Leah M.']);
     expect(results[3].matchedPicks).toEqual(['adhd']);
   });
 
@@ -127,7 +127,7 @@ describe('matchCoaches()', () => {
 
   it('"available this week" keeps coaches free in the next 7 days, once the dates are known', () => {
     const week = '?goal=career&available=week';
-    expect(names(run(week))).toEqual(['Maya R.', 'Dana K.', 'Priya S.']); // Leah is free in 9 days
+    expect(names(run(week))).toEqual(['Priya S.', 'Maya R.', 'Dana K.']); // Leah is free in 9 days
     // While the dates are still loading nothing is dropped.
     expect(run(week, { nextAvailable: null, nowMs: NOW })).toHaveLength(4);
   });
@@ -185,7 +185,7 @@ describe('resolveResults()', () => {
     const r = resolve('?goal=confidence'); // Maya and Dana
     expect(names(r.results)).toEqual(['Maya R.', 'Dana K.']);
     expect(r.fewerThan3).toBe(true);
-    expect(names(r.others)).toEqual(['Leah M.', 'Priya S.', 'Sam T.']);
+    expect(names(r.others)).toEqual(['Priya S.', 'Leah M.', 'Sam T.']);
   });
 
   it('suggests at most three, and none of the ones already shown', () => {
@@ -205,7 +205,7 @@ describe('resolveResults()', () => {
   it('when the experience picked matches nobody in the goal, says so and shows the goal without it', () => {
     const r = resolve('?goal=career&with=perimenopause');
     expect(r.notice).toBe(true);
-    expect(names(r.results)).toEqual(['Maya R.', 'Leah M.', 'Dana K.', 'Priya S.']);
+    expect(names(r.results)).toEqual(['Priya S.', 'Maya R.', 'Dana K.', 'Leah M.']);
   });
 });
 
@@ -345,8 +345,8 @@ describe('goals are pick-any', () => {
     expect(names(run('?goal=career,confidence'))).toEqual([
       'Maya R.',
       'Dana K.',
-      'Leah M.',
       'Priya S.',
+      'Leah M.',
     ]);
     // Shared experience still orders coaches who cover the same number of goals.
     expect(names(run('?goal=career,confidence&with=queer'))).toEqual(['Dana K.']);
@@ -355,9 +355,10 @@ describe('goals are pick-any', () => {
 
   it('"your best fit" is her session in any picked goal with the soonest free time', () => {
     // Maya: career-move 3 days, raise 6 days (career); say-no 2 days (confidence)
-    expect(run('?goal=career')[0].best.id.uuid).toBe('maya-career-move');
-    expect(run('?goal=career,confidence')[0].best.id.uuid).toBe('maya-say-no');
-    expect(run('?goal=career,confidence')[0].goalsCovered).toBe(2);
+    const mayaOf = search => run(search).find(r => r.coach.id === 'maya-r');
+    expect(mayaOf('?goal=career').best.id.uuid).toBe('maya-career-move');
+    expect(mayaOf('?goal=career,confidence').best.id.uuid).toBe('maya-say-no');
+    expect(mayaOf('?goal=career,confidence').goalsCovered).toBe(2);
   });
 
   it('greys an experience chip only when no coach has it for any of the picked goals together', () => {
@@ -374,5 +375,51 @@ describe('goals are pick-any', () => {
     expect(headlineKey(parseFilters('?goal=career'))).toEqual({ kind: 'goal', goalKey: 'career' });
     expect(headlineKey(parseFilters('?goal=career,wlb'))).toEqual({ kind: 'any' });
     expect(headlineKey(parseFilters('?goal=career,wlb&with=adhd'))).toEqual({ kind: 'any' });
+  });
+});
+
+describe('the last sort key: soonest free time', () => {
+  const coaches = groupByCoach(fixture().listings);
+  const { nextAvailable } = fixture();
+  const run = (search, dates = nextAvailable) =>
+    names(matchCoaches(coaches, parseFilters(search), { nextAvailable: dates, nowMs: NOW }));
+
+  it('puts the coach whose best-fit session is free soonest first', () => {
+    // career: Priya 1 day, Maya 3, Dana 4, Leah 9
+    expect(run('?goal=career')).toEqual(['Priya S.', 'Maya R.', 'Dana K.', 'Leah M.']);
+  });
+
+  it('puts coaches with no free time after every coach who has some', () => {
+    const dates = {
+      ...nextAvailable,
+      'priya-90-days': null,
+      'maya-career-move': null,
+      'maya-raise': null,
+    };
+    // Maya and Priya both have none now: they go last, in listing order
+    expect(run('?goal=career', dates)).toEqual(['Dana K.', 'Leah M.', 'Maya R.', 'Priya S.']);
+  });
+
+  it('keeps listing order among coaches with the same time, and when nothing is known', () => {
+    const same = {
+      'maya-career-move': NOW + DAY,
+      'leah-portfolio': NOW + DAY,
+      'dana-job-or-industry': NOW + DAY,
+      'priya-90-days': NOW + DAY,
+    };
+    expect(run('?goal=career', same)).toEqual(['Maya R.', 'Leah M.', 'Dana K.', 'Priya S.']);
+    expect(run('?goal=career', null)).toEqual(['Maya R.', 'Leah M.', 'Dana K.', 'Priya S.']);
+  });
+
+  it('only breaks ties: goals covered and experience matches still come first', () => {
+    // Priya is free first, but Maya and Dana cover both goals
+    expect(run('?goal=career,confidence').slice(0, 2)).toEqual(['Maya R.', 'Dana K.']);
+    // Dana has two of the picks and Leah one: Dana stays first although Leah is free much sooner
+    const dates = {
+      ...nextAvailable,
+      'leah-portfolio': NOW + 1000,
+      'dana-job-or-industry': NOW + 30 * DAY,
+    };
+    expect(run('?goal=career&with=queer,adhd', dates).slice(0, 2)).toEqual(['Dana K.', 'Leah M.']);
   });
 });

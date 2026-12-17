@@ -257,7 +257,9 @@ export const freeThisWeek = (listing, nextAvailable, nowMs) => {
  *
  * - With goals, a coach needs a session in any of them; with none, any session.
  * - Coaches who cover more of the picked goals come first, then those with more of the experience
- *   picks, then the order the coaches are listed in.
+ *   picks, then the one whose best-fit session is free soonest (a coach with no free time in the
+ *   window, or while the dates have not loaded, goes after every coach with one), then the order
+ *   coaches are listed in.
  * - With experience picks (any of them), she needs at least one.
  * - "Available this week" applies once the server has said when sessions are free; until then it is
  *   not applied (an unknown date must not empty the page).
@@ -281,6 +283,7 @@ export const matchCoaches = (coaches, filters, options = {}) => {
       const traits = coachTraits(coach);
       const matchedPicks = picks.filter(k => traits.includes(k));
       const best = bestFitSession(matching, nextAvailable || {});
+      const nextFree = nextAvailable?.[best?.id?.uuid];
       const goalsCovered = new Set(
         matching.map(sessionGoal).filter(g => pickedGoals(filters).includes(g))
       ).size;
@@ -292,12 +295,16 @@ export const matchCoaches = (coaches, filters, options = {}) => {
         traits,
         matchedPicks,
         goalsCovered,
+        nextFree: Number.isFinite(nextFree) ? nextFree : Infinity,
         passes: matching.length > 0 && (picks.length === 0 || matchedPicks.length > 0),
       };
     })
     .filter(entry => entry.passes)
     .sort(
-      (a, b) => b.goalsCovered - a.goalsCovered || b.matchedPicks.length - a.matchedPicks.length
+      (a, b) =>
+        b.goalsCovered - a.goalsCovered ||
+        b.matchedPicks.length - a.matchedPicks.length ||
+        a.nextFree - b.nextFree
     ); // stable: ties keep their order
 };
 

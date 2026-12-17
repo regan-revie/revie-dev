@@ -240,13 +240,29 @@ describe('the cards', () => {
     );
   });
 
-  it('says nothing about reviews until the server has answered, and never "New to Revie" by mistake', () => {
+  it('holds the cards until the server has said when coaches are free, so they never jump', () => {
     renderPage({ initial: '?goal=career', details: null });
-    expect(screen.queryByTestId('coach-card-trust')).not.toBeInTheDocument();
+    expect(screen.getByText('Finding coaches…')).toBeInTheDocument();
+    expect(screen.queryByTestId('coach-card')).not.toBeInTheDocument();
     expect(screen.queryByText('New to Revie')).not.toBeInTheDocument();
+  });
+
+  it('shows the cards in listing order, without dates or scores, when the call failed', () => {
+    renderPage({
+      initial: '?goal=career',
+      details: { nextAvailable: {}, ratings: {}, failed: true },
+    });
+    expect(screen.queryByText('Finding coaches…')).not.toBeInTheDocument();
+    expect(resultCards()).toHaveLength(4);
+    expect(within(resultCards()[0]).getByText('Maya R.')).toBeInTheDocument(); // listing order
     expect(screen.queryByTestId('coach-card-next')).not.toBeInTheDocument();
-    // The cards, the prices and the link are all there already.
-    expect(screen.getAllByTestId('coach-card')).toHaveLength(4);
+    expect(screen.queryByTestId('coach-card-trust')).not.toBeInTheDocument();
+  });
+
+  it('orders the cards by soonest free time once it is known', () => {
+    renderPage({ initial: '?goal=career' });
+    const order = resultCards().map(card => card.querySelector('a[href^="/coach/"]').textContent);
+    expect(order).toEqual(['Priya S.', 'Maya R.', 'Dana K.', 'Leah M.']);
   });
 
   it("opens a coach's other sessions", async () => {

@@ -170,7 +170,11 @@ export const FindACoachView = props => {
 
   const countFor = draft => resolveResults(coaches, draft, { nextAvailable, nowMs }).results.length;
   const activeFilters = secondaryFilterCount(filters);
-  const waitingForDates = firstVisit && nextAvailable === null && results.length === 0;
+  // The order of the cards depends on when each coach is next free, which the server answers a moment
+  // after the page opens. Showing the cards first and moving them when the answer arrives makes them
+  // jump, so the list waits for that answer (it comes back empty, not missing, if the call fails, and
+  // then the cards show in listing order). Nothing to wait for when there are no coaches at all.
+  const waitingForDates = details === null && coaches.length > 0;
 
   const renderCard = (entry, index) => (
     <CoachCard
@@ -238,7 +242,7 @@ export const FindACoachView = props => {
         ) : null}
 
         <div className={css.cards} data-testid="coach-cards">
-          {results.map((entry, index) => renderCard(entry, index))}
+          {waitingForDates ? null : results.map((entry, index) => renderCard(entry, index))}
         </div>
 
         {!waitingForDates && results.length === 0 ? (
@@ -247,13 +251,13 @@ export const FindACoachView = props => {
           </p>
         ) : null}
 
-        {firstVisit && results.length > 0 ? (
+        {firstVisit && results.length > 0 && !waitingForDates ? (
           <p className={css.pickHint}>
             <FormattedMessage id="FindACoach.pickHint" />
           </p>
         ) : null}
 
-        {others.length > 0 ? (
+        {others.length > 0 && !waitingForDates ? (
           <section
             aria-labelledby="other-coaches-title"
             className={css.others}
