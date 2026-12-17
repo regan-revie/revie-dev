@@ -19,6 +19,22 @@ working session. Do not put secrets in this folder; it is synced to Claude.ai.
 
 ---
 
+## HANDOFF — 2026-12-17 (runbook: listing audit, Test approval, timezone removal)
+
+**Branch / PR:** `runbook-listing-checks`, docs only, against `main`.
+
+**What changed**
+- `docs/cutover-runbook.md`: T30 (both places) also lists every published Live listing with no price variants, to be fixed before cutover; T50 turns listing approval off on Test and T23 no longer needs an operator approval; new T58 (Wed Jan 20) removes the `timezone` field on Live, only if T27 shows the Zapier zap does not read it. D5 and batch B item 12 point at T58.
+- `CLAUDE.md` and `docs/go-live-plan.md`: noted that Test's listing approval is off from Jan 6.
+
+**What's next**
+- Nothing run; T30, T50 and T58 are still to be done on their dates.
+
+**Blocked / needs a decision**
+- If T30 only runs on Jan 11 (Live refuses the early read), a listing with no variants cannot be fixed "before cutover"; the runbook says before the 10:20 coach email instead.
+
+---
+
 ## HANDOFF — 2026-12-17 (Find a coach page, `/s`)
 
 **Branch / PR:** `find-a-coach-redesign`, one PR against `main`.
