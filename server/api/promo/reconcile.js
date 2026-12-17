@@ -11,7 +11,9 @@
  *
  * A loop over Sharetribe's state rather than reacting to each transition, like the other jobs here:
  * it cannot miss a change, and a missed tick (a deploy) only delays it. Paid rows are looked at
- * again every few minutes for the first 90 days, which is how a later full refund is noticed.
+ * again every hour for the first 90 days, which is how a later full refund is noticed. Each look is
+ * one Sharetribe call (API credits), so the hour is a cost decision: at every five minutes each paid
+ * use cost 8,640 credits a month, at an hour it costs 720.
  */
 
 const log = require('../../log');
@@ -19,7 +21,7 @@ const db = require('../nylas/db');
 const integration = require('../nylas/integration');
 const store = require('./store');
 
-const PAID_RECHECK_MS = 5 * 60 * 1000;
+const PAID_RECHECK_MS = 60 * 60 * 1000;
 const DANGLING_AFTER_MS = 30 * 60 * 1000;
 
 const ACCEPTED = ['transition/operator-accept', 'transition/accept'];
@@ -105,4 +107,4 @@ const runPromoReconcile = async ({ now = Date.now() } = {}) => {
   return summary;
 };
 
-module.exports = { runPromoReconcile, decide };
+module.exports = { runPromoReconcile, decide, PAID_RECHECK_MS };

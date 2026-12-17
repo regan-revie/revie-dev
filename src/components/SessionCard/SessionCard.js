@@ -58,7 +58,7 @@ export const cardPrice = listing => {
  * A session as a card, on a coach's profile and (later) in "Find a coach": a coloured card with the
  * "SIGNATURE SESSION" label, a chip per length, the title (Bold after the last comma), what you leave
  * with, the price and the next free day, and a round arrow. The whole card is one link to the
- * session. Hover tilts it a little and turns the arrow pink.
+ * session. Hover lifts it with a soft shadow (no tilt) and turns the arrow pink.
  *
  * Values are the approved design's (docs/design/coach-profile/, Cards).
  *
@@ -66,11 +66,10 @@ export const cardPrice = listing => {
  * @param {Object} props.listing the session (listing entity); its `publicData` carries the readable
  *   address (see src/util/slugLinks.js), the price variants and `outcome_1`
  * @param {'maroon'|'forest'} [props.tone] maroon with lavender, or forest with chartreuse
- * @param {number} [props.tilt] hover tilt in degrees (the design alternates -1.2 and 1)
  * @param {string} [props.className]
  */
 const SessionCard = props => {
-  const { listing, tone = 'maroon', tilt, className } = props;
+  const { listing, tone = 'maroon', className } = props;
   const intl = useIntl();
   const { title, publicData = {} } = listing.attributes;
 
@@ -89,7 +88,6 @@ const SessionCard = props => {
   });
   const nextDay = nextStart ? formatShortDay(nextStart, intl.locale) : null;
 
-  const tiltValue = tilt === undefined ? (tone === 'maroon' ? -1.2 : 1) : tilt;
   const { name, params } = sessionRoute(listing);
 
   return (
@@ -97,7 +95,6 @@ const SessionCard = props => {
       name={name}
       params={params}
       className={classNames(css.card, tone === 'forest' ? css.forest : css.maroon, className)}
-      style={{ '--tilt': `${tiltValue}deg` }}
       ariaLabel={intl.formatMessage({ id: 'SessionCard.ariaLabel' }, { title })}
     >
       <span className={css.top}>

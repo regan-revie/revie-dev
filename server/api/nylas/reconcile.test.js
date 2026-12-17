@@ -236,3 +236,49 @@ describe('a coach whose Google connection broke', () => {
     expect(ensureCoachListings).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('runReconcile() with a shared list of listings', () => {
+  const byCoachOf = (...entries) => new Map(entries.map(e => [e.author.id.uuid, e]));
+
+  it('uses the listings it is handed and asks Sharetribe for none itself', async () => {
+    const sdk = makeSdk([]);
+    getIntegrationSdk.mockReturnValue(sdk);
+    const shared = jest.fn(async () =>
+      byCoachOf({
+        author: author('u1', { nylasGrantId: 'g1' }),
+        listings: [listing('l1', 'u1'), listing('l2', 'u1')],
+      })
+    );
+    const summary = await loadReconcile()({ getListingsByCoach: shared });
+
+    expect(shared).toHaveBeenCalledWith(sdk);
+    expect(sdk.listings.query).not.toHaveBeenCalled();
+    expect(ensureCoachListings.mock.calls[0][0].listings.map(l => l.id.uuid)).toEqual(['l1', 'l2']);
+    expect(summary).toMatchObject({ coaches: 1, listings: 2 });
+  });
+
+  it('leaves out coaches with no calendar, which the shared list includes for the other loops', async () => {
+    getIntegrationSdk.mockReturnValue(makeSdk([]));
+    const shared = async () =>
+      byCoachOf(
+        { author: author('u1', {}), listings: [listing('l1', 'u1')] },
+        { author: author('u2', { nylasGrantId: 'g2' }), listings: [listing('l2', 'u2')] }
+      );
+    await loadReconcile()({ getListingsByCoach: shared });
+    expect(ensureCoachListings).toHaveBeenCalledTimes(1);
+    expect(ensureCoachListings.mock.calls[0][0].userId).toBe('u2');
+  });
+
+  it('does not change the shared list, so the loops after it see the same one', async () => {
+    getIntegrationSdk.mockReturnValue(makeSdk([]));
+    const entry = {
+      author: author('u1', { nylasGrantId: 'g1' }),
+      listings: [listing('l1', 'u1')],
+    };
+    const shared = new Map([['u1', entry]]);
+    const before = JSON.stringify([...shared]);
+    await loadReconcile()({ getListingsByCoach: async () => shared });
+    expect(JSON.stringify([...shared])).toBe(before);
+    expect(shared.size).toBe(1);
+  });
+});

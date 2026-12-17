@@ -14,7 +14,7 @@ import css from './CheckoutChrome.module.css';
  */
 export const CheckoutTopbar = () => (
   <header className={css.topbar}>
-    <NamedLink name="LandingPage" className={css.logo} ariaLabel="Revie home">
+    <NamedLink name="SearchPage" className={css.logo} ariaLabel="Revie home">
       <img src={logoAvatar} alt="Revie" className={css.logoImage} />
     </NamedLink>
     <span className={css.secure}>

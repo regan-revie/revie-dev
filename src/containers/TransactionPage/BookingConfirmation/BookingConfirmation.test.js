@@ -204,45 +204,82 @@ describe('each state', () => {
     }
   );
 
-  it('the client cancelled early: "Session cancelled.", the refund, and "Book Maya again"', () => {
-    renderPage({
-      processState: 'canceled',
-      transaction: transactionWith({ metadata: { cancelledBy: 'client' } }),
-    });
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Session cancelled.');
-    const section = screen.getByTestId('cancelled-section');
-    expect(section).toHaveTextContent('Your refund is on its way.');
-    expect(section).toHaveTextContent(
-      "We've sent your refund of $110.00. Expect it in 5 to 10 days."
-    );
-    expect(section).toHaveTextContent("We've also taken the session off both your calendars.");
-    expect(within(section).getByRole('link', { name: 'Book Maya again' })).toBeInTheDocument();
-    expect(within(section).getByRole('link', { name: 'Find a coach' })).toBeInTheDocument();
-    // Nothing left to join, move or cancel.
-    expect(screen.queryByRole('heading', { name: 'What happens next.' })).toBeNull();
-    expect(screen.queryByText('Reschedule')).toBeNull();
-  });
+  describe('cancelled: the wording follows who cancelled', () => {
+    const refundedLines = () => [
+      sessionLine,
+      providerCommission,
+      { ...sessionLine, reversal: true, lineTotal: new Money(-11000, 'USD') },
+    ];
+    const cancelledTx = metadata =>
+      transactionWith({ metadata, lineItems: refundedLines(), total: new Money(0, 'USD') });
 
-  it('the client cancelled late: charged, and "We\'ve let Maya know."', () => {
-    renderPage({ processState: 'late-cancelled' });
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Session cancelled.');
-    const section = screen.getByTestId('cancelled-section');
-    expect(section).toHaveTextContent(
-      "You cancelled less than 48 hours before, so we've charged the full price. We've let Maya know."
-    );
-    expect(section).not.toHaveTextContent('refund is on its way');
-  });
-
-  it('the coach cancelled: a full refund, and "Book another time"', () => {
-    renderPage({
-      processState: 'canceled',
-      transaction: transactionWith({ metadata: { cancelledBy: 'provider' } }),
+    it('the client cancelled early: "You cancelled this session. You\'ve been refunded $110.00 in full."', () => {
+      renderPage({ processState: 'canceled', transaction: cancelledTx({ cancelledBy: 'client' }) });
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Session cancelled.');
+      const section = screen.getByTestId('cancelled-section');
+      expect(section).toHaveTextContent(
+        "You cancelled this session. You've been refunded $110.00 in full."
+      );
+      expect(section).toHaveTextContent('Expect it in 5 to 10 days.');
+      expect(section).not.toHaveTextContent('had to cancel');
+      expect(within(section).getByRole('link', { name: 'Book Maya again' })).toBeInTheDocument();
+      // Nothing left to join, move or cancel.
+      expect(screen.queryByRole('heading', { name: 'What happens next.' })).toBeNull();
+      expect(screen.queryByText('Reschedule')).toBeNull();
     });
-    const section = screen.getByTestId('cancelled-section');
-    expect(section).toHaveTextContent(
-      "Maya had to cancel, so we've refunded you in full. Expect it in 5 to 10 days."
-    );
-    expect(within(section).getByRole('link', { name: 'Book another time' })).toBeInTheDocument();
+
+    it('the client cancelled inside 48 hours: charged in full, "We\'ve let Maya know."', () => {
+      renderPage({
+        processState: 'late-cancelled',
+        transaction: transactionWith({ metadata: { cancelledBy: 'client', lateCancelledAt: 'x' } }),
+      });
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Session cancelled.');
+      const section = screen.getByTestId('cancelled-section');
+      expect(section).toHaveTextContent(
+        "You cancelled inside 48 hours, so it's charged in full. We've let Maya know."
+      );
+      expect(section).not.toHaveTextContent('refunded');
+      expect(section).not.toHaveTextContent('had to cancel');
+    });
+
+    it('the coach cancelled: "Maya had to cancel, so we\'ve refunded you in full."', () => {
+      renderPage({
+        processState: 'canceled',
+        transaction: cancelledTx({ cancelledBy: 'provider' }),
+      });
+      const section = screen.getByTestId('cancelled-section');
+      expect(section).toHaveTextContent("Maya had to cancel, so we've refunded you in full.");
+      expect(section).not.toHaveTextContent('You cancelled');
+      expect(within(section).getByRole('link', { name: 'Book another time' })).toBeInTheDocument();
+    });
+
+    it('the coach deleted the event from her calendar: recorded as the coach, worded as the coach', () => {
+      // The server writes the same `provider` for a calendar deletion as for any coach cancellation.
+      renderPage({
+        processState: 'canceled',
+        transaction: cancelledTx({ cancelledBy: 'provider', cancelRequestedBy: null }),
+      });
+      expect(screen.getByTestId('cancelled-section')).toHaveTextContent(
+        "Maya had to cancel, so we've refunded you in full."
+      );
+    });
+
+    it('cancelled by us (nothing records who): names nobody, still refunded in full', () => {
+      renderPage({ processState: 'canceled', transaction: cancelledTx({}) });
+      const section = screen.getByTestId('cancelled-section');
+      expect(section).toHaveTextContent(
+        "This session was cancelled, so we've refunded you in full."
+      );
+      // The sentence names nobody (the button below it is "Book Maya again").
+      expect(section.querySelector('p')).not.toHaveTextContent('Maya');
+      expect(section).not.toHaveTextContent('You cancelled');
+    });
+
+    it('is a designed maroon panel, not an outlined box with a refund heading', () => {
+      renderPage({ processState: 'canceled', transaction: cancelledTx({ cancelledBy: 'client' }) });
+      expect(screen.queryByText('Your refund is on its way.')).toBeNull();
+      expect(screen.getByTestId('cancelled-section').className).toMatch(/cancelled/);
+    });
   });
 
   it('cancelled from this page: the heading and the refund section replace the card at once', async () => {
@@ -256,7 +293,9 @@ describe('each state', () => {
     await waitFor(() =>
       expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Session cancelled.')
     );
-    expect(screen.getByTestId('cancelled-section')).toHaveTextContent('Your refund is on its way.');
+    expect(screen.getByTestId('cancelled-section')).toHaveTextContent(
+      "You cancelled this session. You've been refunded $110.00 in full."
+    );
   });
 
   it('done: the session has been, so no card and no next steps', () => {
@@ -380,6 +419,7 @@ describe('the payment box', () => {
     expect(screen.getByText('Promo discount (NEWYEAR15)')).toBeInTheDocument();
     expect(screen.getByTestId('payment-discount')).toHaveTextContent('−$16.50');
     expect(screen.getByTestId('payment-total')).toHaveTextContent('$93.50');
+    expect(screen.queryByTestId('payment-refund')).toBeNull();
     expect(screen.queryByText(/receipt/i)).toBeNull();
   });
 
@@ -387,6 +427,122 @@ describe('the payment box', () => {
     renderPage();
     expect(screen.queryByTestId('payment-discount')).toBeNull();
     expect(screen.getByTestId('payment-total')).toHaveTextContent('$110.00');
+  });
+
+  describe("after a refund (the transaction's total is back to $0.00)", () => {
+    const reversed = line => ({
+      ...line,
+      reversal: true,
+      unitPrice: new Money(-line.unitPrice.amount, 'USD'),
+      lineTotal: new Money(-line.lineTotal.amount, 'USD'),
+    });
+    const refundedWithPromo = [
+      sessionLine,
+      promoLine,
+      providerCommission,
+      reversed(sessionLine),
+      reversed(promoLine),
+    ];
+
+    it('still shows what was paid, with the promo, then "Refunded −$93.50"', () => {
+      renderPage({
+        processState: 'canceled',
+        transaction: transactionWith({
+          lineItems: refundedWithPromo,
+          total: new Money(0, 'USD'),
+          metadata: { cancelledBy: 'client', promo: { code: 'NEWYEAR15' } },
+        }),
+      });
+      const box = screen.getByRole('region', { name: 'Payment' });
+      expect(within(box).getByTestId('payment-session')).toHaveTextContent('$110.00');
+      expect(within(box).getByText('Promo discount (NEWYEAR15)')).toBeInTheDocument();
+      expect(within(box).getByTestId('payment-discount')).toHaveTextContent('−$16.50');
+      expect(within(box).getByText('Paid')).toBeInTheDocument();
+      expect(within(box).getByTestId('payment-total')).toHaveTextContent('$93.50');
+      expect(within(box).getByTestId('payment-refund')).toHaveTextContent('−$93.50');
+      expect(within(box).getByText('Refunded')).toBeInTheDocument();
+      expect(box).not.toHaveTextContent('$0.00');
+      // The sentence names the amount she actually got back, not the session price.
+      expect(screen.getByTestId('cancelled-section')).toHaveTextContent('refunded $93.50 in full');
+    });
+
+    it('with no promo, "Paid $110.00" and "Refunded −$110.00"', () => {
+      renderPage({
+        processState: 'canceled',
+        transaction: transactionWith({
+          lineItems: [sessionLine, providerCommission, reversed(sessionLine)],
+          total: new Money(0, 'USD'),
+          metadata: { cancelledBy: 'provider' },
+        }),
+      });
+      expect(screen.getByTestId('payment-total')).toHaveTextContent('$110.00');
+      expect(screen.getByTestId('payment-refund')).toHaveTextContent('−$110.00');
+      expect(screen.queryByTestId('payment-discount')).toBeNull();
+    });
+
+    it('still reads as a full refund while the refund lines have not arrived yet', () => {
+      renderPage({
+        processState: 'canceled',
+        transaction: transactionWith({
+          lineItems: [sessionLine, providerCommission],
+          metadata: { cancelledBy: 'client' },
+        }),
+      });
+      expect(screen.getByTestId('payment-total')).toHaveTextContent('$110.00');
+      expect(screen.getByTestId('payment-refund')).toHaveTextContent('−$110.00');
+    });
+  });
+
+  it('after a late cancellation: what was paid, and no refund line', () => {
+    renderPage({
+      processState: 'late-cancelled',
+      transaction: transactionWith({
+        lineItems: [sessionLine, promoLine, providerCommission],
+        total: new Money(9350, 'USD'),
+        metadata: { cancelledBy: 'client', lateCancelledAt: 'x', promo: { code: 'NEWYEAR15' } },
+      }),
+    });
+    expect(screen.getByTestId('payment-session')).toHaveTextContent('$110.00');
+    expect(screen.getByTestId('payment-discount')).toHaveTextContent('−$16.50');
+    expect(screen.getByTestId('payment-total')).toHaveTextContent('$93.50');
+    expect(screen.queryByTestId('payment-refund')).toBeNull();
+    expect(screen.queryByText('Refunded')).toBeNull();
+  });
+});
+
+describe('what the old activity list showed', () => {
+  it('has no "Conversation and activity" list: the state and the message card already say it', () => {
+    renderPage({ processState: 'accepted' });
+    expect(screen.queryByText('Conversation and activity')).toBeNull();
+    expect(screen.queryByText('Your session was booked.')).toBeNull();
+  });
+
+  it('still shows the reviews that were written, the one thing only that list had', () => {
+    const review = (id, authorId, content, rating) => ({
+      id: { uuid: id },
+      type: 'review',
+      attributes: { content, rating, deleted: false },
+      author: { id: { uuid: authorId } },
+    });
+    renderPage({
+      processState: 'reviewed',
+      transaction: {
+        ...transactionWith(),
+        reviews: [
+          review('r1', 'client', 'Maya made it simple.', 5),
+          review('r2', 'coach', 'Lovely to work with Jess.', 4),
+        ],
+      },
+    });
+    const section = screen.getByTestId('booking-reviews');
+    expect(within(section).getByText('Your review')).toBeInTheDocument();
+    expect(within(section).getByText('Maya made it simple.')).toBeInTheDocument();
+    expect(within(section).getByText("Maya's review of you")).toBeInTheDocument();
+  });
+
+  it('shows no reviews section when there are none', () => {
+    renderPage({ processState: 'delivered' });
+    expect(screen.queryByTestId('booking-reviews')).toBeNull();
   });
 });
 

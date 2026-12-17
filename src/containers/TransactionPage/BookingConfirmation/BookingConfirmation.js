@@ -3,11 +3,6 @@ import React, { useState } from 'react';
 import { FormattedMessage, useIntl } from '../../../util/reactIntl';
 import { formatMoney } from '../../../util/currency';
 import { getDefaultTimeZoneOnBrowser } from '../../../util/dates';
-import {
-  LINE_ITEM_CUSTOMER_COMMISSION,
-  LINE_ITEM_PROMO_DISCOUNT,
-  LINE_ITEM_PROVIDER_COMMISSION,
-} from '../../../util/types';
 import { firstNameOf } from '../../ListingPage/SessionPage/sessionPageHelpers';
 import ManageCalendarBooking from '../ManageCalendarBooking/ManageCalendarBooking';
 
@@ -17,9 +12,11 @@ import {
   MessageCard,
   NextSteps,
   PaymentBox,
+  ReviewsSection,
   StatePanel,
 } from './BookingSections';
 import { getBookingPageState } from './bookingState';
+import { getPaymentSummary } from './bookingPayment';
 import { formatDiscount } from '../../CheckoutPage/RevieCheckout/checkoutFormat';
 
 import css from './BookingConfirmation.module.css';
@@ -30,7 +27,8 @@ const boldTag = chunks => <b>{chunks}</b>;
  * The client's booking page: what a client lands on after checkout and comes back to, to join, move
  * or cancel their session (docs/design/booking-confirmation/). A restyle of working behaviour: the
  * time, the join and calendar links, rescheduling and cancelling are `ManageCalendarBooking`'s;
- * messages, the review prompt and the activity list are the template page's own, handed in.
+ * messages and the review prompt are the template page's own, handed in. (The template's "Conversation
+ * and activity" list is not on this page: it repeated the page's own state and the message card.)
  *
  * @param {Object} props
  * @param {Object} props.transaction the denormalised transaction (with listing, provider, booking)
@@ -44,7 +42,6 @@ const boldTag = chunks => <b>{chunks}</b>;
  * @param {boolean} props.sendMessageInProgress
  * @param {Object} props.sendMessageError
  * @param {React.ReactNode} [props.reviewButtons] the template's "Leave a review" button, when it applies
- * @param {React.ReactNode} [props.activityFeed] the template's activity list (older messages, moves)
  * @param {Function} props.onCancelledOnCalendar lets the page re-read the transaction
  * @param {Function} props.onManageDisableScrolling
  */
@@ -61,7 +58,6 @@ const BookingConfirmation = props => {
     sendMessageInProgress,
     sendMessageError,
     reviewButtons,
-    activityFeed,
     onCancelledOnCalendar,
   } = props;
   const intl = useIntl();
@@ -88,23 +84,13 @@ const BookingConfirmation = props => {
     ? new Date(booking.start).getTime()
     : NaN;
 
-  // The payment box and the refund sentence read the transaction's own line items.
-  const customerLines = (transaction?.attributes?.lineItems || []).filter(
-    li => !li.reversal && li.includeFor?.includes('customer')
-  );
-  const sessionLine = customerLines.find(
-    li =>
-      ![
-        LINE_ITEM_PROMO_DISCOUNT,
-        LINE_ITEM_PROVIDER_COMMISSION,
-        LINE_ITEM_CUSTOMER_COMMISSION,
-      ].includes(li.code)
-  );
-  const promoLine = customerLines.find(li => li.code === LINE_ITEM_PROMO_DISCOUNT);
-  const payin = transaction?.attributes?.payinTotal;
-  const totalText = payin ? formatMoney(intl, payin) : '';
-  const sessionPriceText = sessionLine ? formatMoney(intl, sessionLine.lineTotal) : '';
-  const discountText = promoLine ? formatDiscount(formatMoney(intl, promoLine.lineTotal)) : '';
+  // The payment box and the refund sentence read the transaction's own line items: what was paid, and
+  // after a refund what came back (`payinTotal` is 0 by then, so it is not what was paid).
+  const payment = getPaymentSummary(transaction);
+  const money = value => (value ? formatMoney(intl, value) : '');
+  const sessionPriceText = money(payment.session);
+  const discountText = payment.promo ? formatDiscount(money(payment.promo)) : '';
+  const paidText = money(payment.paid);
   const promoCode = metadata?.promo?.code;
 
   const hero = ({ heading }) => (
@@ -126,6 +112,10 @@ const BookingConfirmation = props => {
   }
 
   const isCancelled = state.kind === 'cancelled';
+  // A client's cancellation inside 48 hours is charged, so nothing comes back; every other one refunds
+  // in full. Until the refund shows in the line items, "in full" is what was paid.
+  const refundsInFull = ['client', 'coach', 'operator'].includes(state.cancel);
+  const refundedText = isCancelled && refundsInFull ? money(payment.refunded || payment.paid) : '';
   const isLive = state.kind === 'live';
   const heading = isCancelled ? (
     <FormattedMessage id="BookingConfirmation.cancelledHeading" values={{ b: boldTag }} />
@@ -147,7 +137,7 @@ const BookingConfirmation = props => {
                 listingId={listing?.id}
                 onCancelled={onCancelledOnCalendar}
                 onViewChange={setCalendarView}
-                refundText={totalText}
+                refundText={paidText}
               />
             ) : null}
 
@@ -155,7 +145,7 @@ const BookingConfirmation = props => {
               <CancelledSection
                 kind={state.cancel}
                 coachFirstName={coachFirstName}
-                refundText={totalText}
+                refundText={refundedText}
                 listing={listing}
               />
             ) : null}
@@ -184,19 +174,18 @@ const BookingConfirmation = props => {
               sessionPriceText={sessionPriceText}
               promoCode={promoCode}
               discountText={discountText}
-              totalText={totalText}
+              paidText={paidText}
+              refundedText={refundedText ? formatDiscount(refundedText) : ''}
+              cancelled={isCancelled}
             />
           </div>
         </div>
 
-        {activityFeed ? (
-          <section className={css.activity} aria-labelledby="activity-title">
-            <h2 id="activity-title" className={css.activityTitle}>
-              <FormattedMessage id="BookingConfirmation.activityTitle" />
-            </h2>
-            {activityFeed}
-          </section>
-        ) : null}
+        <ReviewsSection
+          reviews={transaction?.reviews}
+          currentUserId={currentUser?.id?.uuid}
+          coachFirstName={coachFirstName}
+        />
       </div>
     </div>
   );

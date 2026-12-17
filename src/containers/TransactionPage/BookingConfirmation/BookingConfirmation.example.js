@@ -83,16 +83,38 @@ const startIn = hours => {
   return { start, end: new Date(start.getTime() + HOUR) };
 };
 
-const transactionFor = ({ hours = 120, promo = false, metadata = {}, protectedData = {} } = {}) => {
+// The same lines with each reversed, as Sharetribe leaves them after a full refund.
+const reversed = line => ({
+  ...line,
+  reversal: true,
+  unitPrice: new Money(-line.unitPrice.amount, 'USD'),
+  lineTotal: new Money(-line.lineTotal.amount, 'USD'),
+});
+
+const transactionFor = ({
+  hours = 120,
+  promo = false,
+  refunded = false,
+  metadata = {},
+  protectedData = {},
+} = {}) => {
   const { start, end } = startIn(hours);
+  const paidLines = promo
+    ? [sessionLine, promoLine, providerCommission]
+    : [sessionLine, providerCommission];
   const tx = createTransaction({
     id: 'example-tx',
     processName: 'default-booking',
     booking: createBooking('example-booking', { start, end }),
-    lineItems: promo
-      ? [sessionLine, promoLine, providerCommission]
-      : [sessionLine, providerCommission],
-    total: promo ? new Money(9350, 'USD') : new Money(11000, 'USD'),
+    lineItems: refunded
+      ? [...paidLines, reversed(sessionLine), ...(promo ? [reversed(promoLine)] : [])]
+      : paidLines,
+    // After a refund the transaction's total is back to zero; the lines above are what was paid.
+    total: refunded
+      ? new Money(0, 'USD')
+      : promo
+      ? new Money(9350, 'USD')
+      : new Money(11000, 'USD'),
   });
   return {
     ...tx,
@@ -221,20 +243,33 @@ export const DidntGoThrough = {
 };
 export const CancelledRefunded = {
   component: props => (
-    <Page {...props} processState="canceled" metadata={{ cancelledBy: 'client' }} />
+    <Page {...props} processState="canceled" promo refunded metadata={{ cancelledBy: 'client' }} />
   ),
   props: {},
   group,
 };
 export const CancelledLate = {
-  component: props => <Page {...props} processState="late-cancelled" hours={20} />,
+  component: props => (
+    <Page
+      {...props}
+      processState="late-cancelled"
+      hours={20}
+      promo
+      metadata={{ cancelledBy: 'client', lateCancelledAt: '2026-12-01T10:00:00.000Z' }}
+    />
+  ),
   props: {},
   group,
 };
 export const CancelledByCoach = {
   component: props => (
-    <Page {...props} processState="canceled" metadata={{ cancelledBy: 'provider' }} />
+    <Page {...props} processState="canceled" refunded metadata={{ cancelledBy: 'provider' }} />
   ),
+  props: {},
+  group,
+};
+export const CancelledByUs = {
+  component: props => <Page {...props} processState="canceled" refunded metadata={{}} />,
   props: {},
   group,
 };

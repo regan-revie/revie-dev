@@ -407,8 +407,8 @@ html [class*='LinksMenu_linkMenuLabel__'] svg {
       text selection highlight.
 
    STILL OUTSTANDING, tracked separately:
-   - Replace the biketribe-* assets in src/assets/ and the imports in
-     src/config/configBranding.js.
+   - (Done Dec 2026) The biketribe-* assets are gone; src/config/configBranding.js
+     imports the revie-* ones.
    - (Done Nov 2026, "Layer 2") Hardcoded hex, px radii and text/background
      pairings in components now use these tokens; repeat the audit with
      scripts/audit-css.js. Left on purpose: the vendored react-image-gallery

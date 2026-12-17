@@ -159,3 +159,19 @@ describe('the reconcile loop', () => {
     expect(store.release).toHaveBeenCalledWith(1);
   });
 });
+
+describe('how often paid uses are looked at again', () => {
+  it('is once an hour: each look is one Sharetribe call, and a month of five-minute looks is 8,640', async () => {
+    jest.resetModules();
+    const findOpenRedemptions = jest.fn(async () => []);
+    jest.doMock('./store', () => ({ findOpenRedemptions }));
+    jest.doMock('../nylas/db', () => ({ isAvailable: () => true }));
+    jest.doMock('../../log', () => ({ error: jest.fn() }));
+    jest.doMock('../nylas/integration', () => ({ getIntegrationSdk: () => ({}) }));
+    const { runPromoReconcile, PAID_RECHECK_MS } = require('./reconcile');
+
+    expect(PAID_RECHECK_MS).toBe(60 * 60 * 1000);
+    await runPromoReconcile();
+    expect(findOpenRedemptions).toHaveBeenCalledWith({ paidRecheckMs: 60 * 60 * 1000 });
+  });
+});

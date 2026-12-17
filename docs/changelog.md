@@ -19,6 +19,41 @@ working session. Do not put secrets in this folder; it is synced to Claude.ai.
 
 ---
 
+## HANDOFF — 2026-12-01 (design fixes from review: footer, cards, root, cancelled states)
+
+**Branch / PR:** `design-fixes-dec1`, one PR against `main`.
+
+**What changed**
+1. **Footer.** One maroon footer on every page except checkout (which keeps its one-line footer): the cream logo, Find a coach (`/s`), About, Blog, For coaches (heyrevie.com `/about`, `/blog`, `/coaches`) in Schibsted capitals, "Questions? hello@heyrevie.com", Instagram and LinkedIn round icons (`instagram.com/heyrevie_coaching`, `linkedin.com/company/heyreviecoaching`, as on heyrevie.com's footer), Terms, Privacy and "© 2026 Revie"; stacks on a phone. Tokens only. `FooterContainer` renders it, so every page that had the template footer has this one.
+2. **Session cards:** no tilt on hover; the arrow still turns pink and a soft shadow lifts the card.
+3. **Logo and root.** Every topbar logo (session topbar, template topbar, checkout bar, footer) goes to `/s`. `GET /` is a real redirect: visitors and clients to `/s`, coaches to `/listings` or to the setup step they have not finished. The landing page code and the five `biketribe-*` images are deleted (`configBranding.js` imports the `revie-*` ones).
+4. **Client's booking page, cancelled states.** The refund box is now the canvas's maroon panel. The wording follows who cancelled: client "You cancelled this session. You've been refunded $X in full."; client inside 48 hours "You cancelled inside 48 hours, so it's charged in full. We've let {Coach} know."; coach (also the coach deleting the calendar event) "{Coach} had to cancel, so we've refunded you in full."; and a cancellation nothing records who made names nobody. The payment box shows what was paid (price, "Promo discount (CODE)", "Paid $X"), then "Refunded −$X", and no refund line for a late cancel, from the transaction's own line items and reversals (not `payinTotal`, which is 0 after a refund). The "Conversation and activity" list is removed.
+- Tests: wording for each who-cancelled case, payment box with promo plus refund (and without a refund line when late), footer on a page and absent on checkout, the logo link in each topbar, the root redirect by user type (server and in-app), no tilt on the card.
+
+**Needs your attention**
+- **The wrong-person bug: I could not reproduce it from the code.** The server records `cancelledBy: client` when the cancel button was used and `provider` otherwise (`bookingSync.js`), and the old page read only `provider` as the coach, treating "nothing recorded" as the client. So "Regan had to cancel" on a client's cancel means that transaction really had `cancelledBy: provider` in its metadata. The page now reads who explicitly and names nobody when nothing is recorded; if it happens on a fresh Dev cancel, look at that transaction's metadata in Console (`cancelledBy`, `cancelRequestedBy`) and send me what it says. One way it can happen: the note `cancelRequestedBy` is cleared if Nylas answers the client's cancel with an error after having cancelled anyway, and the calendar deletion is then treated as the coach's.
+- **The activity list had one thing nothing else shows: the reviews written.** I kept those as a small "Reviews" section (only when there are any) rather than lose them; the review prompt is the page's button and is unchanged. Say if you want it gone too.
+- **The canvas's cancelled panel repeats "Session cancelled." as its title;** the hero already says it, so the panel leaves the title out.
+- **"Setup checklist if not finished" has no page.** A coach with no calendar goes to the Calendar tab, then one with no payouts to Payments. Say if the checklist should be somewhere else.
+- **`EditListingPage` (the session editor) still has no footer**, as before: a form flow. Everything else with the site layout has it.
+- The route is still named `LandingPage` (about two dozen redirects use it as "home"); only its component changed.
+
+**Dev test steps**
+1. Logged out, open `platform.heyrevie.com/` (Dev: the Render URL): it lands on `/s`. Logged in as a client: `/s`. As a coach with calendar and payouts set: `/listings`; with no calendar: `/account/calendar`.
+2. Click the logo on the session page, a coach profile and the checkout bar: each goes to `/s`.
+3. Scroll to the bottom of a session page, a profile and Find a coach: the maroon footer with working links; on checkout, only the one-line footer. Resize to a phone.
+4. Hover a session card on a coach profile: no tilt, the arrow turns pink, a soft shadow.
+5. Book a session as a client, cancel it from the booking page more than 48 hours ahead: "You cancelled this session. You've been refunded $X in full.", the payment box "Paid" then "Refunded". Book another and have the coach delete the calendar event (wait the five minutes): "{Coach} had to cancel…". A session inside 48 hours cancelled by the client: "charged in full", no refund line.
+6. Check the bottom of the booking page: no "Conversation and activity" list.
+
+**What's next**
+- Regan: read the "needs your attention" list; step 5 is the real test of the wrong-person report.
+
+**Blocked / needs a decision**
+- None.
+
+---
+
 ## HANDOFF — 2026-12-01 (coach links use the public display name)
 
 **Branch / PR:** `coach-slug-display-name`, one PR against `main` (follow-up to #59).
