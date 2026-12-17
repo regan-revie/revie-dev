@@ -19,6 +19,24 @@ working session. Do not put secrets in this folder; it is synced to Claude.ai.
 
 ---
 
+## HANDOFF — 2026-12-17, second pass (rehearse on Test; Live work after the switch; builds scheduled)
+
+**Branch / PR:** `cutover-reschedule` (PR 64, updated again). Docs only.
+
+**What changed**
+- Rehearsal moved from Live to the **Test** environment (T48 to T51): Sharetribe requires Hosting mode before a custom app can connect to Live. Everything that reads or writes Live data (backfills, promo codes, promo spike, the audit if it cannot read Live) moved to Jan 11 after the switch. Jan 11 re-ordered to keep the gap to minutes: Live values and the domain on Render first, then switch, CNAME, Marketplace URL, certificate wait, smoke test, then backfills, promo codes, jobs on. The gate stays 08:30 PT and judges the booking loop only.
+- T1 (support ticket) dropped; T5 marked done (Nov 18). T17 (TTL 300) moved to Sun Jan 10.
+- The six builds are scheduled (T52 to T57) using Dec 21 to 23 and Dec 28 to 31; T56 and T57 may slip past the cutover.
+- The docs do not say whether the hosted site stops at once or whether Hosting mode can be reversed; both are recorded as assumptions.
+
+**What's next**
+- Dec 17: merge PR 64 (T3). Claude builds T10 and continues T52.
+
+**Blocked / needs a decision**
+- Rollback depends on Hosting mode being reversible, which is undocumented. Whether Render promotes a build that cannot read Live before the switch (T34) is unknown and could add 10 to 15 minutes to the gap.
+
+---
+
 ## HANDOFF — 2026-12-17 (cutover moved to Mon Jan 11, 2027; announce Tue Jan 19)
 
 **Branch / PR:** `cutover-reschedule` (PR 64, updated; main merged in, one conflict in `docs/decisions.md` resolved by keeping both entries). Docs only, no code.
