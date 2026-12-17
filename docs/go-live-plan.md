@@ -26,7 +26,7 @@ Until Jan 11 the new platform's Console changes are made directly in Dev (see "E
 **Found by comparing Dev with Test on Oct 28** (hosted assets; names only):
 - [ ] Branding: `logo` (Dev's cream desktop wordmark; **Live must keep the maroon one until it runs this codebase**, see CLAUDE.md) and `loginBackgroundImage`.
 - [ ] Listing type `signature-session`: `defaultListingFields.files` = false, `imageSettings.limitImages` = false, `messagingOptions.fileAttachments` = true (Test has fileAttachments off).
-- [ ] Access control: `listings.requireApprovalToPublish` is off in Dev and on in Test. Decide the intended value before cutover (Phase 3 says listing approval on).
+- [ ] Access control: `listings.requireApprovalToPublish` is off in Dev and on in Test (T50 turns it off on Test on Jan 6 so the rehearsal matches Live, where it is off). Decide the intended value before cutover (Phase 3 says listing approval on).
 - [ ] User field `certifications`: `showConfig.unselectedOptions` is off in Dev, on in Test.
 
 **Made or planned in Dev since:**
