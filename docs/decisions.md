@@ -7,7 +7,16 @@ Newest at the top. When the planning project settles something, it produces a `#
 
 ---
 
+### DECISION: Cutover moved to Mon Jan 11, 2027, announce Tue Jan 19
+**Date:** Dec 17, 2026
+**Decision:** Switch Live to this codebase on **Monday Jan 11, 2027** (06:00 to 11:00 Pacific, go/no-go gate 08:30 PT); code freeze **Friday Jan 15**; soft launch Jan 11 to Jan 18; public announcement **Tuesday Jan 19**. Supersedes "Cutover moved one week: Live on Dec 21, announce Jan 8" below. Nothing from the Dec 9 to 18 preparation had been started when this was decided. The new shape: builds only (Claude's code, drafts and read-only audits; Regan reviews) on Dec 17 to 18 and Dec 28 to 31; production setup Mon Jan 4 to Wed Jan 6 (Sharetribe, Stripe, Nylas and Postmark are back from the holidays); rehearsal Thu Jan 7; Live data, Console batch A and the cutover-commit check Fri Jan 8; **nothing on weekends**, and nothing scheduled in Christmas week or on Jan 1 to 3. NEWYEAR15 on Live: expiry `2027-02-28 00:00` America/Los_Angeles (the instant Feb 27 ends, so the last full day is Sat Feb 27), no total cap, one use per customer, first session only.
+**Why:** The holiday weeks are not a time to touch Live, and the vendors whose answers gate the switch (Sharetribe support, Stripe, Nylas) are slow or away until early January. Moving the date is cheaper than doing the production setup over Christmas.
+**Affects:** `docs/cutover-runbook.md` (every date, the section 3 waiting table, T29's NEWYEAR15 command), `docs/go-live-plan.md`, `CLAUDE.md` and `docs/tech-constraints.md` (the "edit Dev's Console directly until cutover" rule now ends Jan 11). The one step recommended before January is T5, the Live privacy fix for `support`, `work` and `client_wants`, because Live's hosted site shows them publicly today.
+
+---
+
 ### DECISION: Cutover moved one week: Live on Dec 21, announce Jan 8
+**Superseded Dec 17, 2026 by "Cutover moved to Mon Jan 11, 2027" above; kept for the record.**
 **Date:** Dec 1, 2026
 **Decision:** Switch Live to this codebase on Monday Dec 21 (06:00 to 11:00 Pacific), code freeze Saturday Dec 26, public announcement Friday Jan 8, 2027. Supersedes the dates in "Cut over Live on Dec 14, announce Jan 1" below; every date in `docs/cutover-runbook.md` moved one week except Dec 1's. Live takes 0 bookings a week, so existing sessions pausing at the cutover costs nothing (runbook D8). Page views are unknown but small; the credit estimate uses 5,000 a month.
 **Why:** Regan is away Dec 2 to 8 and nothing in the plan needs her then; the preparation runs Dec 9 to 18.

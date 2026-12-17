@@ -19,6 +19,24 @@ working session. Do not put secrets in this folder; it is synced to Claude.ai.
 
 ---
 
+## HANDOFF — 2026-12-17 (cutover moved to Mon Jan 11, 2027; announce Tue Jan 19)
+
+**Branch / PR:** `cutover-reschedule` (PR 64, updated; main merged in, one conflict in `docs/decisions.md` resolved by keeping both entries). Docs only, no code.
+
+**What changed**
+- Every dated step in `docs/cutover-runbook.md` re-planned: cutover **Mon Jan 11, 2027** (06:00 to 11:00 PT, gate 08:30 PT), code freeze **Fri Jan 15**, soft launch Jan 11 to 18, announcement **Tue Jan 19**. Builds only on Dec 17 to 18 and Dec 28 to 31; production setup Jan 4 to 6; rehearsal Thu Jan 7; Live data, Console batch A and the cutover-commit check Fri Jan 8; no weekend or Christmas-week steps. The section 3 waiting table, section 12's "How we will know" dates and the "Regan is away" framing were rewritten.
+- NEWYEAR15 on Live: `--expires "2027-02-28 00:00" --tz America/Los_Angeles`, no total cap, one per customer (T29). It expires at `2027-02-28T08:00:00.000Z`, so the last full day is Feb 27.
+- `go-live-plan.md`, `CLAUDE.md`, `tech-constraints.md` and `decisions.md` carry the new dates; a new DECISION entry supersedes the Dec 21 one.
+
+**What's next**
+- Dec 17: merge PR 64 (T3), do T5 (Live privacy fix), Claude builds T10 (`render.prod.yaml`). Dec 18: Claude prepares the T11 step 1 `render.yaml` PR and leaves it open. Dec 28 to 31: T4, T30, the two coach emails drafted.
+- **Do not merge the T11 step 1 PR before Jan 4**: it points Dev at the US Nylas URL on the next Blueprint sync, before Dev's US key is in place.
+
+**Blocked / needs a decision**
+- Live's public client id (for T4 and T30). Whether Christmas week really is off (assumed). Sharetribe's ticket answers (T1), which may be slow over the holidays.
+
+---
+
 ## HANDOFF — 2026-12-01 (design fixes from review: footer, cards, root, cancelled states)
 
 **Branch / PR:** `design-fixes-dec1`, one PR against `main`.
