@@ -11,7 +11,7 @@ Newest at the top. When the planning project settles something, it produces a `#
 **Date:** Dec 17, 2026
 **Decision:** The `/s` page makes one `listings.query` per view and groups by coach in the browser. The two things a card needs that the listing does not hold, the soonest free time of a session and a coach's review ratings, come from one cached `GET /api/find-a-coach/details` for the whole page (Nylas for times, 10-minute memo; reviews 1-hour memo; a shared 10-minute listings snapshot). No polling, no per-card availability call.
 **Why:** The brief says "soonest free time on each card" and "one listings query per page view, mind the credit budget". Honouring both per card would cost about eight times the credits of the page (`listings.show` + `timeslots.query` per session); one cached batch call keeps the worst case near 50,000 credits a month. The price is that "Next available" is Nylas's free time and does not subtract slots Sharetribe holds, so it can be a little optimistic; the session page is exact.
-**Affects:** `server/api/findACoach/`, `src/containers/FindACoachPage/`, `docs/tech-constraints.md` "The Find a coach page", `docs/cutover-runbook.md` section 12.
+**Affects:** `server/api/findACoach/`, `src/containers/FindACoachPage/`, `docs/tech-constraints.md` "The Find a coach page" (the credit arithmetic is there; it is not in the runbook's section 12).
 
 ### DECISION: Rehearse on Test, not Live; Live data work happens after the Hosting-mode switch
 **Date:** Dec 17, 2026
